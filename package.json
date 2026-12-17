@@ -1,0 +1,16 @@
+{
+  "name": "ai-coding-handbook",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/build.mjs && node --check scripts/verify.mjs && node scripts/build.mjs && node scripts/verify.mjs",
+    "test": "npm run check"
+  },
+  "description": "按任务组织的中文 AI 编程工作手册，适用于各款 AI 编程工具",
+  "license": "SEE LICENSE IN README.md",
+  "engines": {
+    "node": ">=22"
+  }
+}

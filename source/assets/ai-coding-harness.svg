@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Agent 与 Prompt、Context、Harness、Loop 的关系" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Source Han Sans SC',sans-serif">
+<title>Agent 与 Prompt、Context、Harness、Loop 的关系</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#071226"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f8dff"/></marker>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="800" y="90" text-anchor="middle" fill="#e8f0ff" font-size="42" font-weight="700">Prompt、Context、Harness、Loop</text>
+<circle cx="800" cy="480" r="150" fill="#10264a" stroke="#4f8dff" stroke-width="3"/>
+<circle cx="800" cy="480" r="185" fill="none" stroke="#2f5fae" stroke-width="1.5" stroke-dasharray="6 8"/>
+<text x="800" y="470" text-anchor="middle" fill="#fff" font-size="54" font-weight="700">Agent</text>
+<text x="800" y="520" text-anchor="middle" fill="#9fb8e0" font-size="24">读、改、运行、再检查</text><rect x="90" y="150" width="500" height="290" rx="20" fill="#0f2346" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="144" cy="208" r="28" fill="#1d4ed8"/><text x="144" y="219" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">1</text>
+<text x="190" y="206" fill="#fff" font-size="34" font-weight="700">Prompt</text>
+<text x="190" y="242" fill="#8fb4ff" font-size="23">把需求说清楚</text><rect x="130" y="276" width="210" height="50" rx="10" fill="#14305c"/><text x="235" y="310" text-anchor="middle" fill="#dbe6fa" font-size="22">目标</text><rect x="360" y="276" width="210" height="50" rx="10" fill="#14305c"/><text x="465" y="310" text-anchor="middle" fill="#dbe6fa" font-size="22">范围与约束</text><rect x="130" y="346" width="210" height="50" rx="10" fill="#14305c"/><text x="235" y="380" text-anchor="middle" fill="#dbe6fa" font-size="22">输入资料</text><rect x="360" y="346" width="210" height="50" rx="10" fill="#14305c"/><text x="465" y="380" text-anchor="middle" fill="#dbe6fa" font-size="22">验收标准</text><rect x="1010" y="150" width="500" height="290" rx="20" fill="#0f2346" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="1064" cy="208" r="28" fill="#1d4ed8"/><text x="1064" y="219" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">2</text>
+<text x="1110" y="206" fill="#fff" font-size="34" font-weight="700">Context</text>
+<text x="1110" y="242" fill="#8fb4ff" font-size="23">给它需要的事实</text><rect x="1050" y="276" width="210" height="50" rx="10" fill="#14305c"/><text x="1155" y="310" text-anchor="middle" fill="#dbe6fa" font-size="22">相关代码</text><rect x="1280" y="276" width="210" height="50" rx="10" fill="#14305c"/><text x="1385" y="310" text-anchor="middle" fill="#dbe6fa" font-size="22">README 与文档</text><rect x="1050" y="346" width="210" height="50" rx="10" fill="#14305c"/><text x="1155" y="380" text-anchor="middle" fill="#dbe6fa" font-size="22">日志与报错</text><rect x="1280" y="346" width="210" height="50" rx="10" fill="#14305c"/><text x="1385" y="380" text-anchor="middle" fill="#dbe6fa" font-size="22">Git 历史</text><rect x="90" y="560" width="500" height="290" rx="20" fill="#0f2346" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="144" cy="618" r="28" fill="#1d4ed8"/><text x="144" y="629" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">4</text>
+<text x="190" y="616" fill="#fff" font-size="34" font-weight="700">Loop</text>
+<text x="190" y="652" fill="#8fb4ff" font-size="23">根据证据修正</text><rect x="130" y="686" width="210" height="50" rx="10" fill="#14305c"/><text x="235" y="720" text-anchor="middle" fill="#dbe6fa" font-size="22">测试结果</text><rect x="360" y="686" width="210" height="50" rx="10" fill="#14305c"/><text x="465" y="720" text-anchor="middle" fill="#dbe6fa" font-size="22">审查意见</text><rect x="130" y="756" width="210" height="50" rx="10" fill="#14305c"/><text x="235" y="790" text-anchor="middle" fill="#dbe6fa" font-size="22">失败现象</text><rect x="360" y="756" width="210" height="50" rx="10" fill="#14305c"/><text x="465" y="790" text-anchor="middle" fill="#dbe6fa" font-size="22">下一轮计划</text><rect x="1010" y="560" width="500" height="290" rx="20" fill="#0f2346" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="1064" cy="618" r="28" fill="#1d4ed8"/><text x="1064" y="629" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">3</text>
+<text x="1110" y="616" fill="#fff" font-size="34" font-weight="700">Harness</text>
+<text x="1110" y="652" fill="#8fb4ff" font-size="23">在受控环境里执行</text><rect x="1050" y="686" width="210" height="50" rx="10" fill="#14305c"/><text x="1155" y="720" text-anchor="middle" fill="#dbe6fa" font-size="22">工具与命令</text><rect x="1280" y="686" width="210" height="50" rx="10" fill="#14305c"/><text x="1385" y="720" text-anchor="middle" fill="#dbe6fa" font-size="22">测试环境</text><rect x="1050" y="756" width="210" height="50" rx="10" fill="#14305c"/><text x="1155" y="790" text-anchor="middle" fill="#dbe6fa" font-size="22">权限范围</text><rect x="1280" y="756" width="210" height="50" rx="10" fill="#14305c"/><text x="1385" y="790" text-anchor="middle" fill="#dbe6fa" font-size="22">操作记录</text><path d="M590 300 Q 690 330 690 380" stroke="#4f8dff" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<path d="M1010 300 Q 910 330 910 380" stroke="#4f8dff" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<path d="M910 585 Q 910 640 1010 690" stroke="#4f8dff" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<path d="M690 585 Q 690 640 590 690" stroke="#4f8dff" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+</svg>

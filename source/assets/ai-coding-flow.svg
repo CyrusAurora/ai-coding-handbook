@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="一次软件变更的完整过程：业务问题、任务与约束、调查与计划、代码变更、独立验证、人工决定、受控发布" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Source Han Sans SC',sans-serif">
+<title>一次软件变更的完整过程：业务问题、任务与约束、调查与计划、代码变更、独立验证、人工决定、受控发布</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#071226"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f8dff"/></marker>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="800" y="110" text-anchor="middle" fill="#e8f0ff" font-size="44" font-weight="700">一次软件变更的完整过程</text>
+<text x="800" y="158" text-anchor="middle" fill="#8fa8cf" font-size="24">每一步都留下可以复查的依据</text><g><rect x="48" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="146" cy="262" r="34" fill="#1d4ed8"/><text x="146" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">1</text>
+<text x="146" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">业务问题</text>
+<line x1="76" y1="382" x2="216" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="146" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">谁遇到什么问题</text>
+<text x="146" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">目标与影响范围</text></g><line x1="247" y1="262" x2="263" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="266" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="364" cy="262" r="34" fill="#1d4ed8"/><text x="364" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">2</text>
+<text x="364" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">任务与约束</text>
+<line x1="294" y1="382" x2="434" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="364" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">要改什么、不改什么</text>
+<text x="364" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">验收标准</text></g><line x1="465" y1="262" x2="481" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="484" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="582" cy="262" r="34" fill="#1d4ed8"/><text x="582" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">3</text>
+<text x="582" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">调查与计划</text>
+<line x1="512" y1="382" x2="652" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="582" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">读代码、日志和资料</text>
+<text x="582" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">分步计划与风险</text></g><line x1="683" y1="262" x2="699" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="702" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="800" cy="262" r="34" fill="#1d4ed8"/><text x="800" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">4</text>
+<text x="800" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">代码变更</text>
+<line x1="730" y1="382" x2="870" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="800" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">在工作分支上修改</text>
+<text x="800" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">小步提交、可回退</text></g><line x1="901" y1="262" x2="917" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="920" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="1018" cy="262" r="34" fill="#1d4ed8"/><text x="1018" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">5</text>
+<text x="1018" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">独立验证</text>
+<line x1="948" y1="382" x2="1088" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="1018" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">测试、对账、审查</text>
+<text x="1018" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">负向与权限路径</text></g><line x1="1119" y1="262" x2="1135" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="1138" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="1236" cy="262" r="34" fill="#1d4ed8"/><text x="1236" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">6</text>
+<text x="1236" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">人工决定</text>
+<line x1="1166" y1="382" x2="1306" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="1236" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">看证据，再批准</text>
+<text x="1236" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">通过、退回或补证据</text></g><line x1="1337" y1="262" x2="1353" y2="262" stroke="#4f8dff" stroke-width="3" marker-end="url(#arr)"/><g><rect x="1356" y="200" width="196" height="400" rx="18" fill="#10264a" stroke="#2f5fae" stroke-width="2"/>
+<circle cx="1454" cy="262" r="34" fill="#1d4ed8"/><text x="1454" y="275" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">7</text>
+<text x="1454" y="350" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">受控发布</text>
+<line x1="1384" y1="382" x2="1524" y2="382" stroke="#2f5fae" stroke-width="1.5"/>
+<text x="1454" y="432" text-anchor="middle" fill="#c9d8f2" font-size="21">灰度、监控、健康检查</text>
+<text x="1454" y="472" text-anchor="middle" fill="#c9d8f2" font-size="21">出问题能恢复</text></g><rect x="48" y="680" width="1504" height="110" rx="18" fill="#0d1f3d" stroke="#2f5fae" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="88" y="745" fill="#8fb4ff" font-size="26" font-weight="700">全程支撑</text><text x="308" y="745" fill="#e8f0ff" font-size="25">版本控制</text><text x="538" y="745" fill="#e8f0ff" font-size="25">持续集成（CI）</text><text x="768" y="745" fill="#e8f0ff" font-size="25">审查记录</text><text x="998" y="745" fill="#e8f0ff" font-size="25">监控告警</text><text x="1228" y="745" fill="#e8f0ff" font-size="25">恢复预案</text><text x="800" y="850" text-anchor="middle" fill="#8fa8cf" font-size="24">可观测 · 可追溯 · 可恢复</text>
+</svg>
