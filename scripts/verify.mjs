@@ -89,7 +89,7 @@ requireCheck(!/book\.aibuzhiyu\.com|huasheng\.ai\/orange-books|waytoagi\.feishu\
 requireCheck(resourceSource.includes('https://free-for.dev/#/'), '阅读资料缺少 free-for.dev');
 requireCheck(/\|.*gstack.*\|/i.test(resourceSource) && /\|.*ponytail.*\|/i.test(resourceSource) && /\|.*Agent-Reach.*\|/i.test(resourceSource), '谨慎评估资源没有收进下方表格');
 humanizerPatterns.forEach(([pattern, message]) => {
-  requireCheck(!pattern.test(sourceContents.join('\n')), message);
+  requireCheck(!pattern.test(sourceContents.join('\n')) && !pattern.test(presentation), message);
 });
 requireCheck(!identifierPattern.test(sourceContents.join('\n')) && !identifierPattern.test(html) && !identifierPattern.test(presentation), '正文、站点或课件仍含本机路径');
 

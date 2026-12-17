@@ -407,12 +407,12 @@
       "source": "content/09-示例-完成第一个本地页面.md"
     },
     {
-      "id": "first-page-example-这个示例真正要学会什么",
+      "id": "first-page-example-这个示例要学会什么",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
       "level": 2,
-      "title": "这个示例真正要学会什么",
+      "title": "这个示例要学会什么",
       "type": "guide",
       "tags": [
         "ai",
@@ -423,7 +423,7 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "这个示例真正要学会什么 这个示例要练的是五个动作：把范围写小、先看计划、自己验证、把问题写成事实、把结果留下来。它们同样适用于产品原型、已有功能修改和缺陷修复。 当任务涉及真实数据、权限、上线、外部连接或无法恢复的变更时，不要把示例中的“继续下一步”照搬过去。先停在计划和确认阶段，再按项目已有流程推进。",
+      "text": "这个示例要学会什么 这个示例要练的是五个动作：把范围写小、先看计划、自己验证、把问题写成事实、把结果留下来。它们同样适用于产品原型、已有功能修改和缺陷修复。 当任务涉及真实数据、权限、上线、外部连接或无法恢复的变更时，不要把示例中的“继续下一步”照搬过去。先停在计划和确认阶段，再按项目已有流程推进。",
       "source": "content/09-示例-完成第一个本地页面.md"
     },
     {
@@ -483,7 +483,7 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "项目规则文件怎样共用 项目规则告诉 Agent：这个项目做什么、哪些目录不能碰、怎样验证、怎样提交。五款工具读取的文件不同，但都能读 AGENTS.md 。 工具 读取 AGENTS.md 的方式 需要注意 Grok Build 桌面应用和终端都读取 AGENTS.md 。终端里用 /context 可以看到本次会话加载了哪些规则文件。 桌面应用的 .cursor/rules 只认 .mdc 文件；终端读取 .grok/rules/ 、 .cursor/rules/ 、 .claude/rules/ 下的 .md 文件，2026-12-05 的 2.0.13 版起也按 frontmatter 读取 .cursor/rules/*.mdc 。两边都要生效的规则，写进 AGENTS.md 最稳妥。 Claude Code 工作目录及上级目录没有 CLAUDE.md 、 .claude/CLAUDE.md 或 CLAUDE.local.md 时，读取 AGENTS.md 。 只要有其中任何一个，就只读 CLAUDE.md 。需要两者都用时，在 CLAUDE.md 里写 @AGENTS.md 导入。 OpenAI Codex 从仓库根目录到当前目录，逐层读取 AGENTS.md ，离当前目录越近越优先。 合并后的总长度默认上限为 32 KiB，超过的部分不再读取。命令行里用 /init 可以生成初稿。 Google Antigravity 读取工作区及上级目录到仓库根目录的 AGENTS.md 或 GEMINI.md ，规则累加生效。 .agents/rules/ 只扫描第一层的 .md 文件，且每个文件都要有 YAML frontmatter。 GitHub Copilot 读取仓库中的 AGENTS.md ，离当前文件最近的优先。 同时存在 .github/copilot-instructions.md 时，两份都会使用。 建议的做法： 项目规则只写一份，放在仓库根目录的 AGENTS.md 。 团队里有人用 Claude Code 时，加一个只有一行 @AGENTS.md 的 CLAUDE.md ，不要复制内容。 某个子目录确有不同规则时，在该目录再放一份 AGENTS.md ，只写差异。 规则文件和代码一起提交、一起审查。规则改了，在 PR 或 MR 里写明原因。 规则写什么，见 Agent 工作环境与项目资料 的“项目规则的最小内容”；需要初稿时，用 复制提示词 中的“整理项目规则草稿”。",
+      "text": "项目规则文件怎样共用 项目规则告诉 Agent：这个项目做什么、哪些目录不能碰、怎样验证、怎样提交。五款工具读取的文件不同，但都能读 AGENTS.md 。 工具 读取 AGENTS.md 的方式 需要注意 Grok Build 桌面应用和终端都读取 AGENTS.md 。终端里用 /context 可以看到本次会话加载了哪些规则文件。 桌面应用的 .cursor/rules 只认 .mdc 文件；终端读取 .grok/rules/ 、 .cursor/rules/ 、 .claude/rules/ 下的 .md 文件，2026-12-05 的 2.0.13 版起也按 frontmatter 读取 .cursor/rules/*.mdc 。两边都要生效的规则，写进 AGENTS.md 最稳妥。 Claude Code 工作目录及上级目录没有 CLAUDE.md 、 .claude/CLAUDE.md 或 CLAUDE.local.md 时，读取 AGENTS.md 。 只要有其中任何一个，就只读 CLAUDE.md 。需要两者都用时，在 CLAUDE.md 里写 @AGENTS.md 导入。 OpenAI Codex 从仓库根目录到当前目录，逐层读取 AGENTS.md ，离当前目录越近越优先。 合并后的总长度默认上限为 32 KiB，超过的部分不再读取。命令行里用 /init 可以生成初稿。 Google Antigravity 读取工作区及上级目录到仓库根目录的 AGENTS.md 或 GEMINI.md ，规则累加生效。 .agents/rules/ 只扫描第一层的 .md 文件，且每个文件都要有 YAML frontmatter。 GitHub Copilot 读取仓库中的 AGENTS.md ，离当前文件最近的优先。 也可以改用 .github/copilot-instructions.md ，或仓库根目录下单独的 CLAUDE.md 、 GEMINI.md 。 建议的做法： 项目规则只写一份，放在仓库根目录的 AGENTS.md 。 团队里有人用 Claude Code 时，加一个只有一行 @AGENTS.md 的 CLAUDE.md ，不要复制内容。 某个子目录确有不同规则时，在该目录再放一份 AGENTS.md ，只写差异。 规则文件和代码一起提交、一起审查。规则改了，在 PR 或 MR 里写明原因。 规则写什么，见 Agent 工作环境与项目资料 的“项目规则的最小内容”；需要初稿时，用 复制提示词 中的“整理项目规则草稿”。",
       "source": "content/10-工具对比与快速上手.md"
     },
     {

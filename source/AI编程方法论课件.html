@@ -824,7 +824,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">自己写的测试，不能自己证明自己</h2>
 <p class="plain-subtitle">生成、测试和结论都来自同一条路径时，可能一起漏掉同一个错误。</p>
-<div class="oracle-compare"><div class="oracle-side weak"><div class="oracle-title">生成者自己检查</div><p>Agent 写实现</p><p>Agent 写测试</p><p>Agent 解释结果</p><p>Agent 宣布成功</p><div class="oracle-result">可能遗漏同一个错误</div></div><div class="oracle-divider">对照</div><div class="oracle-side strong"><div class="oracle-title">独立检查</div><p>预先存在的测试</p><p>业务不变量和对账</p><p>权限负向路径</p><p>不同角色审查 / 用户验收</p><div class="oracle-result">从另一条路径寻找反例</div></div></div><div class="plain-conclusion">关键不是换一个模型，而是换一套独立的正确性标准。</div>
+<div class="oracle-compare"><div class="oracle-side weak"><div class="oracle-title">生成者自己检查</div><p>Agent 写实现</p><p>Agent 写测试</p><p>Agent 解释结果</p><p>Agent 宣布成功</p><div class="oracle-result">可能遗漏同一个错误</div></div><div class="oracle-divider">对照</div><div class="oracle-side strong"><div class="oracle-title">独立检查</div><p>预先存在的测试</p><p>业务不变量和对账</p><p>权限负向路径</p><p>不同角色审查 / 用户验收</p><div class="oracle-result">从另一条路径寻找反例</div></div></div><div class="plain-conclusion">换一个模型不算独立检查，要换一套独立的正确性标准。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">实现、测试和结论都出自同一个 Agent 时，它可能在三处犯同一个错误。
 
 独立检查的意思是换一套正确性标准：预先存在的测试、业务对账、权限负向用例、另一个人的审查或用户验收。只换一个模型或一个会话，不算独立验证。</aside></section>
