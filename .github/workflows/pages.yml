@@ -29,6 +29,8 @@ jobs:
         env:
           HANDBOOK_URL: https://cyrusaurora.github.io/ai-coding-handbook/
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: 去掉只对其他托管平台生效的 _headers
+        run: rm -f site/_headers
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site

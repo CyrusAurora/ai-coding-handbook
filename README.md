@@ -38,13 +38,13 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 
 然后打开 `http://127.0.0.1:4173/`。需要 Node.js 22 或更高版本，没有其他依赖。
 
-部署到任意静态托管服务时，把 `site/` 作为发布目录。构建时可以设置 `HANDBOOK_URL` 环境变量指定公开地址（本仓库的部署流程设为上面的在线地址）；不设置时，首页“复制给 Agent”按钮会使用读者当前访问的地址。
+部署到任意静态托管服务时，把 `site/` 作为发布目录。构建时默认把上面的在线地址写进 `llms.txt`、`agent-index.json` 和“复制给 Agent”提示词；部署到其他地址时，设置 `HANDBOOK_URL` 环境变量换成那个地址。
 
 ## 给 Agent 使用
 
-- `site/agent-index.json`：每篇文章和每个小节的标题、锚点、摘要和来源文件。
+- `site/agent-index.json`：每篇文章和每个小节的标题、锚点、摘要和来源文件。每篇文章和每个小节都有 `url` 字段，是可以直接打开的线上地址；每篇文章还有 `markdown` 字段，指向该篇的 Markdown 原文。
 - `site/llms.txt`：站点用途和主要入口。
-- `content/`：逐篇 Markdown 正文。
+- `content/`：逐篇 Markdown 正文。线上发布在 `<站点>/content/<文件名>`，例如 <https://cyrusaurora.github.io/ai-coding-handbook/content/01-开始开发.md>。
 
 把站点地址交给你的 Agent，再说明当前任务，它可以先查索引，再引用相关章节。
 

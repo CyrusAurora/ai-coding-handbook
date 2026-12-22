@@ -59,8 +59,8 @@ const templateMarkdown = await readFile(resolve(sourceDir, '04-任务模板.md')
 const handbookPromptMatch = templateMarkdown.match(/^###\s+\d+\.\s+让 Agent 查询本工作手册\s*\n\s*```text\s*\n([\s\S]*?)\n```/m);
 if (!handbookPromptMatch) throw new Error('未找到“让 Agent 查询本工作手册”提示词');
 const handbookQueryPrompt = handbookPromptMatch[1].trim();
-// 部署时可用 HANDBOOK_URL 指定公开地址；未指定时，页面在浏览器中使用当前访问地址。
-const handbookPublicUrl = process.env.HANDBOOK_URL || '';
+// 默认使用本仓库的公开地址；部署到其他地址时用 HANDBOOK_URL 指定。
+const handbookPublicUrl = (process.env.HANDBOOK_URL || 'https://cyrusaurora.github.io/ai-coding-handbook/').replace(/[/]*$/, '/');
 const publicBase = handbookPublicUrl || './';
 const pageUrl = (id) => `${publicBase}#${id}`;
 
@@ -177,7 +177,7 @@ function renderMarkdown(markdown, articleId) {
     };
     const columnClasses = header.map((_, index) => tableCellClass(index));
     const thead = `<thead><tr>${header.map((cell, index) => `<th class="${columnClasses[index]}">${renderInline(cell)}</th>`).join('')}</tr></thead>`;
-    const tbody = `<tbody>${table.rows.map((row) => `<tr>${row.map((cell, index) => `<td class="${columnClasses[index]}">${renderInline(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    const tbody = `<tbody>${table.rows.map((row) => `<tr>${row.map((cell, index) => `<td class="${columnClasses[index]}">${renderInline(cell).replace(/<code>([\s\S]*?)<\/code>/g, (_, c) => "<code>" + c.replace(/([/\-_=])(?!$)/g, "$1<wbr>") + "</code>")}</td>`).join('')}</tr>`).join('')}</tbody>`;
     parts.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
     table = null;
   }
@@ -313,7 +313,7 @@ const trainingEmbed = `
   <details class="training-embed" id="training-review">
     <summary><span>打开 30 页培训课件</span><small>按需加载，不离开手册</small></summary>
     <div class="training-embed__intro">
-      <p><span class="hint-desktop">用 ← / → 切换页面；</span><span class="hint-touch">左右滑动翻页；</span>点击“备注”查看当前页说明。需要更大画面时点击“放映”。课件里的工具信息核对于 2026-12，之后的变化以“工具对比与快速上手”和“资源与更新”为准。</p>
+      <p><span class="hint-desktop">用 ← / → 切换页面；</span><span class="hint-touch">左右滑动翻页；</span>点击“备注”查看当前页说明。需要更大画面时点击“放映”。<span class="hint-touch">手机竖屏时字比较小，横过来看更清楚，也可以<a class="training-newpage" href="training.html" target="_blank" rel="noopener">在新页面打开课件</a>，再用浏览器放大。</span>课件里的工具信息核对于 2026-12，之后的变化以“工具对比与快速上手”和“资源与更新”为准。</p>
       <button type="button" class="training-present" id="training-present">放映</button>
     </div>
     <div class="training-embed__frame-wrap">
@@ -415,6 +415,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232b2b2b%22/><path d=%22M9 8h14v2.6H9zm0 6.7h14v2.6H9zm0 6.7h9v2.6H9z%22 fill=%22%23f4efe6%22/></svg>">
   <meta name="description" content="面向产品、开发、测试、运维和管理岗位的 AI 编程工作手册。按任务提供下一步、模板、验证和资料入口，适用于各款 AI 编程工具。">
   <link rel="alternate" type="application/json" href="./agent-index.json" title="AI 编程工作手册 Agent 索引">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="AI 编程工作手册 Agent 说明">
@@ -431,7 +432,7 @@ const html = `<!doctype html>
     :focus-visible { outline:3px solid color-mix(in srgb,var(--blue) 48%,transparent); outline-offset:3px; border-radius:6px; }
     .skip-link { position:fixed; z-index:50; top:10px; left:14px; transform:translateY(-180%); padding:8px 12px; border-radius:8px; background:var(--text); color:var(--panel); font-size:14px; font-weight:700; }
     .skip-link:focus { transform:translateY(0); }
-    .topbar { position:sticky; top:0; z-index:20; min-height:70px; display:flex; align-items:center; gap:24px; padding:0 clamp(22px,4vw,64px); background:color-mix(in srgb,var(--panel) 94%,transparent); border-bottom:1px solid var(--line); backdrop-filter:blur(18px); }
+    .topbar { position:sticky; top:0; z-index:30; min-height:70px; display:flex; align-items:center; gap:24px; padding:0 clamp(22px,4vw,64px); background:color-mix(in srgb,var(--panel) 94%,transparent); border-bottom:1px solid var(--line); backdrop-filter:blur(18px); }
     .brand { flex:0 0 auto; color:var(--text); font-size:18px; font-weight:760; letter-spacing:-.025em; text-decoration:none; }
     .topnav { display:flex; gap:4px; min-width:0; }
     .topnav a { color:var(--muted); border-radius:8px; padding:8px 10px; font-size:15px; text-decoration:none; white-space:nowrap; }
@@ -696,6 +697,8 @@ const html = `<!doctype html>
     @media (hover:none) and (pointer:coarse) { .hint-touch { display:inline; } .hint-desktop { display:none; } }
     .training-embed__frame-wrap, .training-lightbox__stage { position:relative; }
     .training-embed__frame-wrap #training-frame, .training-lightbox__stage #training-frame { position:absolute; top:0; left:0; width:1280px; height:720px; transform-origin:top left; }
+    @media (max-width:760px) { .search-results { position:fixed; left:16px; right:16px; width:auto; top:118px; } }
+    .training-newpage { white-space:nowrap; }
     .mobile-toc { width:100%; }
     .mobile-toc > summary { display:flex; align-items:center; gap:10px; min-height:40px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; color:var(--text); font-weight:600; cursor:pointer; list-style:none; }
     .mobile-toc > summary::-webkit-details-marker { display:none; }
@@ -704,13 +707,14 @@ const html = `<!doctype html>
     .mobile-toc__current { color:var(--muted); font-weight:400; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .mobile-toc__panel { margin-top:8px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); max-height:70vh; overflow:auto; }
     .mobile-toc__panel .side-group { padding-bottom:10px; }
+    .mobile-toc__panel .side-group > p { display:none; }
     .mobile-toc__panel a, .mobile-toc__home { display:block; padding:7px 4px; color:var(--muted); text-decoration:none; }
     .mobile-toc__panel a.is-active { color:var(--blue); }
     .mobile-toc__sections p { margin:8px 0 4px; font-weight:700; font-size:14px; }
     .mobile-toc__sections a { padding-left:14px; }
     @media (max-width:760px) {
       .topbar .search { flex:1 1 auto; width:auto; min-width:0; }
-      .mobile-nav { display:block; }
+      .mobile-nav { display:block; position:sticky; top:var(--topbar-h, 126px); z-index:20; padding:8px 0; background:var(--bg); }
       .table-wrap { overflow:visible; border:0; background:transparent; }
       .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap td { display:block; width:100%; min-width:0; max-width:none; }
       .table-wrap thead { display:none; }
@@ -719,7 +723,7 @@ const html = `<!doctype html>
       .table-wrap td + td { border-top:1px dashed var(--line); }
       .table-wrap td::before { content:attr(data-label); display:block; margin-bottom:2px; color:var(--soft); font-weight:600; font-size:13px; }
       .table-wrap td:first-child { font-weight:700; }
-      .table-wrap td code { overflow-wrap:break-word; word-break:normal; }
+      .table-wrap td code { white-space:normal; overflow-wrap:normal; word-break:normal; }
     }
 </style>
 </head>
@@ -845,6 +849,10 @@ const html = `<!doctype html>
     }
     const mobileToc = document.getElementById('mobile-toc');
     const mobileTocSections = document.getElementById('mobile-toc-sections');
+    const topbarEl = document.querySelector('.topbar');
+    const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-h', topbarEl.getBoundingClientRect().height + 'px');
+    syncTopbarHeight();
+    addEventListener('resize', syncTopbarHeight);
     const mobileTocCurrent = document.getElementById('mobile-toc-current');
     function updateMobileToc(article) {
       if (!mobileTocSections) return;
@@ -1093,4 +1101,5 @@ for (const article of articles) {
 }
 console.log(`Built ${outputPath}`);
 console.log(`Built ${agentIndexPath}`);
+await writeFile(resolve(dirname(outputPath), 'training.html'), presentationDocument, 'utf8');
 console.log(`Built ${llmsPath}`);

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 编程方法论 · AI 编程工作手册课件</title>
+<style>
+  :root{
+
+    --ink:#0a1f3d;
+    --ink-rgb:10,31,61;
+    --paper:#f1f3f5;
+    --paper-rgb:241,243,245;
+    --paper-tint:#e4e8ec;
+    --ink-tint:#152a4a;
+
+
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --serif-en:"Playfair Display","Source Serif 4",Georgia,serif;
+    --serif-body-en:"Source Serif 4",Georgia,serif;
+    --serif-zh:"Noto Serif SC",source-han-serif-sc,serif;
+    --sans-zh:"Noto Sans SC",source-han-sans-sc,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans-zh);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+
+  canvas.bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;transition:opacity 1.2s ease}
+  canvas#bg-light{opacity:0}
+  canvas#bg-dark{opacity:1}
+  body.light-bg canvas#bg-light{opacity:1}
+  body.light-bg canvas#bg-dark{opacity:0}
+
+
+
+  #deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;flex-wrap:nowrap;transition:transform .9s cubic-bezier(.77,0,.175,1);z-index:10;will-change:transform}
+  .slide{width:100vw;height:100vh;flex:0 0 100vw;position:relative;padding:6vh 6vw 10vh 6vw;display:flex;flex-direction:column;overflow:hidden}
+  .slide.light{color:var(--ink)}
+  .slide.dark{color:var(--paper)}
+
+
+  .slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background .7s ease}
+  .slide.light::before{background:rgba(var(--paper-rgb),.78);backdrop-filter:blur(3px)}
+  .slide.dark::before{background:rgba(var(--ink-rgb),.78);backdrop-filter:blur(3px)}
+
+  .slide.hero.light::before{background:rgba(var(--paper-rgb),.16);backdrop-filter:none}
+  .slide.hero.dark::before{background:rgba(var(--ink-rgb),.12);backdrop-filter:none}
+
+  .slide.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .slide.hero.light::after{background:linear-gradient(180deg,rgba(var(--paper-rgb),.28) 0%,rgba(var(--paper-rgb),0) 14%,rgba(var(--paper-rgb),0) 86%,rgba(var(--paper-rgb),.28) 100%)}
+  .slide.hero.dark::after{background:linear-gradient(180deg,rgba(var(--ink-rgb),.32) 0%,rgba(var(--ink-rgb),0) 14%,rgba(var(--ink-rgb),0) 86%,rgba(var(--ink-rgb),.32) 100%)}
+
+
+  .chrome{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  .chrome .left,.chrome .right{display:flex;gap:2.4em;align-items:center}
+  .chrome .sep{width:40px;height:1px;background:currentColor;opacity:.4}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .foot .title{font-family:var(--serif-zh);font-weight:400;letter-spacing:.05em;text-transform:none;opacity:.75;font-size:13px}
+
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:6px 14px;border:1px solid currentColor;opacity:.85}
+  .rule{width:100%;height:1px;background:currentColor;opacity:.25;margin:3vh 0}
+  .rule.v{width:1px;height:100%;margin:0}
+
+
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:2.6vh}
+  .display{font-family:var(--serif-en);font-weight:700;font-size:11vw;line-height:.92;letter-spacing:-.025em}
+  .display-zh{font-family:var(--serif-zh);font-weight:700;font-size:7.8vw;line-height:1.04;letter-spacing:-.005em}
+  .h1-zh{font-family:var(--serif-zh);font-weight:700;font-size:4.6vw;line-height:1.12;letter-spacing:-.005em}
+  .h2-zh{font-family:var(--serif-zh);font-weight:600;font-size:3.2vw;line-height:1.2;letter-spacing:0}
+  .h3-zh{font-family:var(--serif-zh);font-weight:500;font-size:1.9vw;line-height:1.35}
+  .body-zh{font-family:var(--sans-zh);font-weight:400;font-size:max(15px,1.22vw);line-height:1.75;opacity:.82;letter-spacing:.01em}
+  .body-serif{font-family:var(--serif-zh);font-weight:400;font-size:max(15px,1.3vw);line-height:1.65;opacity:.88}
+  .lead{font-family:var(--serif-zh);font-weight:400;font-size:1.9vw;line-height:1.4;opacity:.85}
+  .meta{font-family:var(--mono);font-size:max(11px,.88vw);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .big-num{font-family:var(--serif-en);font-weight:800;font-size:10vw;line-height:.85;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .mid-num{font-family:var(--serif-en);font-weight:700;font-size:5.5vw;line-height:.88;letter-spacing:-.02em;font-feature-settings:"tnum"}
+  .ghost{font-family:var(--serif-en);font-weight:900;font-size:34vw;line-height:.8;opacity:.06;letter-spacing:-.04em;position:absolute;font-feature-settings:"tnum"}
+  em{font-style:italic;font-family:var(--serif-en)}
+  .en{font-family:var(--serif-en);font-style:italic;font-weight:500}
+
+
+  .col{display:flex;flex-direction:column;gap:2.4vh}
+  .row{display:flex;align-items:center;gap:3vw}
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4vw 6vw;flex:1;align-content:center;padding:2vh 0}
+  .grid-9{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3vh 4vw;flex:1;align-content:center}
+  .grid-4{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4vh 6vw;flex:1;align-content:center}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;flex:1;align-content:center}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;flex:1;align-items:center}
+  .split-55{display:grid;grid-template-columns:55fr 45fr;gap:5vw;flex:1;align-items:stretch}
+  .fill{flex:1}
+  .center{align-items:center;justify-content:center;text-align:center}
+  .bottom-left{position:absolute;left:6vw;bottom:9vh;max-width:50vw}
+  .bottom-right{position:absolute;right:6vw;bottom:9vh;max-width:50vw;text-align:right}
+  .top-right{position:absolute;right:6vw;top:6vh;text-align:right}
+
+
+  .stat{display:flex;flex-direction:column;gap:1vh;align-items:flex-start}
+  .stat .n{font-family:var(--serif-en);font-weight:800;font-size:8vw;line-height:.88;letter-spacing:-.03em;font-feature-settings:"tnum"}
+  .stat .l{font-family:var(--sans-zh);font-size:max(13px,1.05vw);opacity:.7;margin-top:1vh;font-weight:400;line-height:1.5}
+  .stat .m{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin-bottom:.2vh}
+
+
+  .callout{padding:3vh 2.4vw;border-left:3px solid currentColor;position:relative;font-family:var(--serif-zh);font-size:max(15px,1.2vw);line-height:1.55;opacity:.92}
+  .slide.light .callout{background:rgba(var(--ink-rgb),.05)}
+  .slide.dark .callout{background:rgba(var(--paper-rgb),.06)}
+  .callout .cite{display:block;margin-top:1.6vh;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .callout .q-big{font-family:var(--serif-zh);font-weight:600;font-size:max(17px,1.6vw);line-height:1.42}
+
+
+  .plat{display:flex;flex-direction:column;justify-content:flex-end;padding:2vh 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+  .plat .name{font-family:var(--serif-zh);font-weight:700;font-size:1.8vw;margin-bottom:.6vh}
+  .plat .nb{font-family:var(--serif-en);font-weight:700;font-size:3.2vw;letter-spacing:-.02em;line-height:1;font-feature-settings:"tnum"}
+  .plat .sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-top:.6vh}
+  .plat .fill{font-family:var(--sans-zh);font-weight:300;font-size:2.4vw;opacity:.28;letter-spacing:-.01em;line-height:1}
+
+
+  .rowline{display:grid;grid-template-columns:1fr 2fr 1fr;gap:2vw;padding:2.2vh 0;border-top:1px solid currentColor;align-items:center;border-color:rgba(127,127,127,.25)}
+  .rowline:last-child{border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25)}
+  .rowline .k{font-family:var(--serif-zh);font-weight:700;font-size:1.7vw}
+  .rowline .v{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.2vw);opacity:.85;line-height:1.55}
+  .rowline .m{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;justify-self:end}
+
+
+  .pillar{display:flex;flex-direction:column;gap:1.8vh}
+  .pillar .ic{font-family:var(--serif-en);font-style:italic;font-size:2.6vw;opacity:.45;font-weight:400}
+  .pillar .ic svg{width:2.8vw;height:2.8vw;stroke-width:1.2;opacity:.7}
+  .pillar .t{font-family:var(--serif-zh);font-weight:700;font-size:2.4vw;line-height:1.1}
+  .pillar .d{font-family:var(--sans-zh);font-weight:400;font-size:max(14px,1.1vw);opacity:.76;line-height:1.6}
+
+
+  .sign{font-family:var(--serif-en);font-style:italic;font-weight:500;font-size:2vw;opacity:.7}
+  .hi{position:relative;display:inline}
+  .slide.dark .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--paper-rgb),.15);z-index:-1}
+  .slide.light .hi::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.05em;height:.28em;background:rgba(var(--ink-rgb),.08);z-index:-1}
+
+
+  .ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .ico-lg,.ico-md,.ico-sm{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+  .ico-lg{width:2.6vw;height:2.6vw;stroke-width:1.2;display:inline-block}
+  .ico-md{width:1.8vw;height:1.8vw;stroke-width:1.3;display:inline-block;vertical-align:-.4em}
+  .ico-sm{width:1.1vw;height:1.1vw;stroke-width:1.4;display:inline-block;vertical-align:-.15em;opacity:.7}
+
+
+  .img-slot{border:1.5px dashed rgba(127,127,127,.4);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1vh;padding:2vh 2vw;font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.55;position:relative;aspect-ratio:16/9;width:100%;max-height:56vh;margin-inline:auto;box-sizing:border-box}
+  .img-slot::before{content:"";position:absolute;inset:8px;border:1px solid currentColor;opacity:.2}
+  .img-slot .plus{font-size:2vw;font-weight:300;opacity:.5;letter-spacing:0}
+  .img-slot .label{position:relative;z-index:2;text-align:center}
+  .img-slot.r-4x3{aspect-ratio:4/3}
+  .img-slot.r-3x2{aspect-ratio:3/2}
+  .img-slot.r-1x1{aspect-ratio:1/1}
+
+
+  .frame-img{overflow:hidden;position:relative;background:rgba(0,0,0,.04);box-sizing:border-box;width:100%;border-radius:4px}
+  .slide.dark .frame-img{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+  .frame-img > img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .frame-cap{display:flex;justify-content:space-between;align-items:baseline;gap:1vw;margin-top:.8vh;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+  .frame-cap .pf{font-family:var(--serif-zh);font-weight:600;font-size:max(13px,1vw);letter-spacing:.04em;text-transform:none;opacity:.94}
+  .frame-cap .nb{font-family:var(--serif-en);font-style:italic;font-size:max(15px,1.2vw);letter-spacing:.02em;text-transform:none;opacity:.88}
+  .frame-cap .idx{font-family:var(--mono);opacity:.5}
+  figure.tile{display:flex;flex-direction:column;margin:0;min-width:0}
+  figure.tile > .frame-img{flex:0 0 auto}
+
+
+  #nav{position:fixed;left:50%;bottom:2.6vh;transform:translateX(-50%);z-index:30;display:flex;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #nav .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s ease;border:0;padding:0}
+  #nav .dot:hover{background:rgba(255,255,255,.5);transform:scale(1.15)}
+  #nav .dot.active{background:rgba(255,255,255,.95);width:22px;border-radius:999px}
+  body.light-bg #nav{background:rgba(255,255,255,.25)}
+  body.light-bg #nav .dot{background:rgba(var(--ink-rgb),.25)}
+  body.light-bg #nav .dot.active{background:rgba(var(--ink-rgb),.9)}
+  #hint{position:fixed;bottom:3vh;right:3vw;z-index:30;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.4;mix-blend-mode:difference;color:#aaa}
+
+
+
+
+  .frame{flex:1;display:flex;flex-direction:column;min-height:0}
+
+  .frame.grid-2-7-5,
+  .frame.grid-2-6-6,
+  .frame.grid-2-8-4,
+  .frame.grid-3-3,
+  .frame.grid-6{display:grid}
+
+
+  .h-hero{
+    font-family:var(--serif-zh);
+    font-weight:900;
+    font-size:10vw;
+    line-height:.96;
+    letter-spacing:-.02em;
+  }
+  .h-xl{
+    font-family:var(--serif-zh);
+    font-weight:700;
+    font-size:6.2vw;
+    line-height:1.08;
+    letter-spacing:-.01em;
+  }
+  .h-sub{
+    font-family:var(--serif-zh);
+    font-weight:500;
+    font-size:3.1vw;
+    line-height:1.25;
+    letter-spacing:0;
+    opacity:.7;
+  }
+  .h-md{
+    font-family:var(--serif-zh);
+    font-weight:600;
+    font-size:2.3vw;
+    line-height:1.3;
+  }
+
+  .h-hero-en,.h-xl-en{font-family:var(--serif-en);letter-spacing:-.025em}
+
+
+  .lead{
+    font-family:var(--serif-zh);
+    font-weight:400;
+    font-size:1.75vw;
+    line-height:1.5;
+    opacity:.86;
+  }
+
+
+  .meta-row{
+    display:flex;
+    gap:1.2em;
+    align-items:baseline;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:max(12px,.92vw);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.6;
+  }
+
+
+  .stat-card{
+    display:flex;
+    flex-direction:column;
+    gap:.8vh;
+    align-items:flex-start;
+    padding-top:1.6vh;
+    border-top:1px solid currentColor;
+    border-color:rgba(127,127,127,.3);
+  }
+  .stat-card .stat-label{
+    font-family:var(--mono);
+    font-size:max(10px,.78vw);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    opacity:.55;
+  }
+  .stat-card .stat-nb{
+    font-family:var(--serif-en);
+    font-weight:800;
+    font-size:5.8vw;
+    line-height:.9;
+    letter-spacing:-.03em;
+    font-feature-settings:"tnum";
+    margin-top:.4vh;
+  }
+  .stat-card .stat-nb .stat-unit{
+    font-family:var(--serif-zh);
+    font-weight:500;
+    font-size:.38em;
+    letter-spacing:0;
+    opacity:.72;
+    margin-left:.14em;
+  }
+  .stat-card .stat-note{
+    font-family:var(--sans-zh);
+    font-weight:400;
+    font-size:max(13px,1.05vw);
+    line-height:1.5;
+    opacity:.72;
+    margin-top:.6vh;
+  }
+
+  .grid-4 .stat-card .stat-nb{font-size:7.5vw}
+
+  .grid-3 .stat-card .stat-nb{font-size:6.8vw}
+
+
+  .pipeline-section{
+    margin-top:4.4vh;
+    padding-top:2.8vh;
+    border-top:1px dashed rgba(127,127,127,.32);
+  }
+  .pipeline-section:first-of-type{
+    border-top:0;
+    padding-top:0;
+    margin-top:3vh;
+  }
+  .pipeline-label{
+    font-family:var(--mono);
+    font-size:max(11px,.85vw);
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    opacity:.62;
+    margin-bottom:2.2vh;
+  }
+  .pipeline{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1.2vw;
+  }
+  .pipeline[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+  .pipeline[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+  .pipeline[data-cols="6"]{grid-template-columns:repeat(6,1fr)}
+  .step{
+    display:flex;
+    flex-direction:column;
+    gap:.8vh;
+    padding-top:1.4vh;
+    border-top:1px solid currentColor;
+    border-color:rgba(127,127,127,.35);
+  }
+  .step-nb{
+    font-family:var(--serif-en);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.15vw;
+    opacity:.45;
+  }
+  .step-title{
+    font-family:var(--sans-zh);
+    font-weight:700;
+    font-size:1.55vw;
+    letter-spacing:.01em;
+    line-height:1.2;
+  }
+  .step-desc{
+    font-family:var(--sans-zh);
+    font-weight:400;
+    font-size:max(12px,.95vw);
+    line-height:1.45;
+    opacity:.72;
+  }
+
+
+
+  .grid-2-7-5{display:grid;grid-template-columns:7fr 5fr;gap:3vw 4vh;align-items:start}
+  .grid-2-6-6{display:grid;grid-template-columns:1fr 1fr;gap:3vw 4vh;align-items:start}
+  .grid-2-8-4{display:grid;grid-template-columns:8fr 4fr;gap:3vw 4vh;align-items:start}
+  .grid-3-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:minmax(0,1fr);
+    gap:2.4vh 2vw;
+  }
+
+
+
+
+  figure.frame-img{margin:0;display:flex;flex-direction:column;min-width:0}
+  .img-cap{
+    display:block;
+    margin-top:.8vh;
+    font-family:var(--mono);
+    font-size:max(10px,.8vw);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    opacity:.6;
+  }
+
+  .callout-src{
+    display:block;
+    margin-top:1.6vh;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    opacity:.6;
+  }
+
+
+  .chrome{font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+  .foot{font-family:var(--mono);font-size:max(11px,.78vw);letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+
+
+  @media (max-width:900px){
+    .display{font-size:16vw}
+    .display-zh{font-size:12vw}
+    .h1-zh{font-size:7vw}
+    .h-hero{font-size:14vw}
+    .h-xl{font-size:9vw}
+    .pipeline{grid-template-columns:repeat(2,1fr)}
+    .grid-2-7-5,.grid-2-6-6,.grid-2-8-4{grid-template-columns:1fr}
+  }
+
+
+
+  .speaker-notes{
+    display:none;
+  }
+  @media print{
+    .speaker-notes{
+      display:block !important;
+      padding:10pt 12pt;
+      margin-top:10pt;
+      border-top:1pt dashed #999;
+      font-family:var(--sans-zh);
+      font-size:9pt;
+      line-height:1.45;
+      color:#333;
+      page-break-inside:avoid;
+    }
+    .speaker-notes .ts{font-family:var(--mono);font-size:8pt;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 4pt}
+    .speaker-notes .td{margin:0 0 4pt}
+    .speaker-notes .sp{margin:4pt 0;padding:4pt 8pt;border-left:2pt solid #888;background:#fafafa;font-style:normal}
+    .speaker-notes .dm{margin:4pt 0 0;opacity:.75}
+    body{background:#fff !important}
+    .frame,.chrome,.foot{color:#000 !important;background:transparent !important}
+  }
+
+
+
+  .decision-grid .stat-card{padding-top:.8vh}
+  .decision-grid .stat-card .stat-nb{font-size:3.8vw!important}
+  .decision-grid .stat-card .stat-note{font-size:max(11px,.82vw);line-height:1.3}
+  .compact-pipeline{margin-top:.8vh!important;padding-top:1.1vh!important}
+  .compact-pipeline .pipeline-label{margin-bottom:.8vh;font-size:max(10px,.68vw)}
+  .compact-pipeline .step{padding-top:.7vh;gap:.35vh}
+  .compact-pipeline .step-title{font-size:1.15vw}
+  .compact-pipeline .step-desc{font-size:max(10px,.72vw);line-height:1.25}
+  .compact-grid3{margin-top:1.8vh!important;gap:1.4vw 1.8vw!important}
+  .compact-grid3 .pillar{gap:.8vh}
+  .compact-grid3 .pillar .ic{font-size:1.8vw}
+  .compact-grid3 .pillar .t{font-size:1.8vw}
+  .compact-grid3 .pillar .d{font-size:max(11px,.82vw);line-height:1.35}
+  .compact-table .rowline{padding:1.15vh 0}
+  .compact-table .rowline .k{font-size:1.45vw}
+  .compact-table .rowline .v{font-size:max(12px,.95vw);line-height:1.35}
+  .compact-table .rowline .m{font-size:9px}
+  .compact-split{margin-top:2vh!important;gap:3vw!important}
+  .compact-split .body-zh{font-size:max(12px,1vw);line-height:1.45}
+  .compact-split .col{gap:.45vh!important}
+  .compact-governance{margin-top:2.2vh!important;gap:1.4vw 2vw!important}
+  .compact-governance .pillar{gap:.7vh}
+  .compact-governance .pillar .t{font-size:1.8vw}
+  .compact-governance .pillar .d{font-size:max(11px,.82vw);line-height:1.35}
+
+
+
+  .slide:nth-of-type(2) .frame{zoom:.96;width:104.17%}
+  .slide:nth-of-type(6) .frame{zoom:.88;width:113.64%}
+  .slide:nth-of-type(7) .frame{zoom:.82;width:121.95%}
+  .slide:nth-of-type(9) .frame{zoom:.96;width:104.17%}
+  .slide:nth-of-type(11) .frame{zoom:.94;width:106.38%}
+  .slide:nth-of-type(14) .frame{zoom:.82;width:121.95%}
+  .slide:nth-of-type(20) .frame{zoom:.69;width:144.93%}
+  .slide:nth-of-type(21) .frame{zoom:.94;width:106.38%}
+  .slide:nth-of-type(28) .frame{zoom:.80;width:125%}
+  .slide:nth-of-type(29) .frame{zoom:.66;width:151.52%}
+  .slide:nth-of-type(32) .frame{zoom:.94;width:106.38%}
+  .slide:nth-of-type(35) .frame{zoom:.80;width:125%}
+
+
+  .slide:nth-of-type(27) .frame{zoom:.92;width:108.7%}
+  .slide:nth-of-type(28) .frame{zoom:.68;width:147.06%}
+  .slide:nth-of-type(29) .frame{zoom:.52;width:192.31%}
+  .slide:nth-of-type(35) .frame{zoom:.66;width:151.52%}
+
+  .slide:nth-of-type(7) .callout{margin-top:.4vh!important;padding:.8vh 1.2vw!important}
+  .slide:nth-of-type(35) .callout{margin-top:1vh!important;padding:1vh 1.4vw!important}
+
+  .slide:nth-of-type(35) .frame{zoom:.58;width:172.42%}
+
+  .slide:nth-of-type(27) .callout{margin-top:.8vh!important;padding:1vh 1.3vw!important}
+  .slide:nth-of-type(27) .frame{zoom:.90;width:111.11%}
+  .slide:nth-of-type(28) .frame{zoom:.60;width:166.67%}
+  .slide:nth-of-type(28) .callout{margin-top:.8vh!important;padding:1vh 1.3vw!important}
+
+
+  .total-map-frame{padding-top:2.5vh!important}
+  .total-map-frame .kicker{margin-bottom:1.2vh}
+  .total-map-frame .h-xl{font-size:4.3vw;line-height:1.05}
+  .total-map-frame .lead{font-size:1.35vw;line-height:1.35;margin-top:.6vh!important}
+  .total-map{display:flex;flex-direction:column;gap:1.2vh;margin-top:1.2vh;flex:1;min-height:0}
+  .map-row{display:grid;grid-template-columns:1fr .18fr 1fr .18fr 1fr .18fr 1fr;gap:.7vw;align-items:stretch}
+  .map-node{border:1px solid currentColor;border-radius:2px;padding:1.2vh 1vw;background:rgba(127,127,127,.06);min-height:12.2vh;display:flex;flex-direction:column;justify-content:center}
+  .map-node .map-nb{font-family:var(--mono);font-size:.68vw;letter-spacing:.18em;opacity:.55}
+  .map-node .map-title{font-family:var(--serif-zh);font-weight:700;font-size:1.55vw;line-height:1.18;margin-top:.55vh}
+  .map-node .map-sub{font-family:var(--sans-zh);font-size:.86vw;line-height:1.35;opacity:.72;margin-top:.55vh}
+  .map-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--serif-en);font-size:1.8vw;opacity:.5}
+  .map-row.support .map-node{min-height:9.6vh;padding:1vh .9vw}
+  .map-row.support .map-title{font-size:1.25vw}
+  .map-row.support .map-sub{font-size:.75vw}
+  .map-row.support .map-arrow{font-size:1.4vw}
+  .map-caption{font-family:var(--mono);font-size:.68vw;letter-spacing:.16em;opacity:.55;padding-top:.2vh}
+  .flow-diagram .pipeline{position:relative}
+  .flow-diagram .step{position:relative}
+  .flow-diagram .step:not(:last-child)::after{content:"→";position:absolute;right:-.55vw;top:31%;font-family:var(--serif-en);font-size:1.25vw;opacity:.5;z-index:2}
+  .nested-diagram{height:28vh;position:relative;border:1px solid currentColor;border-radius:3px;padding:1.3vh 1.2vw;margin-top:2vh;background:rgba(127,127,127,.04)}
+  .nested-layer{position:relative;height:100%;border:1px solid currentColor;border-radius:3px;padding:1.1vh 1vw}
+  .nested-layer .nested-label{font-family:var(--mono);font-size:.72vw;letter-spacing:.16em;opacity:.65}
+  .nested-layer .nested-title{font-family:var(--serif-zh);font-size:1.35vw;font-weight:700;margin-top:.45vh}
+  .nested-layer .nested-desc{font-family:var(--sans-zh);font-size:.8vw;line-height:1.35;opacity:.72;margin-top:.4vh}
+  .nested-layer.loop{background:rgba(var(--ink-rgb),.03)}
+  .nested-layer.harness{margin:1.2vh 1.1vw 0;padding-right:1vw;background:rgba(var(--ink-rgb),.045)}
+  .nested-layer.context{margin:1.2vh 1.1vw 0;padding-right:1vw;background:rgba(var(--ink-rgb),.065)}
+  .nested-layer.prompt{margin:1.2vh 1.1vw 0;background:rgba(var(--ink-rgb),.09)}
+  .nested-layer.prompt .nested-desc{font-size:.76vw}
+  .evidence-stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1vw;align-items:end;height:28vh;margin-top:1.5vh}
+  .evidence-step{border:1px solid currentColor;border-bottom:3px solid currentColor;padding:1vh .8vw;display:flex;flex-direction:column;justify-content:flex-start;background:rgba(127,127,127,.05)}
+  .evidence-step:nth-child(1){height:7vh}.evidence-step:nth-child(2){height:10vh}.evidence-step:nth-child(3){height:14vh}.evidence-step:nth-child(4){height:19vh}.evidence-step:nth-child(5){height:24vh}
+  .evidence-step .e-nb{font-family:var(--mono);font-size:.68vw;letter-spacing:.12em;opacity:.62}
+  .evidence-step .e-title{font-family:var(--serif-zh);font-weight:700;font-size:1.15vw;line-height:1.2;margin-top:.45vh}
+  .evidence-step .e-desc{font-family:var(--sans-zh);font-size:.7vw;line-height:1.3;opacity:.72;margin-top:.4vh}
+  .risk-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:1.2vh}
+  .risk-strip>div{padding:.8vh 1vw;border-top:1px solid currentColor;font-family:var(--sans-zh);font-size:.78vw;line-height:1.3}
+  .risk-strip b{font-family:var(--serif-zh);font-size:1vw}
+
+  .nested-layer.harness{height:82%}
+  .nested-layer.context{height:70%}
+  .nested-layer.prompt{height:55%}
+  .nested-layer .nested-desc{font-size:.66vw;line-height:1.2}
+
+  .nested-diagram{height:22vh;padding:.8vh .9vw;margin-top:1.2vh}
+  .nested-layer{padding:.7vh .8vw}
+  .nested-layer.harness,.nested-layer.context,.nested-layer.prompt{margin-top:.7vh}
+  .nested-layer .nested-title{font-size:1.05vw;margin-top:.25vh}
+  .nested-layer .nested-label{font-size:.62vw}
+  .nested-layer .nested-desc{font-size:.58vw}
+
+  .nested-bars{height:25vh!important;padding:0!important;overflow:hidden}
+  .nested-band{position:absolute;border:1px solid currentColor;border-radius:3px;padding:.7vh .9vw;display:flex;flex-direction:column;gap:.25vh;background:rgba(127,127,127,.04)}
+  .nested-band .nested-label{font-family:var(--mono);font-size:.62vw;letter-spacing:.16em;opacity:.65}
+  .nested-band strong{font-family:var(--serif-zh);font-size:1.02vw;line-height:1.2}
+  .band-loop{top:.7vh;left:.8vw;right:.8vw;height:23.3vh}
+  .band-harness{top:4.2vh;left:2.4vw;right:2.4vw;height:18vh;background:rgba(var(--ink-rgb),.035)}
+  .band-context{top:7.7vh;left:4vw;right:4vw;height:12.6vh;background:rgba(var(--ink-rgb),.055)}
+  .band-prompt{top:11.2vh;left:5.6vw;right:5.6vw;height:8.4vh;background:rgba(var(--ink-rgb),.08)}
+
+  .gpt-visual-frame{width:100%;margin:1.4vh 0 0;display:flex;justify-content:center;align-items:center;overflow:hidden;border:1px solid rgba(36,98,182,.28);border-radius:18px;background:linear-gradient(135deg,rgba(7,18,42,.94),rgba(19,30,66,.88));box-shadow:0 14px 38px rgba(11,43,106,.16)}
+  .gpt-visual-wide{width:100%;height:auto;max-height:57vh;object-fit:contain;display:block}
+  .gpt-visual-medium{width:100%;height:auto;max-height:58vh;object-fit:contain;display:block}
+  .gpt-visual-caption{display:flex;justify-content:space-between;gap:2vw;margin-top:.8vh;color:var(--muted);font-family:'Noto Sans SC',sans-serif;font-size:clamp(10px,.9vw,14px);letter-spacing:.02em}
+  .gpt-visual-caption b{color:var(--ink)}
+  .slide.dark .gpt-visual-frame{border-color:rgba(107,160,255,.38);box-shadow:0 18px 50px rgba(20,52,130,.28)}
+  .slide.dark .gpt-visual-caption b{color:#eaf2ff}
+
+
+
+  .gpt-visual-frame{
+    width:min(100%,62vw);
+    height:auto;
+    min-height:0;
+    flex:0 0 auto;
+    align-self:center;
+    overflow:visible;
+    padding:0;
+  }
+  .gpt-visual-wide,.gpt-visual-medium{
+    display:block;
+    width:100%;
+    height:auto;
+    max-width:100%;
+    max-height:none;
+    object-fit:contain;
+  }
+  .slide:nth-of-type(6) .frame{zoom:1;width:auto}
+  .slide:nth-of-type(4) .gpt-visual-frame,
+  .slide:nth-of-type(6) .gpt-visual-frame,
+  .slide:nth-of-type(10) .gpt-visual-frame,
+  .slide:nth-of-type(26) .gpt-visual-frame{margin-top:1.2vh;margin-bottom:.4vh}
+  .slide.dark .gpt-visual-caption{color:rgba(241,243,245,.72)}
+  .slide.dark .gpt-visual-caption b{color:#f1f3f5}
+
+</style>
+<style id="final-overrides">
+.tools-grid{align-items:start!important;flex:0 0 auto!important;grid-auto-rows:auto!important;margin-top:4vh}.tools-grid .plain-card{justify-content:flex-start!important;gap:1.4vh;min-height:22vh!important;height:auto!important;align-self:start!important}
+.tools-grid + .plain-conclusion{margin-top:6vh}
+.tools-grid .plain-card .card-title{margin-top:1vh}
+@media(max-width:1000px){.slide{overflow-y:auto!important;-webkit-overflow-scrolling:touch}.slide .plain-frame{padding-bottom:12vh}}
+
+
+  .chrome,.foot,.kicker,.meta-row,#hint{display:none!important}
+  .slide{padding:5vh 5vw 6vh!important}
+  .frame{padding-top:1vh!important}
+  .h-xl{font-size:clamp(34px,4.5vw,72px)!important;line-height:1.12!important}
+  .h-hero{font-size:clamp(56px,8vw,132px)!important}
+  .lead,.body-zh,.body-serif{font-size:clamp(17px,1.35vw,23px)!important;line-height:1.55!important}
+  .h2-zh,.pillar .t,.rowline .k{font-size:clamp(22px,2vw,34px)!important}
+  .pillar .d,.rowline .v,.stat-card .stat-note,.step-desc{font-size:clamp(16px,1.12vw,20px)!important;line-height:1.5!important}
+  .meta,.m,.stat-label,.step-nb,.pipeline-label,.frame-cap,.cite,.pillar .ic{display:none!important}
+  .rowline{padding:2.1vh 0!important;grid-template-columns:1fr!important;min-height:7.2vh}
+  .rowline .v{font-size:clamp(18px,1.28vw,24px)!important;line-height:1.5!important}
+  .frame > .grid-3,.frame > .grid-4,.frame > .grid-3-3,.frame > .grid-2-6-6,.frame > .split,.frame > .split-55{align-content:stretch!important;align-items:stretch!important;min-height:0}
+  .frame > .col{flex:1;justify-content:space-between;min-height:0}
+  .frame > .grid-3 .pillar,.frame > .grid-3-3 .pillar{justify-content:center;min-height:15vh}
+  .frame > .grid-4 .stat-card{justify-content:center;min-height:16vh}
+  .frame > .grid-4,.frame > .grid-3,.frame > .grid-3-3{width:100%}
+  .callout{padding:2vh 2vw!important;font-size:clamp(18px,1.35vw,24px)!important}
+  .tool-strip,.recovery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;margin-top:2.4vh}
+  .tool-strip>div,.recovery-grid>div{border-top:2px solid currentColor;padding:1.6vh 1vw;display:flex;flex-direction:column;gap:.7vh}
+  .tool-strip strong,.recovery-grid b{font-family:var(--serif-zh);font-size:clamp(20px,1.5vw,27px)}
+  .tool-strip span,.recovery-grid span{font-size:clamp(15px,1.05vw,19px);line-height:1.45;opacity:.78}
+  .recovery-grid{grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:3vh}
+  .recovery-grid>div{min-height:15vh}
+
+  .image-dominant{background:#000!important;color:#f1f3f5!important;padding:0!important}
+  .image-dominant::before{background:#000!important;backdrop-filter:none!important}
+  .image-dominant .frame{width:100vw!important;height:100vh!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:0!important}
+  .image-dominant .h-xl{position:absolute;z-index:3;top:4vh;left:5vw;right:5vw;align-self:auto;font-size:clamp(34px,4vw,64px)!important;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+  .image-dominant .lead{display:none!important}
+  .image-dominant .gpt-visual-frame{width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important}
+  .image-dominant .gpt-visual-wide,.image-dominant .gpt-visual-medium{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;object-fit:contain!important;border-radius:0!important}
+  .image-dominant .gpt-visual-caption{display:none!important}
+  .image-dominant .callout{display:none!important}
+  .image-dominant .callout .q-big{font-size:clamp(18px,1.4vw,24px)!important}
+  .image-total,.image-total::before,.image-total .gpt-visual-frame{background:#000103!important}
+  .image-internal,.image-internal::before,.image-internal .gpt-visual-frame{background:#000616!important}
+  .image-harness,.image-harness::before,.image-harness .gpt-visual-frame{background:#01112c!important}
+  .image-evidence,.image-evidence::before,.image-evidence .gpt-visual-frame{background:#010316!important}
+  .slide.light{background:#f1f3f5}
+  .slide.dark{background:#0a1f3d}
+</style>
+<style id="plain-visual-system">
+
+.plain-frame{position:relative;z-index:2;padding-top:3.4vh!important;min-height:78vh}
+.plain-title{font-family:var(--serif-zh);font-size:clamp(34px,4.2vw,68px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:90vw}
+.plain-subtitle{font-size:clamp(18px,1.35vw,25px);line-height:1.45;opacity:.78;margin:1.1vh 0 2.5vh;max-width:86vw}
+.plain-conclusion{font-family:var(--serif-zh);font-size:clamp(20px,1.55vw,30px);line-height:1.3;margin-top:2.4vh;padding:1.8vh 1.6vw;border-left:3px solid currentColor;background:rgba(127,167,255,.09)}
+.hero-intro{display:grid;grid-template-columns:180px 1fr;gap:5vw;align-items:center;margin:13vh 0 0 3vw}.hero-mark{font:700 48px/.86 var(--mono);letter-spacing:-.08em;color:#4e93ff;text-shadow:0 0 24px #4e93ff}.hero-mark span{font-size:17px;letter-spacing:.22em;color:#b8c8ff}.hero-claim{font-size:clamp(20px,1.7vw,30px);opacity:.7}.hero-big{font-family:var(--serif-zh);font-size:clamp(42px,5.3vw,86px);line-height:1.08;margin-top:1.2vh}.hero-note{font-size:clamp(17px,1.25vw,23px);opacity:.65;margin-top:2vh}.hero-bottom{position:absolute;left:6vw;right:6vw;bottom:9vh;border-top:1px solid rgba(255,255,255,.3);padding-top:2vh;font-size:clamp(17px,1.2vw,22px);letter-spacing:.06em;opacity:.8}
+.four-decisions,.shift-grid,.environment-grid,.assessment-grid,.task-grid,.contract-grid,.responsibility-grid{display:grid;gap:1.25vw;margin-top:2vh}.four-decisions{grid-template-columns:repeat(4,1fr)}.shift-grid{grid-template-columns:repeat(3,1fr)}.environment-grid{grid-template-columns:repeat(4,1fr)}.assessment-grid{grid-template-columns:repeat(5,1fr)}.task-grid{grid-template-columns:repeat(3,1fr)}.contract-grid{grid-template-columns:repeat(4,1fr)}.responsibility-grid{grid-template-columns:repeat(3,1fr)}
+.plain-card{border:1px solid currentColor;border-radius:14px;padding:2.1vh 1.25vw;min-height:17vh;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.035);transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;cursor:pointer}.plain-card:hover,.plain-card.is-selected{transform:translateY(-5px);border-color:#62a4ff;background:rgba(60,126,240,.16);box-shadow:0 10px 30px rgba(0,0,0,.18)}.card-label{font:600 16px/1.2 var(--mono);letter-spacing:.08em;opacity:.6}.card-title{font-size:clamp(21px,1.65vw,31px);font-weight:600;line-height:1.2;margin:.8vh 0}.card-text{font-size:clamp(17px,1.18vw,22px);line-height:1.5;opacity:.78}.four-decisions .plain-card{min-height:25vh}.assessment-grid .plain-card{min-height:23vh}.task-grid .plain-card{min-height:21vh}.contract-grid .plain-card{min-height:16vh}.responsibility-grid .plain-card{min-height:15vh}
+.visual-panel{height:66vh;margin-top:1vh;border-radius:18px;overflow:hidden;background:#020611;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(130,168,255,.35);box-shadow:0 22px 60px rgba(0,0,0,.35)}.visual-panel img{width:100%;height:100%;object-fit:contain;display:block}
+.architecture-map{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:stretch;gap:1vw;margin-top:2vh}.arch-node{padding:2.4vh 1.6vw;border:1px solid currentColor;border-radius:16px;background:rgba(28,95,194,.09);min-height:29vh}.arch-index{font:600 16px var(--mono);opacity:.55}.arch-title{font-size:clamp(25px,2.1vw,39px);font-weight:600;margin:2vh 0 1.4vh}.arch-text{font-size:clamp(17px,1.25vw,24px);line-height:1.55;opacity:.82}.arch-text span{opacity:.6}.arch-arrow{display:flex;align-items:center;justify-content:center;font-size:38px;opacity:.55}.infra-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:2vh}.infra-strip span{padding:1.4vh 1vw;border-top:2px solid currentColor;font-size:clamp(16px,1.12vw,21px);line-height:1.45;opacity:.82}.infra-strip b{display:block;font-size:1.12em;margin-bottom:.4vh}
+.amplifier{margin-top:2.6vh;border:1px solid currentColor;border-radius:16px;padding:1.8vh 1.4vw}.amp-label{font:600 13px var(--mono);opacity:.55;margin-bottom:1.2vh}.amp-line{display:flex;align-items:center;gap:1.1vw;flex-wrap:wrap;font-size:clamp(18px,1.35vw,25px)}.amp-line i{font-style:normal;opacity:.5}.amp-line b{font-size:28px;color:#3b8cff}.amp-line strong{color:#3b8cff}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;position:relative;margin-top:6vh}.timeline:before{content:"";position:absolute;left:3%;right:3%;top:34px;height:2px;background:linear-gradient(90deg,#5a95ff,#a777ff)}.time-node{position:relative;z-index:1;padding:3vh 1.4vw 2vh;border:1px solid currentColor;border-radius:16px;background:rgba(8,15,36,.86);min-height:25vh}.time-node b{display:inline-flex;width:68px;height:68px;border-radius:50%;align-items:center;justify-content:center;background:#142f68;border:2px solid #6fa5ff;color:#fff;font-size:18px}.time-node span{display:block;font-size:clamp(18px,1.35vw,25px);line-height:1.45;margin-top:2vh}.timeline-foot{margin-top:3vh;padding:2vh 1.5vw;border-left:3px solid #65a6ff;font-size:clamp(19px,1.5vw,29px);line-height:1.4}
+.permission-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin-top:5vh;position:relative}.permission-band:before{content:"";position:absolute;top:50%;left:5%;right:5%;height:3px;background:linear-gradient(90deg,#92b9ff,#6d8cff,#a57aff,#ff8b85);z-index:0}.permission-band>div{position:relative;z-index:1;min-height:29vh;padding:2.4vh 1.1vw;border:1px solid currentColor;border-radius:18px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;transition:.22s;cursor:pointer}.permission-band>div:hover,.permission-band>div.is-selected{transform:translateY(-7px);border-color:#85b3ff;box-shadow:0 14px 34px rgba(49,104,240,.3)}.permission-band b{font-size:clamp(21px,1.65vw,31px);line-height:1.2}.permission-band span{font-size:clamp(17px,1.2vw,22px);line-height:1.5;opacity:.78;margin-top:1.4vh}
+.metr-chart{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-top:7vh}.metric-bar{padding:2.6vh 1.5vw;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(255,255,255,.04)}.metric-head{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(19px,1.35vw,25px)}.metric-head b{font-size:clamp(24px,2vw,36px);color:#89bdff}.bar-track{height:26px;background:rgba(255,255,255,.12);border-radius:999px;margin:3vh 0 1.8vh;overflow:hidden}.bar-track i{height:100%;display:block;background:linear-gradient(90deg,#4f8dff,#a67cff);border-radius:999px}.uncertain .bar-track i{background:linear-gradient(90deg,#6b7590,#bd8bcf)}.metric-bar p{font-size:clamp(17px,1.15vw,21px);line-height:1.5;opacity:.75}
+.three-stage{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;margin-top:7vh}.three-stage>div:not(.stage-arrow){min-height:25vh;padding:3vh 1.5vw;border:1px solid currentColor;border-radius:18px;display:flex;flex-direction:column;justify-content:center;background:rgba(50,90,180,.08)}.three-stage b{font-size:clamp(17px,1.25vw,23px);opacity:.6}.three-stage strong{font-size:clamp(30px,2.6vw,46px);margin:.8vh 0}.three-stage span{font-size:clamp(18px,1.3vw,24px);line-height:1.45;opacity:.8}.stage-arrow{font-size:44px;text-align:center;opacity:.5}
+.before-after{display:grid;grid-template-columns:1fr 80px 1.55fr;align-items:stretch;gap:1.2vw;margin-top:2.5vh}.before,.after{border-radius:16px;padding:2.6vh 1.6vw;border:1px solid currentColor}.before{background:rgba(214,95,96,.1)}.after{background:rgba(52,142,116,.1)}.before small,.after small{font:600 13px var(--mono);opacity:.6}.before h3{font-size:clamp(24px,2vw,36px);margin:2.5vh 0}.before ul{list-style:none;font-size:clamp(17px,1.2vw,22px);line-height:1.8;opacity:.8}.after p{font-size:clamp(17px,1.18vw,22px);line-height:1.45;margin:1.2vh 0}.after b{display:inline-block;width:55px}.flow-arrow{display:flex;align-items:center;justify-content:center;font-size:42px;opacity:.5}
+.spec-flow,.pilot-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin-top:5vh}.spec-flow>div,.pilot-flow>div{border:1px solid currentColor;border-radius:16px;padding:2.6vh 1.2vw;min-height:24vh;background:rgba(45,113,212,.08);display:flex;flex-direction:column;justify-content:center}.spec-flow b,.pilot-flow b{font:700 28px var(--mono);color:#5f9dff}.spec-flow strong,.pilot-flow span{font-size:clamp(22px,1.75vw,32px);margin:.8vh 0}.spec-flow span,.pilot-flow small{font-size:clamp(17px,1.2vw,22px);line-height:1.5;opacity:.76}.file-tree{margin-top:2.2vh;border:1px dashed currentColor;border-radius:14px;padding:1.6vh 1.2vw;display:flex;gap:1vw;align-items:center;flex-wrap:wrap}.file-tree span{font-size:17px;opacity:.65}.file-tree code{font:17px/1.4 var(--mono);color:#5c9cff}.spec-flow{grid-template-columns:repeat(4,1fr)}
+.verify-validate{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-top:6vh}.vv-card{min-height:30vh;border:1px solid currentColor;border-radius:18px;padding:3vh 1.6vw}.vv-tag{font:600 13px var(--mono);opacity:.6}.vv-card h3{font-size:clamp(27px,2.3vw,42px);margin:1.6vh 0}.vv-card p{font-size:clamp(18px,1.3vw,24px);line-height:1.55;opacity:.8}.vv-quote{margin-top:2.4vh;padding-top:1.4vh;border-top:1px solid currentColor;font-size:clamp(17px,1.2vw,22px);opacity:.7}.vv-arrow{text-align:center;font-size:46px;opacity:.55}
+.evidence-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:5vh}.evidence-ladder>div{min-height:31vh;border-radius:16px;border:1px solid currentColor;padding:2.5vh 1vw;display:flex;flex-direction:column;justify-content:space-between;transition:.22s;cursor:pointer}.evidence-ladder>div:nth-child(1){background:rgba(185,80,98,.12)}.evidence-ladder>div:nth-child(2){background:rgba(196,142,72,.12)}.evidence-ladder>div:nth-child(3){background:rgba(110,143,197,.13)}.evidence-ladder>div:nth-child(4){background:rgba(74,150,165,.13)}.evidence-ladder>div:nth-child(5){background:rgba(74,166,119,.14)}.evidence-ladder>div:hover,.evidence-ladder>div.is-selected{transform:translateY(-7px);box-shadow:0 14px 32px rgba(0,0,0,.2);border-color:#85b3ff}.evidence-ladder b{font-size:clamp(22px,1.65vw,31px)}.evidence-ladder span{font-size:clamp(18px,1.25vw,24px);line-height:1.5;margin:2vh 0}.evidence-ladder em{font-style:normal;font-size:clamp(16px,1.1vw,20px);opacity:.68}
+.oracle-compare{display:grid;grid-template-columns:1fr 80px 1fr;align-items:stretch;margin-top:5vh}.oracle-side{border:1px solid currentColor;border-radius:18px;padding:3vh 1.6vw}.oracle-side.weak{background:rgba(190,74,97,.12)}.oracle-side.strong{background:rgba(64,148,112,.12)}.oracle-title{font-size:clamp(26px,2vw,38px);font-weight:600;margin-bottom:2vh}.oracle-side p{font-size:clamp(18px,1.28vw,24px);line-height:1.6;border-bottom:1px solid rgba(255,255,255,.18);padding:.8vh 0}.oracle-result{font-size:clamp(17px,1.18vw,22px);margin-top:2vh;opacity:.72}.oracle-divider{display:flex;align-items:center;justify-content:center;font:600 20px var(--mono);opacity:.5}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin-top:5vh}.stat-strip>div{border-top:3px solid currentColor;padding:2.4vh 1vw}.stat-strip b{font:700 clamp(40px,4vw,68px) var(--mono);display:block}.stat-strip span{display:block;font-size:clamp(17px,1.2vw,22px);line-height:1.45;opacity:.75;margin-top:1vh}.almost{margin-top:3vh;border:1px solid currentColor;border-radius:16px;padding:2.5vh 2vw;display:grid;grid-template-columns:100px 1fr;gap:2vw;align-items:center}.almost-mark{font:800 80px var(--mono);color:#80b3ff}.almost h3{font-size:clamp(28px,2.2vw,42px)}.almost p{font-size:clamp(18px,1.3vw,24px);line-height:1.5;opacity:.8;margin-top:1vh}
+.evidence-record{display:grid;grid-template-columns:repeat(2,1fr);gap:1vw 2vw;margin-top:3vh}.evidence-record>div{display:grid;grid-template-columns:100px 1fr;gap:1vw;align-items:baseline;padding:1.55vh 0;border-bottom:1px solid currentColor}.evidence-record b{font-size:clamp(19px,1.35vw,25px)}.evidence-record span{font-size:clamp(17px,1.2vw,22px);line-height:1.4;opacity:.8}
+.harness-hex{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:4vh}.harness-hex>div{min-height:19vh;border:1px solid currentColor;border-radius:16px;padding:2.4vh 1.2vw;display:flex;flex-direction:column;justify-content:center;background:rgba(61,102,196,.11)}.harness-hex b{font-size:clamp(23px,1.8vw,34px)}.harness-hex span{font-size:clamp(17px,1.2vw,22px);line-height:1.45;opacity:.78;margin-top:1.1vh}
+.mcp-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:3vw;align-items:center;margin-top:4vh}.mcp-rings{position:relative;width:30vw;height:30vw;max-width:420px;max-height:420px;margin:auto}.ring{position:absolute;border:1px solid #76a8ff;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:1.4vh;color:#9fc4ff;font-size:17px}.ring-1{inset:0;background:rgba(90,143,255,.07)}.ring-2{inset:13%;background:rgba(104,104,211,.1)}.ring-3{inset:27%;background:rgba(179,109,204,.12)}.ring-core{position:absolute;inset:42%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#203a76;border:2px solid #a1c4ff;color:#fff;font-size:22px;font-weight:600}.mcp-rules{display:grid;gap:1.6vh}.mcp-rules>div{display:grid;grid-template-columns:48px 1fr;gap:1vw;align-items:center;border:1px solid currentColor;border-radius:14px;padding:1.8vh 1.2vw}.mcp-rules b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#33559b;color:#fff;font:600 16px var(--mono)}.mcp-rules span{font-size:clamp(18px,1.3vw,24px);line-height:1.45}.mcp-foot{margin-top:2vh;font-size:clamp(19px,1.4vw,26px);opacity:.75}
+.recovery-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:5vh}.recovery-flow>div{min-height:26vh;border:1px solid currentColor;border-radius:16px;padding:2.4vh 1vw;display:flex;flex-direction:column;justify-content:center}.recovery-flow b{font:700 28px var(--mono);color:#6da7ff}.recovery-flow span{font-size:clamp(20px,1.5vw,28px);margin:.8vh 0}.recovery-flow small{font-size:clamp(16px,1.08vw,20px);line-height:1.45;opacity:.72}
+.cost-layout{margin-top:5vh}.cost-formula{display:flex;align-items:center;justify-content:center;gap:1vw;flex-wrap:wrap;font-size:clamp(18px,1.35vw,25px)}.cost-formula span{padding:1.3vh 1vw;border:1px solid currentColor;border-radius:10px}.cost-formula i{font-style:normal;opacity:.55}.cost-formula b{font-size:30px;color:#6da7ff}.cost-formula strong{color:#6da7ff;font-size:clamp(23px,1.7vw,32px)}.cost-bars{display:grid;gap:1.5vh;margin-top:4vh}.cost-bars>div{display:grid;grid-template-columns:190px 1fr 80px;align-items:center;gap:1vw;font-size:18px}.cost-bars label{opacity:.78}.bar{display:block;height:22px;border-radius:999px}.bar.cheap{width:35%;background:#7395c9}.bar.delivered{width:80%;background:linear-gradient(90deg,#628fff,#c081d4)}.cost-bars b{font:600 15px var(--mono);opacity:.7}.route-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:4vh}.route-cards>div{border-top:2px solid currentColor;padding-top:1.5vh}.route-cards b{font-size:clamp(20px,1.45vw,27px)}.route-cards span{display:block;font-size:clamp(17px,1.15vw,21px);line-height:1.4;opacity:.75;margin-top:.8vh}
+.pilot-flow{grid-template-columns:repeat(5,1fr);margin-top:5vh}.pilot-flow>div{min-height:25vh}.pilot-note{margin-top:2vh;padding:1.7vh 1.2vw;border:1px dashed currentColor;border-radius:14px;font-size:clamp(17px,1.2vw,22px);line-height:1.45;opacity:.82}
+.harness-overview{display:grid;grid-template-columns:1.1fr .9fr;gap:1.3vw;flex:1;align-items:stretch}.harness-section{border-top:3px solid currentColor;padding-top:1.5vh}.harness-heading{font-size:clamp(22px,1.7vw,31px);font-weight:600;margin-bottom:1.4vh}.harness-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.75vw}.harness-cards>div,.doc-cards>div{border:1px solid currentColor;border-radius:12px;padding:1.45vh .9vw;background:rgba(61,102,196,.08);min-height:17vh}.harness-cards b,.doc-cards b{display:block;font-size:clamp(18px,1.35vw,24px);line-height:1.25}.harness-cards span,.doc-cards span{display:block;font-size:clamp(16px,1.04vw,20px);line-height:1.4;opacity:.78;margin-top:.7vh}.doc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.75vw}.harness-docs{display:flex;flex-direction:column}.harness-docs .doc-cards{flex:1}.beginner-case{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5vw;flex:1;align-items:stretch}.case-prompt{border:1px solid currentColor;border-radius:16px;padding:2.2vh 1.5vw;background:rgba(20,51,105,.16)}.case-label{font:600 16px var(--mono);letter-spacing:.08em;opacity:.65}.case-prompt p{font-family:var(--serif-zh);font-size:clamp(24px,1.9vw,35px);line-height:1.35;margin:2vh 0}.case-prompt ul{margin:0;padding-left:1.2em;font-size:clamp(18px,1.25vw,23px);line-height:1.65}.case-steps{display:grid;grid-template-rows:repeat(4,1fr);gap:.7vw}.case-steps>div{display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:1vw;align-content:center;border-left:3px solid currentColor;padding:1.2vh .8vw;background:rgba(255,255,255,.035)}.case-steps b{grid-row:1 / span 2;align-self:center;font:700 26px var(--mono);color:#5f9dff}.case-steps span{font-size:clamp(20px,1.5vw,27px);font-weight:600}.case-steps small{font-size:clamp(16px,1.04vw,20px);line-height:1.4;opacity:.76;margin-top:.35vh}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1vw;flex:1}.resource-section{border:1px solid currentColor;border-radius:14px;padding:1.35vh 1vw;background:rgba(255,255,255,.025);min-width:0}.resource-section h3{font-size:clamp(20px,1.45vw,26px);margin:0 0 .9vh}.resource-section p{font-size:clamp(16px,1vw,18px);line-height:1.4;opacity:.72;margin:1vh 0 0}.resource-links{display:flex;flex-wrap:wrap;gap:.55vh .45vw}.resource-links a{font-size:clamp(16px,1vw,18px);line-height:1.2;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;opacity:.9}.resource-links a:hover,.resource-links a:focus{color:#4d91ff;opacity:1}.resource-warning{margin-top:1.2vh;padding:1vh 1vw;border-left:3px solid currentColor;font-size:clamp(16px,1vw,18px);line-height:1.35;opacity:.82}
+.deck-tools{position:fixed;left:1.3vw;bottom:1.6vh;z-index:120;display:flex;gap:7px}.deck-tools button{appearance:none;border:1px solid rgba(255,255,255,.32);background:rgba(7,12,25,.78);color:#fff;border-radius:7px;font:600 13px/1 var(--mono);padding:9px 10px;cursor:pointer;backdrop-filter:blur(9px)}body.light-bg .deck-tools button{background:rgba(255,255,255,.86);color:#12203d;border-color:rgba(18,32,61,.26)}.deck-tools button:hover,.deck-tools button:focus{border-color:#6da7ff;color:#87b7ff}.deck-toast{position:fixed;left:50%;bottom:8vh;transform:translateX(-50%);z-index:150;padding:9px 13px;border-radius:8px;background:rgba(7,12,25,.9);color:#fff;font:600 14px/1.2 var(--mono);opacity:0;pointer-events:none;transition:opacity .16s}.deck-toast.show{opacity:1}.deck-modal{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;background:rgba(5,9,18,.72);backdrop-filter:blur(7px)}.deck-modal.open{display:flex}.deck-modal-panel{width:min(720px,88vw);max-height:78vh;overflow:auto;background:#0d1730;color:#eef4ff;border:1px solid rgba(151,188,255,.5);border-radius:14px;padding:24px;box-shadow:0 20px 80px rgba(0,0,0,.45)}.deck-modal-panel h2{font-family:var(--serif-zh);font-size:30px;margin:0 0 16px}.deck-modal-panel p,.deck-modal-panel li{font-size:17px;line-height:1.55}.deck-modal-panel input{width:100%;box-sizing:border-box;font-size:32px;padding:10px 12px;border-radius:8px;border:1px solid #7caeff;background:#070c19;color:#fff}.deck-modal-panel button{margin-top:14px;border:1px solid #8ab5ff;background:#1a3972;color:#fff;border-radius:7px;padding:9px 12px;font-size:16px;cursor:pointer}.deck-help-grid{display:grid;grid-template-columns:120px 1fr;gap:10px 16px}.deck-help-grid b{font-family:var(--mono);color:#8ebaff}.notes-scroll{white-space:pre-wrap;overflow-y:auto;max-height:57vh}.presenter-meta{font:600 13px var(--mono);letter-spacing:.08em;color:#9cc1ff;margin-bottom:10px}.presenter-notes{white-space:pre-wrap;overflow-y:auto;max-height:62vh;font-size:18px;line-height:1.62}.presenter-actions{display:flex;gap:8px;margin-top:14px}.presenter-actions button{border:1px solid #7aa8ff;background:#152c58;color:#fff;border-radius:7px;padding:9px 12px;font-size:15px;cursor:pointer}body.low-power canvas{display:none!important}body.low-power *{scroll-behavior:auto!important}
+.rest-card{height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.rest-time{font:700 clamp(58px,7vw,120px) var(--mono);letter-spacing:-.08em}.rest-next{font-size:clamp(28px,2.6vw,48px);margin-top:3vh}.rest-note{font-size:clamp(18px,1.35vw,25px);opacity:.68;margin-top:2vh}
+@media(max-width:1000px){.four-decisions,.environment-grid,.assessment-grid,.task-grid,.contract-grid,.responsibility-grid,.harness-hex,.pilot-flow,.recovery-flow,.evidence-ladder,.harness-cards{grid-template-columns:repeat(2,1fr)}.architecture-map{grid-template-columns:1fr;gap:.8vh}.arch-arrow{transform:rotate(90deg);height:30px}.infra-strip,.timeline,.stat-strip,.route-cards,.resource-grid{grid-template-columns:repeat(2,1fr)}.before-after,.verify-validate,.oracle-compare,.mcp-layout,.harness-overview,.beginner-case{grid-template-columns:1fr}.flow-arrow,.vv-arrow,.oracle-divider{display:none}.plain-frame{padding-top:2vh!important}.visual-panel{height:62vh}}
+.plain-frame .card-text,.plain-frame .plain-subtitle,.plain-frame .arch-text,.plain-frame .infra-strip span,.plain-frame .time-node span,.plain-frame .timeline-foot,.plain-frame .permission-band span,.plain-frame .metric-bar p,.plain-frame .three-stage span,.plain-frame .before ul,.plain-frame .after p,.plain-frame .spec-flow span,.plain-frame .vv-card p,.plain-frame .vv-quote,.plain-frame .evidence-ladder span,.plain-frame .evidence-ladder em,.plain-frame .oracle-side p,.plain-frame .oracle-result,.plain-frame .stat-strip span,.plain-frame .almost p,.plain-frame .evidence-record span,.plain-frame .harness-hex span,.plain-frame .mcp-rules span,.plain-frame .mcp-foot,.plain-frame .recovery-flow small,.plain-frame .route-cards span,.plain-frame .pilot-flow small,.plain-frame .pilot-note{font-size:clamp(18px,1.2vw,24px)!important}
+
+.slide .plain-frame{zoom:1!important;width:auto!important}.plain-frame{display:flex;flex-direction:column}.slide.hero .plain-frame{display:block}.four-decisions,.shift-grid,.environment-grid,.assessment-grid,.task-grid,.contract-grid,.responsibility-grid,.timeline,.permission-band,.metr-chart,.three-stage,.before-after,.spec-flow,.verify-validate,.evidence-ladder,.oracle-compare,.evidence-record,.harness-hex,.mcp-layout,.recovery-flow,.pilot-flow{flex:1;align-items:stretch}.four-decisions .plain-card,.shift-grid .plain-card,.environment-grid .plain-card,.assessment-grid .plain-card,.task-grid .plain-card,.contract-grid .plain-card,.responsibility-grid .plain-card{height:100%}.three-stage>*,.pilot-flow>*,.recovery-flow>*{min-width:0}.timeline .time-node{color:var(--paper)}.timeline .time-node em{display:block;margin-top:1.4vh;font-style:normal;font-size:clamp(16px,1.02vw,20px);line-height:1.45;color:rgba(255,255,255,.76)}.cost-layout{flex:1;display:flex;flex-direction:column;justify-content:space-around}.slide:nth-of-type(7) .visual-panel img{object-fit:contain;object-position:center;transform:none}
+
+.chrome,.foot,.tag,.kicker,.stat .m,.callout .cite,.plat .sub,.rowline .m,.frame-cap,#hint,.img-slot{display:none!important}
+.plain-frame .amp-label,.plain-frame .before small,.plain-frame .after small,.plain-frame .vv-tag,.plain-frame .timeline .time-node em{font-size:16px!important}
+.slide .meta{display:none!important}
+.slide .body-zh,.slide .body-serif,.slide .callout,.slide .stat .l,.slide .rowline .v,.slide .pillar .d,.slide .cost-bars b{font-size:16px!important}
+.deck-tools button{font-size:15px!important}.presenter-meta{font-size:15px!important}
+
+#nav{display:none!important}
+.deck-hint{position:fixed;right:2.6vw;bottom:2.4vh;z-index:120;display:flex;align-items:center;gap:.7em;color:rgba(238,244,255,.72);font:600 clamp(12px,.85vw,15px)/1.2 var(--mono);letter-spacing:.06em;pointer-events:none}.deck-hint b{font-size:1.28em;letter-spacing:0;color:#a9c8ff}.deck-hint::before{content:"";width:34px;height:1px;background:currentColor;opacity:.5}
+.deck-hint-touch{display:none}@media (hover:none) and (pointer:coarse){.deck-hint-desktop{display:none}.deck-hint-touch{display:inline}}
+.deck-tools{left:2.6vw!important;bottom:2.1vh!important}.deck-tools button{border-color:rgba(255,255,255,.2)!important;background:rgba(7,18,38,.54)!important;border-radius:999px!important;padding:9px 14px!important;font-size:14px!important;letter-spacing:.04em!important}.deck-tools button:hover,.deck-tools button:focus{color:#fff!important;background:rgba(32,76,144,.82)!important}
+.deck-modal{overscroll-behavior:contain}.deck-modal-panel{overscroll-behavior:contain}.notes-scroll{overscroll-behavior:contain;padding-right:8px}.notes-scroll::-webkit-scrollbar{width:8px}.notes-scroll::-webkit-scrollbar-thumb{background:rgba(151,188,255,.45);border-radius:8px}
+.hero-cover{background:#071b34!important}.hero-cover::before{background:rgba(7,27,52,.88)!important;backdrop-filter:blur(2px)!important}.hero-cover .plain-frame{display:flex;flex-direction:column;justify-content:center;min-height:100vh!important;padding:0 7vw!important}.cover-kicker{font:600 clamp(13px,.95vw,17px)/1 var(--mono);letter-spacing:.18em;color:#9ec1ff;margin-bottom:3vh}.cover-title{font-family:var(--serif-zh);font-size:clamp(52px,6.1vw,108px);font-weight:700;line-height:1;letter-spacing:-.04em;white-space:nowrap;margin:0;color:#f5f8ff}.cover-deck{font-size:clamp(20px,1.65vw,30px);line-height:1.45;color:rgba(235,242,255,.72);margin:2vh 0 5vh}.cover-rule{height:1px;background:rgba(206,224,255,.34);width:100%;max-width:86vw}.cover-grid{display:grid;grid-template-columns:1.05fr 1.55fr;gap:6vw;align-items:end;padding-top:4.5vh}.cover-label{font:600 clamp(13px,.9vw,16px)/1 var(--mono);letter-spacing:.16em;color:#91b8ff;margin-bottom:1.4vh}.cover-statement{font-family:var(--serif-zh);font-size:clamp(30px,3.05vw,54px);line-height:1.2;color:#f5f8ff;max-width:18em}.cover-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(206,224,255,.34)}.cover-step{padding:1.8vh 1.1vw 0 0;border-right:1px solid rgba(206,224,255,.2);min-height:11vh}.cover-step:last-child{border-right:0;padding-right:0;padding-left:1.1vw}.cover-step:not(:first-child){padding-left:1.1vw}.cover-step b{display:block;font:600 clamp(13px,.88vw,16px)/1 var(--mono);color:#a7c5ff;margin-bottom:1.2vh}.cover-step span{display:block;font-size:clamp(17px,1.24vw,23px);line-height:1.35;color:rgba(245,248,255,.88)}
+@media(max-width:900px){.hero-cover .plain-frame{padding:0 6vw!important}.cover-title{font-size:clamp(42px,6.5vw,72px)}.cover-grid{gap:3vh;grid-template-columns:1fr;align-items:start}.cover-steps{grid-template-columns:repeat(2,1fr);gap:2vh 0}.cover-step:nth-child(2){border-right:0}.cover-step:nth-child(3){padding-left:0}.cover-step{min-height:auto}}
+</style></head>
+<body>
+<canvas class="bg" id="bg-dark"></canvas>
+<canvas class="bg" id="bg-light"></canvas>
+<div id="hint">← → Flip · ESC Index</div>
+<div id="deck">
+<section class="slide hero dark hero-cover" data-theme="dark"><div class="frame plain-frame">
+<p class="cover-kicker">AI 编程工作手册 · 配套课件</p>
+<h1 class="cover-title">AI 编程方法论</h1>
+<p class="cover-deck">把一次需求变成可验证、可恢复的软件变更</p>
+<div class="cover-rule"></div>
+<div class="cover-grid"><div><p class="cover-label">培训目标</p><p class="cover-statement">选对任务、写清要求、看独立证据，再决定能否交付。</p></div><div class="cover-steps"><div class="cover-step"><b>01</b><span>选择合适的任务</span></div><div class="cover-step"><b>02</b><span>把要求说清楚</span></div><div class="cover-step"><b>03</b><span>查看独立证据</span></div><div class="cover-step"><b>04</b><span>决定能否继续</span></div></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这门课讲 AI 编程的方法，不讲某一款工具的按钮，也不要求没有开发经验的人当场学会写代码。
+
+听众可以来自产品、开发、测试、运维和管理岗位。先统一一张地图：软件由什么组成，一项需求怎样从本地文件变成线上服务，哪些环节可以交给 Agent，哪些判断必须由人来做。
+
+整场反复出现的一句话：先看证据，再决定能不能往前走。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">交付的是可验证、可恢复的变更</h2>
+<p class="plain-subtitle">一次交付，是一项需求从提出到上线、并且可以验证和恢复的完整过程。</p>
+<div class="four-decisions"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">01</div><div class="card-title">先选任务</div><div class="card-text">目标清楚、容易验证、影响面可控，才适合交给 Agent。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">02</div><div class="card-title">写清要求</div><div class="card-text">把事实、范围、约束、验收、权限和交付物说清楚。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">03</div><div class="card-title">看独立证据</div><div class="card-text">不要只听 Agent 的总结，要看测试、对账、审查和运行结果。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">04</div><div class="card-title">作出决定</div><div class="card-text">证据足够才合并或部署；不够就退回、补证据或降低权限。</div></div></div><div class="plain-conclusion">生成代码只是中间步骤，能否交付取决于证据和责任。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这一页是整门课的骨架，后面每一部分都对应其中一张卡片。
+
+生成代码只是中间的一步。一项改动能不能交付，取决于它有没有被独立验证、出了问题能不能恢复，以及谁为最终决定负责。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">先看完整过程</h2>
+<p class="plain-subtitle">从业务问题到运行结果，每一步都留下可以复查的依据。</p>
+<div class="visual-panel"><img alt="一次软件变更的完整过程：业务问题、任务与约束、调查与计划、代码变更、独立验证、人工决定、受控发布" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuS4gOasoei9r+S7tuWPmOabtOeahOWujOaVtOi/h+eoi++8muS4muWKoemXrumimOOAgeS7u+WKoeS4jue6puadn+OAgeiwg+afpeS4juiuoeWIkuOAgeS7o+eggeWPmOabtOOAgeeLrOeri+mqjOivgeOAgeS6uuW3peWGs+WumuOAgeWPl+aOp+WPkeW4gyIgZm9udC1mYW1pbHk9IidOb3RvIFNhbnMgU0MnLCdOb3RvIFNhbnMgQ0pLIFNDJywnUGluZ0ZhbmcgU0MnLCdNaWNyb3NvZnQgWWFIZWknLCdTb3VyY2UgSGFuIFNhbnMgU0MnLHNhbnMtc2VyaWYiPgo8dGl0bGU+5LiA5qyh6L2v5Lu25Y+Y5pu055qE5a6M5pW06L+H56iL77ya5Lia5Yqh6Zeu6aKY44CB5Lu75Yqh5LiO57qm5p2f44CB6LCD5p+l5LiO6K6h5YiS44CB5Luj56CB5Y+Y5pu044CB54us56uL6aqM6K+B44CB5Lq65bel5Yaz5a6a44CB5Y+X5o6n5Y+R5biDPC90aXRsZT4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjFhMzMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzEyMjYiLz48L2xpbmVhckdyYWRpZW50Pgo8bWFya2VyIGlkPSJhcnIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM0ZjhkZmYiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjYmcpIi8+Cjx0ZXh0IHg9IjgwMCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZThmMGZmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIj7kuIDmrKHova/ku7blj5jmm7TnmoTlrozmlbTov4fnqIs8L3RleHQ+Cjx0ZXh0IHg9IjgwMCIgeT0iMTU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOGZhOGNmIiBmb250LXNpemU9IjI0Ij7mr4/kuIDmraXpg73nlZnkuIvlj6/ku6XlpI3mn6XnmoTkvp3mja48L3RleHQ+PGc+PHJlY3QgeD0iNDgiIHk9IjIwMCIgd2lkdGg9IjE5NiIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iIzEwMjY0YSIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTQ2IiBjeT0iMjYyIiByPSIzNCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjE0NiIgeT0iMjc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIj4xPC90ZXh0Pgo8dGV4dCB4PSIxNDYiIHk9IjM1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+5Lia5Yqh6Zeu6aKYPC90ZXh0Pgo8bGluZSB4MT0iNzYiIHkxPSIzODIiIHgyPSIyMTYiIHkyPSIzODIiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTQ2IiB5PSI0MzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuiwgemBh+WIsOS7gOS5iOmXrumimDwvdGV4dD4KPHRleHQgeD0iMTQ2IiB5PSI0NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuebruagh+S4juW9seWTjeiMg+WbtDwvdGV4dD48L2c+PGxpbmUgeDE9IjI0NyIgeTE9IjI2MiIgeDI9IjI2MyIgeTI9IjI2MiIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxnPjxyZWN0IHg9IjI2NiIgeT0iMjAwIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzNjQiIGN5PSIyNjIiIHI9IjM0IiBmaWxsPSIjMWQ0ZWQ4Ii8+PHRleHQgeD0iMzY0IiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPjI8L3RleHQ+Cjx0ZXh0IHg9IjM2NCIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIj7ku7vliqHkuI7nuqbmnZ88L3RleHQ+CjxsaW5lIHgxPSIyOTQiIHkxPSIzODIiIHgyPSI0MzQiIHkyPSIzODIiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMzY0IiB5PSI0MzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuimgeaUueS7gOS5iOOAgeS4jeaUueS7gOS5iDwvdGV4dD4KPHRleHQgeD0iMzY0IiB5PSI0NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPumqjOaUtuagh+WHhjwvdGV4dD48L2c+PGxpbmUgeDE9IjQ2NSIgeTE9IjI2MiIgeDI9IjQ4MSIgeTI9IjI2MiIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxnPjxyZWN0IHg9IjQ4NCIgeT0iMjAwIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI1ODIiIGN5PSIyNjIiIHI9IjM0IiBmaWxsPSIjMWQ0ZWQ4Ii8+PHRleHQgeD0iNTgyIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPjM8L3RleHQ+Cjx0ZXh0IHg9IjU4MiIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIj7osIPmn6XkuI7orqHliJI8L3RleHQ+CjxsaW5lIHgxPSI1MTIiIHkxPSIzODIiIHgyPSI2NTIiIHkyPSIzODIiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNTgyIiB5PSI0MzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuivu+S7o+eggeOAgeaXpeW/l+WSjOi1hOaWmTwvdGV4dD4KPHRleHQgeD0iNTgyIiB5PSI0NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuWIhuatpeiuoeWIkuS4jumjjumZqTwvdGV4dD48L2c+PGxpbmUgeDE9IjY4MyIgeTE9IjI2MiIgeDI9IjY5OSIgeTI9IjI2MiIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxnPjxyZWN0IHg9IjcwMiIgeT0iMjAwIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI4MDAiIGN5PSIyNjIiIHI9IjM0IiBmaWxsPSIjMWQ0ZWQ4Ii8+PHRleHQgeD0iODAwIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPjQ8L3RleHQ+Cjx0ZXh0IHg9IjgwMCIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIj7ku6PnoIHlj5jmm7Q8L3RleHQ+CjxsaW5lIHgxPSI3MzAiIHkxPSIzODIiIHgyPSI4NzAiIHkyPSIzODIiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iODAwIiB5PSI0MzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuWcqOW3peS9nOWIhuaUr+S4iuS/ruaUuTwvdGV4dD4KPHRleHQgeD0iODAwIiB5PSI0NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPuWwj+atpeaPkOS6pOOAgeWPr+WbnumAgDwvdGV4dD48L2c+PGxpbmUgeDE9IjkwMSIgeTE9IjI2MiIgeDI9IjkxNyIgeTI9IjI2MiIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxnPjxyZWN0IHg9IjkyMCIgeT0iMjAwIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMDE4IiBjeT0iMjYyIiByPSIzNCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjEwMTgiIHk9IjI3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+NTwvdGV4dD4KPHRleHQgeD0iMTAxOCIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIj7ni6znq4vpqozor4E8L3RleHQ+CjxsaW5lIHgxPSI5NDgiIHkxPSIzODIiIHgyPSIxMDg4IiB5Mj0iMzgyIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjEwMTgiIHk9IjQzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5ZDhmMiIgZm9udC1zaXplPSIyMSI+5rWL6K+V44CB5a+56LSm44CB5a6h5p+lPC90ZXh0Pgo8dGV4dCB4PSIxMDE4IiB5PSI0NzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPui0n+WQkeS4juadg+mZkOi3r+W+hDwvdGV4dD48L2c+PGxpbmUgeDE9IjExMTkiIHkxPSIyNjIiIHgyPSIxMTM1IiB5Mj0iMjYyIiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PGc+PHJlY3QgeD0iMTEzOCIgeT0iMjAwIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMjM2IiBjeT0iMjYyIiByPSIzNCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjEyMzYiIHk9IjI3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+NjwvdGV4dD4KPHRleHQgeD0iMTIzNiIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIj7kurrlt6XlhrPlrpo8L3RleHQ+CjxsaW5lIHgxPSIxMTY2IiB5MT0iMzgyIiB4Mj0iMTMwNiIgeTI9IjM4MiIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxMjM2IiB5PSI0MzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjEiPueci+ivgeaNru+8jOWGjeaJueWHhjwvdGV4dD4KPHRleHQgeD0iMTIzNiIgeT0iNDcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzlkOGYyIiBmb250LXNpemU9IjIxIj7pgJrov4fjgIHpgIDlm57miJbooaXor4Hmja48L3RleHQ+PC9nPjxsaW5lIHgxPSIxMzM3IiB5MT0iMjYyIiB4Mj0iMTM1MyIgeTI9IjI2MiIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxnPjxyZWN0IHg9IjEzNTYiIHk9IjIwMCIgd2lkdGg9IjE5NiIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iIzEwMjY0YSIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTQ1NCIgY3k9IjI2MiIgcj0iMzQiIGZpbGw9IiMxZDRlZDgiLz48dGV4dCB4PSIxNDU0IiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPjc8L3RleHQ+Cjx0ZXh0IHg9IjE0NTQiIHk9IjM1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+5Y+X5o6n5Y+R5biDPC90ZXh0Pgo8bGluZSB4MT0iMTM4NCIgeTE9IjM4MiIgeDI9IjE1MjQiIHkyPSIzODIiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTQ1NCIgeT0iNDMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzlkOGYyIiBmb250LXNpemU9IjIxIj7ngbDluqbjgIHnm5HmjqfjgIHlgaXlurfmo4Dmn6U8L3RleHQ+Cjx0ZXh0IHg9IjE0NTQiIHk9IjQ3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5ZDhmMiIgZm9udC1zaXplPSIyMSI+5Ye66Zeu6aKY6IO95oGi5aSNPC90ZXh0PjwvZz48cmVjdCB4PSI0OCIgeT0iNjgwIiB3aWR0aD0iMTUwNCIgaGVpZ2h0PSIxMTAiIHJ4PSIxOCIgZmlsbD0iIzBkMWYzZCIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgo8dGV4dCB4PSI4OCIgeT0iNzQ1IiBmaWxsPSIjOGZiNGZmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIj7lhajnqIvmlK/mkpE8L3RleHQ+PHRleHQgeD0iMzA4IiB5PSI3NDUiIGZpbGw9IiNlOGYwZmYiIGZvbnQtc2l6ZT0iMjUiPueJiOacrOaOp+WItjwvdGV4dD48dGV4dCB4PSI1MzgiIHk9Ijc0NSIgZmlsbD0iI2U4ZjBmZiIgZm9udC1zaXplPSIyNSI+5oyB57ut6ZuG5oiQ77yIQ0nvvIk8L3RleHQ+PHRleHQgeD0iNzY4IiB5PSI3NDUiIGZpbGw9IiNlOGYwZmYiIGZvbnQtc2l6ZT0iMjUiPuWuoeafpeiusOW9lTwvdGV4dD48dGV4dCB4PSI5OTgiIHk9Ijc0NSIgZmlsbD0iI2U4ZjBmZiIgZm9udC1zaXplPSIyNSI+55uR5o6n5ZGK6K2mPC90ZXh0Pjx0ZXh0IHg9IjEyMjgiIHk9Ijc0NSIgZmlsbD0iI2U4ZjBmZiIgZm9udC1zaXplPSIyNSI+5oGi5aSN6aKE5qGIPC90ZXh0Pjx0ZXh0IHg9IjgwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOGZhOGNmIiBmb250LXNpemU9IjI0Ij7lj6/op4LmtYsgwrcg5Y+v6L+95rqvIMK3IOWPr+aBouWkjTwvdGV4dD4KPC9zdmc+Cg=="/></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这张图讲的是一项软件变更怎样从业务问题走到运行结果，和用哪款工具无关。
+
+请注意第 5 和第 6 步：Agent 可以帮忙写测试、整理证据，但“通过还是退回”由人根据证据决定。底部的版本控制、CI、审查记录、监控和恢复预案，是整个过程的支撑。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">先看系统怎样运行</h2>
+<p class="plain-subtitle">把产品、研发协作、运行交付分开，才能知道问题该由谁处理。</p>
+<div class="architecture-map"><div class="arch-node"><div class="arch-index">01</div><div class="arch-title">产品运行</div><div class="arch-text">页面 → API → 后端规则 → 数据库<br/><span>用户看到的行为发生在这里</span></div></div><div class="arch-arrow">→</div><div class="arch-node"><div class="arch-index">02</div><div class="arch-title">研发协作</div><div class="arch-text">本地项目 → 工作分支 → Commit → 代码托管平台 → CI → 审查</div></div><div class="arch-arrow">→</div><div class="arch-node"><div class="arch-index">03</div><div class="arch-title">运行交付</div><div class="arch-text">测试环境 / 正式环境 → 服务器或云服务 → 服务地址 → 日志、监控、恢复</div></div></div><div class="infra-strip"><span><b>AI 编程工具</b> 团队选定的一款 Agent 工具</span><span><b>代码托管平台</b> GitHub、GitLab 等：代码、分支、PR、CI</span><span><b>运行环境</b> 服务器、云服务或托管平台</span></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">把系统分成三层：产品运行、研发协作、运行交付。
+
+用户看到的问题发生在第一层；代码怎样被修改、审查和检查发生在第二层；服务跑在哪里、出问题怎样恢复发生在第三层。问题出在哪一层，就由那一层的负责人确认。
+
+底部三项是常见的基础设施：一款 AI 编程工具、一个代码托管平台、一个运行环境。各团队的具体选择不同，分层的思路相同。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">从本地文件到线上服务</h2>
+<p class="plain-subtitle">新手只要先把这条链路走通一次，不需要一开始就追求自动上线。</p>
+<div class="visual-panel"><img alt="从本地文件到线上服务的交付链路" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuS7juacrOWcsOaWh+S7tuWIsOe6v+S4iuacjeWKoe+8muacrOWcsOmhueebruOAgeW3peS9nOWIhuaUr+OAgeS7o+eggeaPkOS6pOOAgeS7o+eggeWuoeafpeOAgeiHquWKqOajgOafpeOAgea1i+ivleeOr+Wig+OAgeWPl+aOp+WPkeW4g+OAgeebkeaOp+S4juaBouWkjSIgZm9udC1mYW1pbHk9IidOb3RvIFNhbnMgU0MnLCdOb3RvIFNhbnMgQ0pLIFNDJywnUGluZ0ZhbmcgU0MnLCdNaWNyb3NvZnQgWWFIZWknLCdTb3VyY2UgSGFuIFNhbnMgU0MnLHNhbnMtc2VyaWYiPgo8dGl0bGU+5LuO5pys5Zyw5paH5Lu25Yiw57q/5LiK5pyN5Yqh77ya5pys5Zyw6aG555uu44CB5bel5L2c5YiG5pSv44CB5Luj56CB5o+Q5Lqk44CB5Luj56CB5a6h5p+l44CB6Ieq5Yqo5qOA5p+l44CB5rWL6K+V546v5aKD44CB5Y+X5o6n5Y+R5biD44CB55uR5o6n5LiO5oGi5aSNPC90aXRsZT4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjFhMzMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzEyMjYiLz48L2xpbmVhckdyYWRpZW50Pgo8bWFya2VyIGlkPSJhcnIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiM0ZjhkZmYiLz48L21hcmtlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjYmcpIi8+Cjx0ZXh0IHg9IjgwMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZThmMGZmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIj7ku47mnKzlnLDmlofku7bliLDnur/kuIrmnI3liqE8L3RleHQ+Cjx0ZXh0IHg9IjgwMCIgeT0iMTY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOGZhOGNmIiBmb250LXNpemU9IjI0Ij7lhYjmiorov5nmnaHpk77ot6/lrozmlbTotbDpgJrkuIDmrKHvvIzlho3ogIPomZHoh6rliqjkuIrnur88L3RleHQ+PHJlY3QgeD0iNDQiIHk9IjMwMCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIyMzAiIHJ4PSIxNiIgZmlsbD0iIzE0MzE1ZiIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTI4IiB5PSIzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM3ZmE5ZmYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiPjAxPC90ZXh0Pgo8dGV4dCB4PSIxMjgiIHk9IjQxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCI+5pys5Zyw6aG555uuPC90ZXh0Pjx0ZXh0IHg9IjEyOCIgeT0iNDYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzlkOGYyIiBmb250LXNpemU9IjIwIj7lnKjoh6rlt7HnlLXohJHkuIo8L3RleHQ+PHRleHQgeD0iMTI4IiB5PSI0OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjAiPuS/ruaUueWSjOmihOiniDwvdGV4dD48bGluZSB4MT0iMjE1IiB5MT0iNDE1IiB4Mj0iMjMzIiB5Mj0iNDE1IiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PHJlY3QgeD0iMjM2IiB5PSIzMDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjMwIiByeD0iMTYiIGZpbGw9IiMxNDMxNWYiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjMyMCIgeT0iMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjN2ZhOWZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIj4wMjwvdGV4dD4KPHRleHQgeD0iMzIwIiB5PSI0MTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiPuW3peS9nOWIhuaUrzwvdGV4dD48dGV4dCB4PSIzMjAiIHk9IjQ2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5ZDhmMiIgZm9udC1zaXplPSIyMCI+5LiO5Li757q/6ZqU56a7PC90ZXh0PjxsaW5lIHgxPSI0MDciIHkxPSI0MTUiIHgyPSI0MjUiIHkyPSI0MTUiIHN0cm9rZT0iIzRmOGRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz48cmVjdCB4PSI0MjgiIHk9IjMwMCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIyMzAiIHJ4PSIxNiIgZmlsbD0iIzEwMjY0YSIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTEyIiB5PSIzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM3ZmE5ZmYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiPjAzPC90ZXh0Pgo8dGV4dCB4PSI1MTIiIHk9IjQxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCI+5Luj56CB5o+Q5LqkPC90ZXh0Pjx0ZXh0IHg9IjUxMiIgeT0iNDYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzlkOGYyIiBmb250LXNpemU9IjIwIj7kuIDmrKHkuIDkuKrnm67nmoQ8L3RleHQ+PGxpbmUgeDE9IjU5OSIgeTE9IjQxNSIgeDI9IjYxNyIgeTI9IjQxNSIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxyZWN0IHg9IjYyMCIgeT0iMzAwIiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjIzMCIgcng9IjE2IiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3MDQiIHk9IjM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzdmYTlmZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCI+MDQ8L3RleHQ+Cjx0ZXh0IHg9IjcwNCIgeT0iNDEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIj7ku6PnoIHlrqHmn6U8L3RleHQ+PHRleHQgeD0iNzA0IiB5PSI0NjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjAiPlBSIOaIliBNUjwvdGV4dD48bGluZSB4MT0iNzkxIiB5MT0iNDE1IiB4Mj0iODA5IiB5Mj0iNDE1IiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PHJlY3QgeD0iODEyIiB5PSIzMDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjMwIiByeD0iMTYiIGZpbGw9IiMxMDI2NGEiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9Ijg5NiIgeT0iMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjN2ZhOWZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIj4wNTwvdGV4dD4KPHRleHQgeD0iODk2IiB5PSI0MTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiPuiHquWKqOajgOafpTwvdGV4dD48dGV4dCB4PSI4OTYiIHk9IjQ2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5ZDhmMiIgZm9udC1zaXplPSIyMCI+Q0kg5p6E5bu65ZKM5rWL6K+VPC90ZXh0PjxsaW5lIHgxPSI5ODMiIHkxPSI0MTUiIHgyPSIxMDAxIiB5Mj0iNDE1IiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PHJlY3QgeD0iMTAwNCIgeT0iMzAwIiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjIzMCIgcng9IjE2IiBmaWxsPSIjMGYyYTNmIiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMDg4IiB5PSIzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM3ZmE5ZmYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiPjA2PC90ZXh0Pgo8dGV4dCB4PSIxMDg4IiB5PSI0MTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiPua1i+ivleeOr+WigzwvdGV4dD48dGV4dCB4PSIxMDg4IiB5PSI0NjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjOWQ4ZjIiIGZvbnQtc2l6ZT0iMjAiPuaMiemqjOaUtuatpemqpOaTjeS9nDwvdGV4dD48bGluZSB4MT0iMTE3NSIgeTE9IjQxNSIgeDI9IjExOTMiIHkyPSI0MTUiIHN0cm9rZT0iIzRmOGRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz48cmVjdCB4PSIxMTk2IiB5PSIzMDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMjMwIiByeD0iMTYiIGZpbGw9IiMwZjJhM2YiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjEyODAiIHk9IjM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzdmYTlmZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCI+MDc8L3RleHQ+Cjx0ZXh0IHg9IjEyODAiIHk9IjQxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCI+5Y+X5o6n5Y+R5biDPC90ZXh0Pjx0ZXh0IHg9IjEyODAiIHk9IjQ2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5ZDhmMiIgZm9udC1zaXplPSIyMCI+5oyJ6aG555uu5rWB56iL5LiK57q/PC90ZXh0PjxsaW5lIHgxPSIxMzY3IiB5MT0iNDE1IiB4Mj0iMTM4NSIgeTI9IjQxNSIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxyZWN0IHg9IjEzODgiIHk9IjMwMCIgd2lkdGg9IjE2OCIgaGVpZ2h0PSIyMzAiIHJ4PSIxNiIgZmlsbD0iIzBmMmEzZiIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTQ3MiIgeT0iMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjN2ZhOWZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIj4wODwvdGV4dD4KPHRleHQgeD0iMTQ3MiIgeT0iNDEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIj7nm5HmjqfkuI7mgaLlpI08L3RleHQ+PHRleHQgeD0iMTQ3MiIgeT0iNDYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzlkOGYyIiBmb250LXNpemU9IjIwIj7ml6Xlv5fjgIHlkYrorabjgIHlm57pgIA8L3RleHQ+PGxpbmUgeDE9IjQ0IiB5MT0iNTc1IiB4Mj0iNDA0IiB5Mj0iNTc1IiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjIyNCIgeT0iNjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZThmMGZmIiBmb250LXNpemU9IjI0Ij7kvaDlkowgQWdlbnQ8L3RleHQ+PGxpbmUgeDE9IjQyOCIgeTE9IjU3NSIgeDI9Ijk4MCIgeTI9IjU3NSIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSI3MDQiIHk9IjYyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2U4ZjBmZiIgZm9udC1zaXplPSIyNCI+5Luj56CB5omY566h5bmz5Y+w77yIR2l0SHVi44CBR2l0TGFiIOetie+8iTwvdGV4dD48bGluZSB4MT0iMTAwNCIgeTE9IjU3NSIgeDI9IjE1NTYiIHkyPSI1NzUiIHN0cm9rZT0iIzRmOGRmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTI4MCIgeT0iNjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZThmMGZmIiBmb250LXNpemU9IjI0Ij7ov5DooYznjq/looPvvIjmnI3liqHlmajjgIHkupHmnI3liqHmiJbmiZjnrqHlubPlj7DvvIk8L3RleHQ+PHRleHQgeD0iODAwIiB5PSI3OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM4ZmE4Y2YiIGZvbnQtc2l6ZT0iMjQiPuesrOS4gOasoee7g+S5oOWPr+S7peWPquWBnOWcqOKAnOacrOWcsOmhueebruKAne+8m+i/m+WFpeecn+WunumhueebruWQju+8jOavj+S4gOautemDveacieWvueW6lOeahOi0n+i0o+S6uuWSjOiusOW9lTwvdGV4dD4KPC9zdmc+Cg=="/></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这条链路从本地项目开始，到监控与恢复结束。
+
+第一次练习只需要走到“本地项目”。进入真实项目后，每一段都有对应的记录：分支、提交、PR、CI 结果、测试环境的验收记录、上线记录和监控。不要一开始就追求自动上线。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">代码更快以后，重点变了</h2>
+<p class="plain-subtitle">代码写得更快以后，决定能否交付的是目标、事实、反馈和证据。</p>
+<div class="shift-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">以前</div><div class="card-title">主要稀缺</div><div class="card-text">写代码、查资料、处理报错的时间。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">现在</div><div class="card-title">新的稀缺</div><div class="card-text">目标是否清楚，事实是否可靠，反馈是否及时，证据是否充分。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">一直存在</div><div class="card-title">不能省略</div><div class="card-text">权限、测试、审查、恢复和责任。</div></div></div><div class="plain-conclusion">生成速度提高以后，错误也会更快扩散；控制错误的能力必须同步提高。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">写代码变快以后，瓶颈转移到了别处：目标是否清楚，事实是否可靠，反馈是否及时，证据是否充分。
+
+权限、测试、审查、恢复和责任这几件事一直都在，不会因为工具变强而消失。生成速度越快，错误扩散也越快。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">提示词、上下文、运行环境与循环</h2>
+<p class="plain-subtitle">Prompt、Context、Harness、Loop 各自解决不同问题。</p>
+<div class="visual-panel"><img alt="提示词、上下文、运行环境与循环" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFnZW50IOS4jiBQcm9tcHTjgIFDb250ZXh044CBSGFybmVzc+OAgUxvb3Ag55qE5YWz57O7IiBmb250LWZhbWlseT0iJ05vdG8gU2FucyBTQycsJ05vdG8gU2FucyBDSksgU0MnLCdQaW5nRmFuZyBTQycsJ01pY3Jvc29mdCBZYUhlaScsJ1NvdXJjZSBIYW4gU2FucyBTQycsc2Fucy1zZXJpZiI+Cjx0aXRsZT5BZ2VudCDkuI4gUHJvbXB044CBQ29udGV4dOOAgUhhcm5lc3PjgIFMb29wIOeahOWFs+ezuzwvdGl0bGU+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxYTMzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcxMjI2Ii8+PC9saW5lYXJHcmFkaWVudD4KPG1hcmtlciBpZD0iYXJyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjNGY4ZGZmIi8+PC9tYXJrZXI+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2JnKSIvPgo8dGV4dCB4PSI4MDAiIHk9IjkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZThmMGZmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iNzAwIj5Qcm9tcHTjgIFDb250ZXh044CBSGFybmVzc+OAgUxvb3A8L3RleHQ+CjxjaXJjbGUgY3g9IjgwMCIgY3k9IjQ4MCIgcj0iMTUwIiBmaWxsPSIjMTAyNjRhIiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIvPgo8Y2lyY2xlIGN4PSI4MDAiIGN5PSI0ODAiIHI9IjE4NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA4Ii8+Cjx0ZXh0IHg9IjgwMCIgeT0iNDcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIj5BZ2VudDwvdGV4dD4KPHRleHQgeD0iODAwIiB5PSI1MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM5ZmI4ZTAiIGZvbnQtc2l6ZT0iMjQiPuivu+OAgeaUueOAgei/kOihjOOAgeWGjeajgOafpTwvdGV4dD48cmVjdCB4PSI5MCIgeT0iMTUwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI5MCIgcng9IjIwIiBmaWxsPSIjMGYyMzQ2IiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxNDQiIGN5PSIyMDgiIHI9IjI4IiBmaWxsPSIjMWQ0ZWQ4Ii8+PHRleHQgeD0iMTQ0IiB5PSIyMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiPjE8L3RleHQ+Cjx0ZXh0IHg9IjE5MCIgeT0iMjA2IiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIj5Qcm9tcHQ8L3RleHQ+Cjx0ZXh0IHg9IjE5MCIgeT0iMjQyIiBmaWxsPSIjOGZiNGZmIiBmb250LXNpemU9IjIzIj7miorpnIDmsYLor7TmuIXmpZo8L3RleHQ+PHJlY3QgeD0iMTMwIiB5PSIyNzYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjIzNSIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7nm67moIc8L3RleHQ+PHJlY3QgeD0iMzYwIiB5PSIyNzYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjQ2NSIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7ojIPlm7TkuI7nuqbmnZ88L3RleHQ+PHJlY3QgeD0iMTMwIiB5PSIzNDYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjIzNSIgeT0iMzgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7ovpPlhaXotYTmlpk8L3RleHQ+PHJlY3QgeD0iMzYwIiB5PSIzNDYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjQ2NSIgeT0iMzgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7pqozmlLbmoIflh4Y8L3RleHQ+PHJlY3QgeD0iMTAxMCIgeT0iMTUwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI5MCIgcng9IjIwIiBmaWxsPSIjMGYyMzQ2IiBzdHJva2U9IiMyZjVmYWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMDY0IiBjeT0iMjA4IiByPSIyOCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjEwNjQiIHk9IjIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCI+MjwvdGV4dD4KPHRleHQgeD0iMTExMCIgeT0iMjA2IiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIj5Db250ZXh0PC90ZXh0Pgo8dGV4dCB4PSIxMTEwIiB5PSIyNDIiIGZpbGw9IiM4ZmI0ZmYiIGZvbnQtc2l6ZT0iMjMiPue7meWug+mcgOimgeeahOS6i+WunjwvdGV4dD48cmVjdCB4PSIxMDUwIiB5PSIyNzYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjExNTUiIHk9IjMxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RiZTZmYSIgZm9udC1zaXplPSIyMiI+55u45YWz5Luj56CBPC90ZXh0PjxyZWN0IHg9IjEyODAiIHk9IjI3NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMTM4NSIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj5SRUFETUUg5LiO5paH5qGjPC90ZXh0PjxyZWN0IHg9IjEwNTAiIHk9IjM0NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMTE1NSIgeT0iMzgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7ml6Xlv5fkuI7miqXplJk8L3RleHQ+PHJlY3QgeD0iMTI4MCIgeT0iMzQ2IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiMxNDMwNWMiLz48dGV4dCB4PSIxMzg1IiB5PSIzODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPkdpdCDljoblj7I8L3RleHQ+PHJlY3QgeD0iOTAiIHk9IjU2MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyOTAiIHJ4PSIyMCIgZmlsbD0iIzBmMjM0NiIgc3Ryb2tlPSIjMmY1ZmFlIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTQ0IiBjeT0iNjE4IiByPSIyOCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjE0NCIgeT0iNjI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIj40PC90ZXh0Pgo8dGV4dCB4PSIxOTAiIHk9IjYxNiIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+TG9vcDwvdGV4dD4KPHRleHQgeD0iMTkwIiB5PSI2NTIiIGZpbGw9IiM4ZmI0ZmYiIGZvbnQtc2l6ZT0iMjMiPuagueaNruivgeaNruS/ruatozwvdGV4dD48cmVjdCB4PSIxMzAiIHk9IjY4NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMjM1IiB5PSI3MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPua1i+ivlee7k+aenDwvdGV4dD48cmVjdCB4PSIzNjAiIHk9IjY4NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iNDY1IiB5PSI3MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPuWuoeafpeaEj+ingTwvdGV4dD48cmVjdCB4PSIxMzAiIHk9Ijc1NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMjM1IiB5PSI3OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPuWksei0peeOsOixoTwvdGV4dD48cmVjdCB4PSIzNjAiIHk9Ijc1NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iNDY1IiB5PSI3OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPuS4i+S4gOi9ruiuoeWIkjwvdGV4dD48cmVjdCB4PSIxMDEwIiB5PSI1NjAiIHdpZHRoPSI1MDAiIGhlaWdodD0iMjkwIiByeD0iMjAiIGZpbGw9IiMwZjIzNDYiIHN0cm9rZT0iIzJmNWZhZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjEwNjQiIGN5PSI2MTgiIHI9IjI4IiBmaWxsPSIjMWQ0ZWQ4Ii8+PHRleHQgeD0iMTA2NCIgeT0iNjI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIj4zPC90ZXh0Pgo8dGV4dCB4PSIxMTEwIiB5PSI2MTYiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPkhhcm5lc3M8L3RleHQ+Cjx0ZXh0IHg9IjExMTAiIHk9IjY1MiIgZmlsbD0iIzhmYjRmZiIgZm9udC1zaXplPSIyMyI+5Zyo5Y+X5o6n546v5aKD6YeM5omn6KGMPC90ZXh0PjxyZWN0IHg9IjEwNTAiIHk9IjY4NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMTE1NSIgeT0iNzIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7lt6XlhbfkuI7lkb3ku6Q8L3RleHQ+PHJlY3QgeD0iMTI4MCIgeT0iNjg2IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiMxNDMwNWMiLz48dGV4dCB4PSIxMzg1IiB5PSI3MjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYmU2ZmEiIGZvbnQtc2l6ZT0iMjIiPua1i+ivleeOr+WigzwvdGV4dD48cmVjdCB4PSIxMDUwIiB5PSI3NTYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzE0MzA1YyIvPjx0ZXh0IHg9IjExNTUiIHk9Ijc5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RiZTZmYSIgZm9udC1zaXplPSIyMiI+5p2D6ZmQ6IyD5Zu0PC90ZXh0PjxyZWN0IHg9IjEyODAiIHk9Ijc1NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMTQzMDVjIi8+PHRleHQgeD0iMTM4NSIgeT0iNzkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGJlNmZhIiBmb250LXNpemU9IjIyIj7mk43kvZzorrDlvZU8L3RleHQ+PHBhdGggZD0iTTU5MCAzMDAgUSA2OTAgMzMwIDY5MCAzODAiIHN0cm9rZT0iIzRmOGRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPHBhdGggZD0iTTEwMTAgMzAwIFEgOTEwIDMzMCA5MTAgMzgwIiBzdHJva2U9IiM0ZjhkZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxwYXRoIGQ9Ik05MTAgNTg1IFEgOTEwIDY0MCAxMDEwIDY5MCIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8cGF0aCBkPSJNNjkwIDU4NSBRIDY5MCA2NDAgNTkwIDY5MCIgc3Ryb2tlPSIjNGY4ZGZmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8L3N2Zz4K"/></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这四个词在各家文档里经常出现。
+
+Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harness 是它执行任务的环境，包括工具、测试、权限和记录；Loop 是它根据测试结果和审查意见不断修正的过程。
+
+结果不好时，先判断是哪一块出了问题：要求没写清，事实没给够，环境没准备好，还是缺少反馈。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">一个编程 Agent 通常由什么组成</h2>
+<p class="plain-subtitle">产品界面不同，基本能力相近；名字不同，作用也大致相近。</p>
+<div class="harness-overview"><section class="harness-section"><div class="harness-heading">Agent 的工作能力</div><div class="harness-cards"><div><b>插件</b><span>给产品加一组功能或工作流。</span></div><div><b>MCP</b><span>连接外部工具、数据和服务。</span></div><div><b>Hooks</b><span>在开始、修改、结束等节点自动执行规则。</span></div><div><b>Skills</b><span>把常用方法、检查和模板写成可复用说明。</span></div><div><b>Agents</b><span>把调查、实施、审查等工作分给不同角色。</span></div><div><b>Memory</b><span>保存跨会话仍然需要的项目事实和决定。</span></div></div></section><section class="harness-section harness-docs"><div class="harness-heading">项目里的事实来源</div><div class="doc-cards"><div><b>AGENTS.md 等规则文件</b><span>项目规则、边界和协作要求。</span></div><div><b>README / docs</b><span>系统怎样运行、怎样启动、怎样验证。</span></div><div><b>代码、测试、日志</b><span>当前真实状态，不用记忆或猜测代替。</span></div><div><b>Git 历史与 PR</b><span>已经发生过哪些变更，为什么这样决定。</span></div></div></section></div><div class="plain-conclusion">先给 Agent 足够、正确的事实，再考虑增加插件、MCP 或子 Agent。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">各家产品界面不同，能力大体相近：插件、MCP、Hooks、Skills、子 Agent、Memory。
+
+右边是项目里的事实来源。项目规则文件、README 和文档、代码与测试、Git 历史，这些比任何插件都基础。没有清楚的项目资料，加再多插件也只会让 Agent 更快地猜错。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">五款工具，方法相同</h2>
+<p class="plain-subtitle">入口和配置文件各不相同；选任务、写要求、看证据、作决定的方法是一样的。</p>
+<div class="assessment-grid tools-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">原 Cursor</div><div class="card-title">Grok Build</div><div class="card-text">桌面应用、网页版、终端 grok</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">Anthropic</div><div class="card-title">Claude Code</div><div class="card-text">终端、编辑器扩展、桌面、网页</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">OpenAI</div><div class="card-title">OpenAI Codex</div><div class="card-text">ChatGPT 桌面应用、终端、IDE、云端</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">Google</div><div class="card-title">Antigravity</div><div class="card-text">桌面应用、终端 agy、IDE、网页</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">GitHub</div><div class="card-title">GitHub Copilot</div><div class="card-text">编辑器、GitHub 网站、CLI</div></div></div><div class="plain-conclusion">五款工具都能读 AGENTS.md：项目规则写一份就够了。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">五款常用工具：Grok Build（原 Cursor）、Claude Code、OpenAI Codex、Google Antigravity、GitHub Copilot。它们的入口不同，有的以编辑器或桌面应用为主，有的以终端为主，Copilot 还能直接在 GitHub 的 Issue 和 PR 里工作。
+
+对团队最实用的一点：五款工具都能读取 AGENTS.md。项目规则写一份就够了。
+
+选哪一款，看团队已有的账号、平时的工作方式和网络条件。工具变化很快，具体入口和功能以手册“工具对比与快速上手”一章和官方文档为准。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">怎样判断任务适不适合交给 Agent</h2>
+<p class="plain-subtitle">这些问题越清楚，越适合让 Agent 多做一些。点击任意一项可以突出讲解重点。</p>
+<div class="assessment-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 1</div><div class="card-title">目标清楚吗？</div><div class="card-text">结果能不能被观察和描述？避免只写“做得高级一点”。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 2</div><div class="card-title">容易验证吗？</div><div class="card-text">错了能不能快速用测试、对账、截图或不变量发现？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 3</div><div class="card-title">可以恢复吗？</div><div class="card-text">能否撤销、回退、补偿，影响是否能被收敛？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 4</div><div class="card-title">影响面大吗？</div><div class="card-text">错误只影响分支和内部用户，还是会影响所有客户和订单？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 5</div><div class="card-title">需要什么权限？</div><div class="card-text">是否接触敏感数据、生产写权限、外网或密钥？</div></div></div><div class="plain-conclusion">任何一项不清楚，都先缩小范围，或者只做调查。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">拿到一个任务，先问这五个问题。目标清楚吗？容易验证吗？能恢复吗？影响面大吗？需要什么权限？
+
+可以请听众拿自己手上的一个真实需求逐项回答。任何一项答不上来，就先缩小范围，或者只让 Agent 做调查。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">权限按风险逐级开放</h2>
+<p class="plain-subtitle">模型再强，也不能越过证据、审批和恢复能力的上限。</p>
+<div class="permission-band"><div data-reveal="" tabindex="0"><b>只给建议</b><span>不访问工具和内部资源</span></div><div data-reveal="" tabindex="0"><b>只读调查</b><span>读批准的仓库和数据，输出事实与方案</span></div><div data-reveal="" tabindex="0"><b>工作分支实施</b><span>改代码、跑测试、推送草稿，不合并、不部署</span></div><div data-reveal="" tabindex="0"><b>受控集成</b><span>证据和审批都达标后，才允许合并或受控发布</span></div></div><div class="plain-conclusion">首批试点最高做到工作分支实施；先证明证据稳定，再讨论更高权限。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">权限按风险逐级开放：只给建议，只读调查，在工作分支实施，受控集成。
+
+第一次试点最多做到“在工作分支实施”。等证据稳定了，再讨论更高的权限。</aside></section>
+<section class="slide light" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">不同任务，权限不能一样</h2>
+<p class="plain-subtitle">先让大家心里判断，再看推荐。点击卡片会高亮“为什么”。</p>
+<div class="task-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">低风险</div><div class="card-title">补充 API 文档</div><div class="card-text">接口清楚，diff 容易审；可在工作分支完成。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">低风险</div><div class="card-title">修复已有失败测试</div><div class="card-text">标准已经存在，范围可控；先复现再修复。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">中风险</div><div class="card-title">只读分析并生成报表</div><div class="card-text">先确认数据分级和脱敏；不因此获得生产写入权限。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">高风险</div><div class="card-title">重做登录和权限体系</div><div class="card-text">认证、越权和密钥边界复杂；先调查和补测试。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">高风险</div><div class="card-title">执行生产数据库迁移</div><div class="card-text">必须备份、演练、变更评审和恢复计划。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">高风险</div><div class="card-title">读取客户邮件并自动回复</div><div class="card-text">敏感数据、不可信输入和对外通信叠加；不做端到端自动处理。</div></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这页可以做成互动：先让听众判断每张卡片的风险等级，再翻开看原因。
+
+补文档、修已有的失败测试，风险低；只读分析并生成报表，要先确认数据能不能用；重做登录和权限、执行生产数据库迁移、读取客户邮件并自动回复，都属于高风险，先调查、补测试，不做端到端自动处理。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">研究提醒我们：速度不能靠感觉判断</h2>
+<p class="plain-subtitle">METR 的研究只说明特定人群、特定任务和当时工具下的结果，不能直接外推到你的项目。</p>
+<div class="metr-chart"><div class="metric-bar"><div class="metric-head"><span>2025 随机对照实验</span><b>平均多花 19%</b></div><div class="bar-track"><i style="width:68%"></i></div><p>16 名资深开源开发者，246 项真实任务；事前预估提速 24%，事后仍认为提速 20%。</p></div></div><div class="plain-conclusion">先在自己的代表性任务上测：一次通过率、返工、缺陷、审查时间和总成本。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">METR 在 2025 年做了一项随机对照实验：16 名资深开源开发者处理 246 个真实任务，用 AI 工具时平均多花了 19% 的时间。他们事前预计会快 24%，事后仍然觉得快了 20%。
+
+这项研究只代表特定人群、特定任务和当时的工具，不能直接外推到今天的工具和你的项目。它提醒我们的方法不会过时：效率要在自己的代表性任务上测量，不能靠感觉。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">把目标、行为和实施分开</h2>
+<p class="plain-subtitle">PRD 说明为什么；Spec 说明系统应该怎样表现；Plan 说明怎样改、怎样验收和怎样恢复。</p>
+<div class="three-stage"><div><b>为什么</b><strong>PRD</strong><span>问题、用户、希望改变什么</span></div><div class="stage-arrow">→</div><div><b>怎样表现</b><strong>Spec</strong><span>输入、输出、边界、异常、非功能要求</span></div><div class="stage-arrow">→</div><div><b>怎样交付</b><strong>Plan</strong><span>影响面、依赖、步骤、验证、恢复、负责人</span></div></div><div class="plain-conclusion">不要让 Agent 直接从一句业务愿望跳到代码。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">PRD 说明为什么做；Spec 说明系统应该怎样表现；Plan 说明怎样改、怎样验收、怎样恢复。
+
+不要让 Agent 从一句业务愿望直接跳到写代码。中间少了哪一层，后面就要用返工来补。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">任务说明要写清这些内容</h2>
+<p class="plain-subtitle">不一定要写长文档，但关键信息不能缺。</p>
+<div class="contract-grid"><div class="plain-card"><div class="card-label">目标</div><div class="card-title">要达成什么结果</div><div class="card-text">用可观察的结果描述，不用“优化一下”。</div></div><div class="plain-card"><div class="card-label">事实</div><div class="card-title">已知信息是什么</div><div class="card-text">复现步骤、日志、截图、文档和数据样本。</div></div><div class="plain-card"><div class="card-label">范围</div><div class="card-title">做什么、不做什么</div><div class="card-text">明确文件、模块和排除项。</div></div><div class="plain-card"><div class="card-label">约束</div><div class="card-title">哪些规则不能破</div><div class="card-text">安全、性能、依赖、命名、平台和合规。</div></div><div class="plain-card"><div class="card-label">验收</div><div class="card-title">怎样才算完成</div><div class="card-text">成功、边界、失败路径和恢复证据。</div></div><div class="plain-card"><div class="card-label">权限</div><div class="card-title">Agent 能做什么</div><div class="card-text">仓库、命令、数据、网络和密钥白名单。</div></div><div class="plain-card"><div class="card-label">交付</div><div class="card-title">最后留下什么</div><div class="card-text">变更、测试结果、风险、审查人和恢复方式。</div></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">任务说明不一定长，但这七项不能缺：目标、事实、范围、约束、验收、权限、交付。
+
+手册的“复制提示词”第 1 条就是这份模板，五款工具都能直接用。</aside></section>
+<section class="slide light" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">把一句话改成可以执行的任务</h2>
+<p class="plain-subtitle">同一个问题，写法不同，结果的可控程度完全不同。</p>
+<div class="before-after"><div class="before"><small>原始说法</small><h3>“帮我优化登录逻辑”</h3><ul><li>优化什么？</li><li>不能影响谁？</li><li>怎样证明完成？</li><li>失败后怎么恢复？</li></ul></div><div class="flow-arrow">→</div><div class="after"><small>可执行的任务</small><p><b>目标</b> 修复刷新后会话丢失。</p><p><b>事实</b> 先核对复现步骤、日志和现有测试。</p><p><b>范围</b> 只检查 auth 模块和相关测试，不改数据库和后端接口。</p><p><b>验收</b> 覆盖有效、未登录、过期和跨标签页场景。</p><p><b>权限</b> 只改当前工作分支，不推送、不合并、不部署。</p><p><b>交付</b> 变更文件、命令结果、未覆盖风险和恢复方式。</p></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">左边是常见的一句话需求，右边是改写后的任务。
+
+改写后的版本回答了四个问题：优化什么，不能影响谁，怎样证明完成，失败了怎么恢复。可以请听众把自己的一句话需求按右边的格式改一遍。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">第一个动作，先做一个本地小页面</h2>
+<p class="plain-subtitle">新手先完成一个可打开、可检查的本地结果，不接真实数据，也不急着部署。</p>
+<div class="beginner-case"><section class="case-prompt"><div class="case-label">可以直接交给 Agent 的第一句话</div><p>在一个新建的空练习目录里，做一个仅本地运行的「项目风险清单」。</p><ul><li>展示三条虚构的项目风险，可以按“高、中、低”筛选；</li><li>不接真实账号、数据、外网、服务器或部署；</li><li>先给我实现计划，确认后再编码；</li><li>给出本地预览地址和自检结果。</li></ul></section><section class="case-steps"><div><b>1</b><span>新建空练习目录</span><small>所有代码、文档和配置都放在这里。</small></div><div><b>2</b><span>用 AI 编程工具打开目录</span><small>让 Agent 在这个项目范围内工作。</small></div><div><b>3</b><span>先看计划</span><small>确认页面、文件和不做什么。</small></div><div><b>4</b><span>本地预览并验收</span><small>打开地址，按自己的标准逐项检查。</small></div></section></div><div class="plain-conclusion">第一版只追求「能打开、能看懂、能检查」；代码托管、CI、服务器和域名放到后续受控流程。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">第一个练习：做一个只在本地运行的小页面，用假数据，不部署。
+
+第二步的“用 AI 编程工具打开目录”，五款工具都可以，具体入口看手册的“工具对比与快速上手”。重点是先看计划，再让它写代码，最后自己打开页面逐项检查。</aside></section>
+<section class="slide hero light" data-theme="dark"><div class="rest-card"><div class="rest-time">下半场</div><div class="rest-next">看证据，作决定</div><div class="rest-note">接下来回答三个问题：结果是否正确？证据是否独立？失败能否恢复？</div></div><aside aria-hidden="true" class="speaker-notes" hidden="">前半部分讲怎样选任务、写要求。后半部分讲怎样判断结果对不对，以及能不能继续往前走。
+
+带着三个问题往下看：结果是否正确？证据是否独立？失败能否恢复？</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">“做对了”有两层意思</h2>
+<p class="plain-subtitle">检查实现是否符合约定，和确认它是否解决了用户问题，是两件事。</p>
+<div class="verify-validate"><div class="vv-card"><div class="vv-tag">实现检查</div><h3>是否按约定实现？</h3><p>单元测试、集成测试、类型检查、静态扫描、契约测试、diff 审查。</p><div class="vv-quote">证明“代码按要求工作”</div></div><div class="vv-arrow">+</div><div class="vv-card"><div class="vv-tag">问题确认</div><h3>是否解决了用户问题？</h3><p>用户场景演练、UAT、预发布、灰度、真实环境监控和业务指标。</p><div class="vv-quote">证明“这件事值得交付”</div></div></div><div class="plain-conclusion">测试全绿时，仍要确认真实用户能完成任务。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">“做对了”有两层意思。实现检查回答“是否按约定实现”，靠测试、类型检查、扫描和 diff 审查；问题确认回答“是否解决了用户的问题”，靠用户场景演练、验收、灰度和业务指标。
+
+测试全部通过，不代表用户一定能完成任务。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">验收证据要逐层增加</h2>
+<p class="plain-subtitle">不同风险需要不同证据；关键是证据要和当前任务、当前版本、当前环境绑定。</p>
+<div class="evidence-ladder"><div data-reveal="" tabindex="0"><b>自述</b><span>Agent 说“已经修好”</span><em>不能单独作为依据</em></div><div data-reveal="" tabindex="0"><b>过程</b><span>diff、命令、日志、截图</span><em>说明做过什么</em></div><div data-reveal="" tabindex="0"><b>自动检查</b><span>构建、类型、测试、安全扫描</span><em>说明检查范围内通过</em></div><div data-reveal="" tabindex="0"><b>独立检查</b><span>预先存在的测试、对账、负向路径、审查</span><em>减少同源盲区</em></div><div data-reveal="" tabindex="0"><b>运行结果</b><span>用户验收、预发布、灰度、监控、恢复演练</span><em>说明可以承担真实影响</em></div></div><div class="plain-conclusion">越高风险，越不能停在自述和自动检查。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">证据从弱到强：Agent 的自述、过程记录、自动检查、独立检查、运行结果。
+
+风险越高，越不能停留在自述和自动检查。证据还要和当前任务、当前版本、当前环境对应。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">自己写的测试，不能自己证明自己</h2>
+<p class="plain-subtitle">生成、测试和结论都来自同一条路径时，可能一起漏掉同一个错误。</p>
+<div class="oracle-compare"><div class="oracle-side weak"><div class="oracle-title">生成者自己检查</div><p>Agent 写实现</p><p>Agent 写测试</p><p>Agent 解释结果</p><p>Agent 宣布成功</p><div class="oracle-result">可能遗漏同一个错误</div></div><div class="oracle-divider">对照</div><div class="oracle-side strong"><div class="oracle-title">独立检查</div><p>预先存在的测试</p><p>业务不变量和对账</p><p>权限负向路径</p><p>不同角色审查 / 用户验收</p><div class="oracle-result">从另一条路径寻找反例</div></div></div><div class="plain-conclusion">换一个模型不算独立检查，要换一套独立的正确性标准。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">实现、测试和结论都出自同一个 Agent 时，它可能在三处犯同一个错误。
+
+独立检查的意思是换一套正确性标准：预先存在的测试、业务对账、权限负向用例、另一个人的审查或用户验收。只换一个模型或一个会话，不算独立验证。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">最难发现的是“看起来没问题”</h2>
+<p class="plain-subtitle">Stack Overflow 2025 年开发者调查：数字反映开发者的感受，属于主观调查。</p>
+<div class="stat-strip"><div><b>84%</b><span>正在使用或计划使用 AI 工具</span></div><div><b>33%</b><span>信任 AI 输出</span></div><div><b>46%</b><span>不信任 AI 输出</span></div><div><b>66%</b><span>认为最大困扰是“几乎正确”</span></div></div><div class="almost"><div class="almost-mark">≈</div><div><h3>几乎正确</h3><p>代码能运行，解释也合理，但边界、权限或业务规则有一个细节错了。它比编译失败更需要主动验证。</p></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">这组数字来自 Stack Overflow 2025 年开发者调查：84% 的受访者正在使用或计划使用 AI 工具；33% 信任 AI 输出的准确性，46% 不信任；66% 认为最大的困扰是答案“几乎正确，但不完全对”。
+
+它们反映的是开发者的主观感受。“几乎正确”最难发现：代码能运行，解释也说得通，只是某个边界、权限或业务规则错了一处。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">验收记录要留下什么</h2>
+<p class="plain-subtitle">不要写“已经测试通过”就结束；把别人复查所需的事实留下来。</p>
+<div class="evidence-record"><div><b>版本</b><span>Commit、PR、制品哈希和基线</span></div><div><b>环境</b><span>运行环境、依赖版本、配置快照</span></div><div><b>命令</b><span>实际执行的构建、测试和扫描命令及退出码</span></div><div><b>结果</b><span>成功、边界、失败用例和必要回归报告</span></div><div><b>风险</b><span>未覆盖场景、残余风险和监控指标</span></div><div><b>决定</b><span>谁审查、谁批准、通过还是退回</span></div><div><b>恢复</b><span>回退、前滚、备份恢复、补偿或人工处置方式</span></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">验收记录留给之后复查的人。至少写清：版本、环境、实际执行的命令、结果、未覆盖的风险、谁做的决定、出问题怎样恢复。
+
+只写“已经测试通过”的记录，没有复查价值。</aside></section>
+<section class="slide dark" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">让 Agent 在可控环境里工作</h2>
+<p class="plain-subtitle">先具备基本的环境、测试、CI、权限、日志和恢复能力。</p>
+<div class="harness-hex"><div><b>环境</b><span>隔离、可重放、可销毁</span></div><div><b>测试</b><span>快速、稳定、失败即停</span></div><div><b>CI</b><span>每次变更走同一条检查管道</span></div><div><b>权限</b><span>最小权限、显式审批、只读优先</span></div><div><b>日志</b><span>调用、变更、审批可追查</span></div><div><b>恢复</b><span>预案、演练、停止条件和负责人</span></div></div><div class="plain-conclusion">规则文件、插件、MCP 和子 Agent 可以增强这些能力，但不能替代它们。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">Agent 需要一个可控的工作环境：可以销毁重建的环境、稳定的测试、每次都走的 CI、最小权限、可追查的日志、事先想好的恢复方式。
+
+规则文件、插件、MCP 和子 Agent 能加强这些能力，但不能代替它们。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">工具连接越多，控制越要清楚</h2>
+<p class="plain-subtitle">MCP 是连接外部工具和数据的一种协议；连接的工具越多，越要限定它能访问的范围和权限。</p>
+<div class="mcp-layout"><div class="mcp-rings"><div class="ring ring-1">工具</div><div class="ring ring-2">数据</div><div class="ring ring-3">动作</div><div class="ring-core">Agent</div></div><div class="mcp-rules"><div><b>1</b><span>不可信输入不能直接驱动高权限动作。</span></div><div><b>2</b><span>敏感数据和外部通信不要默认同时开放。</span></div><div><b>3</b><span>有副作用的动作必须最小权限、留痕、审批。</span></div></div></div><div class="mcp-foot">按任务临时授权；任务结束回收凭据和工作区。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">MCP 让 Agent 连接外部工具和数据。连接越多，越要讲清楚三条：不可信的输入不能直接驱动高权限动作；敏感数据和对外通信不要同时默认开放；有副作用的动作必须最小权限、留痕、审批。
+
+按任务临时授权，任务结束后收回凭据。</aside></section>
+<section class="slide light" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">责任仍然由人承担</h2>
+<p class="plain-subtitle">AI 可以执行动作，但不能替代业务判断、独立审查和最终批准。</p>
+<div class="responsibility-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">产品 / 业务</div><div class="card-text">价值、业务验收、可接受风险</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">工程</div><div class="card-text">设计、实现、代码质量、恢复</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">测试 / 质量</div><div class="card-text">独立验证、反例和回归</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">平台 / 运维</div><div class="card-text">权限、环境、观测、容量、回滚</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">安全 / 合规</div><div class="card-text">数据、审计、敏感场景审批</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-title">服务负责人</div><div class="card-text">最终接受、发布或恢复</div></div></div><div class="plain-conclusion">沿用团队现有的职责分工和变更审批，不为 AI 另开旁路。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">Agent 能执行动作，但不承担责任。产品负责价值和业务验收，工程负责设计和代码质量，测试负责独立验证，运维负责环境和回滚，安全负责数据和审计，服务负责人做最终决定。
+
+沿用团队现有的职责分工和变更审批，不为 AI 另开一条旁路。</aside></section>
+<section class="slide light" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">恢复要先判断影响，再选方式</h2>
+<p class="plain-subtitle">先判断数据和外部副作用已经发生到哪一步，再选择恢复方式。</p>
+<div class="recovery-flow"><div><b>1</b><span>回退旧版本</span><small>旧版本仍兼容数据和依赖</small></div><div><b>2</b><span>前滚修复</span><small>用修复版本恢复一致状态</small></div><div><b>3</b><span>备份恢复</span><small>证明备份可用且时间达标</small></div><div><b>4</b><span>业务补偿</span><small>订单、账务、消息等副作用</small></div><div><b>5</b><span>人工处置</span><small>冻结、通知、核对、事故响应</small></div></div><div class="plain-conclusion">前进前先回答：谁发现、谁停止、怎样校验、多久恢复、如何证明恢复完成。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">回滚只是恢复方式的一种。数据已经写入、消息已经发出、外部系统已经被调用时，回到旧版本解决不了问题。
+
+上线前先回答：谁发现问题，谁来停止，怎样校验，多久恢复，怎样证明恢复完成。</aside></section>
+<section class="slide dark" data-theme="light"><div class="frame plain-frame">
+<h2 class="plain-title">选模型看总成本，不只看单价</h2>
+<p class="plain-subtitle">强模型、快模型和工具组合，要用自己团队的代表性任务测量。</p>
+<div class="cost-layout"><div class="cost-formula"><span>模型费用</span><i>+</i><span>工具与运行</span><i>+</i><span>人工审查</span><i>+</i><span>返工和缺陷</span><b>=</b><strong>一次验收通过的总成本</strong></div><div class="cost-bars"><div><label>只看生成价格</label><span class="bar cheap"></span><b>低</b></div><div><label>看最终交付</label><span class="bar delivered"></span><b>更真实</b></div></div><div class="route-cards"><div><b>高不确定</b><span>强模型先调查和比较方案</span></div><div><b>低风险、规则清楚</b><span>验证稳定后再尝试低成本模型</span></div><div><b>高风险</b><span>任何模型都不能替代权限、独立验证和批准</span></div></div></div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">看模型成本，要算一次验收通过的总成本：模型费用、工具和运行费用、人工审查时间、返工和缺陷。
+
+强模型适合先调查、比较方案；规则清楚、风险低的任务，验证稳定后可以试低成本模型。用自己团队的代表性任务来测，不要只看单价。</aside></section>
+<section class="slide light" data-theme="dark"><div class="frame plain-frame">
+<h2 class="plain-title">第一次试点怎么做</h2>
+<p class="plain-subtitle">选一个低风险、验证便宜、容易恢复的小变更，在工程、测试或平台同事参与下完整走一遍。</p>
+<div class="pilot-flow"><div><b>1</b><span>选任务</span><small>目标清楚、影响面小</small></div><div><b>2</b><span>定边界</span><small>仓库、权限、数据、负责人</small></div><div><b>3</b><span>先调查再计划</span><small>不直接跳到写代码</small></div><div><b>4</b><span>分支实施并验收</span><small>预览、测试、diff、PR、CI</small></div><div><b>5</b><span>记录结果</span><small>返工、缺陷、恢复和总成本</small></div></div><div class="pilot-note">常见路径：AI 编程工具 → 代码托管平台（GitHub、GitLab 等） → 项目 CI → 测试环境 → 正式环境。首次试点可以停在本地或测试环境。</div><div class="plain-conclusion">先选对任务，再看独立证据；证据不足就退回或降低权限。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">第一次试点的五步：选任务，定边界，先调查再计划，在分支上实施并验收，记录结果。
+
+试点结束时不要只写“效率提高了”。写下任务、投入时间、修改次数、验收发现的问题、未覆盖的风险，以及是否值得扩大。</aside></section>
+<section class="slide light"><div class="frame plain-frame">
+<h2 class="plain-title">资源列表</h2>
+<p class="plain-subtitle">按项目需要选一两项先用；工具、插件和工作流越多，不代表结果越好。</p>
+<div class="resource-grid"><section class="resource-section"><h3>工具官方文档</h3><div class="resource-links"><a href="https://docs.grok.com/build" rel="noopener noreferrer" target="_blank">Grok Build（原 Cursor）</a><a href="https://code.claude.com/docs/zh-CN/overview" rel="noopener noreferrer" target="_blank">Claude Code</a><a href="https://learn.chatgpt.com/docs/codex/cli" rel="noopener noreferrer" target="_blank">OpenAI Codex</a><a href="https://antigravity.google/docs" rel="noopener noreferrer" target="_blank">Google Antigravity</a><a href="https://docs.github.com/en/copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot</a></div><p>功能和套餐变化快，以当天的官方文档为准。</p></section><section class="resource-section"><h3>任务与工程流程</h3><div class="resource-links"><a href="https://agents.md/" rel="noopener noreferrer" target="_blank">AGENTS.md</a><a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">Spec Kit</a><a href="https://github.com/obra/superpowers" rel="noopener noreferrer" target="_blank">Superpowers</a><a href="https://github.com/affaan-m/ECC" rel="noopener noreferrer" target="_blank">ECC</a></div><p>用于把需求、计划、实施、审查和收尾变成可复查的过程。</p></section><section class="resource-section"><h3>技能与模板</h3><div class="resource-links"><a href="https://github.com/multica-ai/andrej-karpathy-skills" rel="noopener noreferrer" target="_blank">andrej-karpathy-skills</a><a href="https://github.com/mattpocock/skills" rel="noopener noreferrer" target="_blank">mattpocock/skills</a><a href="https://github.com/phuryn/pm-skills" rel="noopener noreferrer" target="_blank">pm-skills</a><a href="https://github.com/anthropics/skills" rel="noopener noreferrer" target="_blank">anthropics/skills</a><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer" target="_blank">ui-ux-pro-max-skill</a></div><p>借鉴其中具体的检查项和模板，不把整套规则原样搬进项目。</p></section><section class="resource-section"><h3>上下文与代码库</h3><div class="resource-links"><a href="https://github.com/DietrichGebert/ponytail" rel="noopener noreferrer" target="_blank">Ponytail</a><a href="https://github.com/DeusData/codebase-memory-mcp" rel="noopener noreferrer" target="_blank">codebase-memory-mcp</a></div><p>用于减少无关上下文、理解代码库；先确认数据、网络和权限边界。</p></section></div><div class="resource-warning">多人共用的账号或机器，不要把插件或 Skill 装到全局目录。装在项目目录里，让规则、版本和权限跟项目一起隔离。</div>
+</div><aside aria-hidden="true" class="speaker-notes" hidden="">最后一页是资源入口，链接都可以点开。
+
+第一组是五款工具的官方文档。第二组是把需求、计划、实施和审查写清楚的方法。第三组是可以借鉴的 Skill 和模板。第四组和上下文、代码库理解有关，使用前先确认数据、网络和权限边界。
+
+不要把这些项目当成一键提升的配方。读完文档，选一项解决当前问题，在项目里试，再决定是否保留。
+
+带走三句话：先选对任务；写完之后还要验证；再强的模型也替代不了权限、独立验证和恢复。</aside></section></div>
+<div class="deck-hint" aria-hidden="true"><b class="deck-hint-desktop">← / →</b><span class="deck-hint-desktop">切换页面</span><span class="deck-hint-touch">左右滑动翻页</span></div>
+<script>
+
+const VS = `attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}`;
+
+const FS_DARK = `precision highp float;
+uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_mouse;
+vec3 palette(float t,vec3 a,vec3 b,vec3 c,vec3 d){return a+b*cos(6.28318*(c*t+d));}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution.xy;
+  vec2 p=uv*2.0-1.0;p.x*=u_resolution.x/u_resolution.y;
+  vec2 m=u_mouse*2.0-1.0;m.x*=u_resolution.x/u_resolution.y;
+  float md=length(p-m);
+  float mr=sin(md*15.0-u_time*4.0)*exp(-md*3.0);p+=mr*0.08;
+  vec2 p0=p;
+  for(float i=1.0;i<4.0;i++){
+    p.x+=0.1/i*sin(i*3.0*p.y+u_time*0.4)+0.05;
+    p.y+=0.1/i*cos(i*2.0*p.x+u_time*0.3)-0.05;
+  }
+  float r=length(p);float ang=atan(p.y,p.x);
+  vec3 a=vec3(0.12,0.12,0.13);
+  vec3 b=vec3(0.03,0.04,0.05);
+  vec3 c=vec3(1.0,1.0,1.0);
+  vec3 d=vec3(0.1,0.2,0.4);
+  vec3 col=palette(r*1.5+p0.x*0.5+u_time*0.1,a,b,c,d);
+  float disp=sin(r*25.0-u_time*1.5+ang*2.0)*0.5+0.5;
+  col+=vec3(disp*0.015,disp*0.01,disp*0.02);
+  float hi=pow(sin(p.x*4.0+p.y*3.0+u_time)*0.5+0.5,8.0);
+  col+=hi*0.08;
+  vec3 base=vec3(0.05,0.05,0.06);
+  col=mix(base,col,0.85);
+  gl_FragColor=vec4(col,1.0);
+}`;
+
+const FS_LIGHT = `precision highp float;
+uniform vec2 u_resolution;uniform float u_time;uniform vec2 u_mouse;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);
+  float a=hash(i),b=hash(i+vec2(1,0));
+  float c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));
+  vec2 u=f*f*(3.0-2.0*f);
+  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+}
+float fbm(vec2 p){
+  float v=0.0,a=0.5;
+  mat2 m=mat2(0.80,0.60,-0.60,0.80);
+  for(int i=0;i<5;i++){v+=a*noise(p);p=m*p*2.02;a*=0.5;}
+  return v;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution.xy;
+  vec2 p=uv;p.x*=u_resolution.x/u_resolution.y;
+  vec2 m=u_mouse;m.x*=u_resolution.x/u_resolution.y;
+  vec2 md=p-m;float dl=length(md);
+  p+=normalize(md+vec2(0.0001))*exp(-dl*5.0)*0.03;
+  vec2 q=vec2(fbm(p*1.8+u_time*0.07),fbm(p*1.8+vec2(5.2,1.3)+u_time*0.06));
+  vec2 r=vec2(fbm(p*2.0+q*1.3+vec2(1.7,9.2)+u_time*0.05),
+              fbm(p*2.0+q*1.3+vec2(8.3,2.8)+u_time*0.04));
+  float f=fbm(p*2.2+r*1.5);
+  vec3 silverDark=vec3(0.86,0.85,0.84);
+  vec3 paper=vec3(0.955,0.945,0.925);
+  vec3 col=mix(silverDark,paper,f);
+  float ph=r.x*2.2+u_time*0.35;
+  col+=vec3(0.78,0.62,0.92)*sin(ph)*0.055;
+  col+=vec3(0.55,0.72,0.95)*sin(ph*0.8+2.0)*0.05;
+  float hl=smoothstep(0.48,0.92,f);
+  col+=hl*0.06;
+  gl_FragColor=vec4(col,1.0);
+}`;
+
+const mouse={x:0.5,y:0.5};
+addEventListener('mousemove',e=>{mouse.x=e.clientX/innerWidth;mouse.y=e.clientY/innerHeight});
+
+function bootGL(canvasId, fsSrc){
+  const canvas=document.getElementById(canvasId);
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:true});
+  if(!gl) return ()=>false;
+  const mk=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,mk(gl.VERTEX_SHADER,VS));
+  gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,fsSrc));
+  gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(prog,'position');
+  gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const lRes=gl.getUniformLocation(prog,'u_resolution');
+  const lT=gl.getUniformLocation(prog,'u_time');
+  const lM=gl.getUniformLocation(prog,'u_mouse');
+  const resize=()=>{
+    const d=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=innerWidth*d;canvas.height=innerHeight*d;
+    gl.viewport(0,0,canvas.width,canvas.height);
+  };
+  addEventListener('resize',resize);resize();
+  return (tSec)=>{
+    gl.uniform2f(lRes,canvas.width,canvas.height);
+    gl.uniform1f(lT,tSec);
+    gl.uniform2f(lM,mouse.x,1-mouse.y);
+    gl.drawArrays(gl.TRIANGLES,0,6);
+    return true;
+  };
+}
+const drawDark=bootGL('bg-dark',FS_DARK);
+const drawLight=bootGL('bg-light',FS_LIGHT);
+const t0=Date.now();
+(function loop(){
+  const t=(Date.now()-t0)/1000;
+  drawDark(t);drawLight(t);
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script id="plain-interactions">
+// All content remains visible; click or Enter only highlights the item for the speaker.
+document.addEventListener('click', function(e){
+  const item=e.target.closest('[data-reveal]');
+  if(!item) return;
+  const scope=item.parentElement;
+  scope.querySelectorAll('[data-reveal]').forEach(x=>{if(x!==item)x.classList.remove('is-selected');});
+  item.classList.toggle('is-selected');
+});
+document.addEventListener('keydown', function(e){
+  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.matches('[data-reveal]')){
+    e.preventDefault(); document.activeElement.click();
+  }
+});
+</script><script id="presentation-controls">
+
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
+  let idx = 0;
+  let locked = false;
+  let touchX = 0;
+  let touchY = 0;
+  deck.style.width = `${total * 100}vw`;
+
+  function isModalOpen() {
+    return Boolean(document.querySelector('.deck-modal.open'));
+  }
+  function slideNotes(n) {
+    return (slides[n].querySelector('aside.speaker-notes')?.textContent || '').trim();
+  }
+  function go(next) {
+    if (locked || isModalOpen()) return;
+    idx = Math.max(0, Math.min(total - 1, next));
+    deck.style.transform = `translateX(${-idx * 100}vw)`;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === idx));
+    const slide = slides[idx];
+    const theme = slide.dataset.theme || (slide.classList.contains('light') ? 'light' : 'dark');
+    document.body.classList.toggle('light-bg', theme === 'light');
+    locked = true;
+    setTimeout(() => { locked = false; }, 360);
+  }
+  function closeModal() {
+    document.querySelector('.deck-modal.open')?.classList.remove('open');
+  }
+  function modal(id, title, html) {
+    let node = document.getElementById(id);
+    if (!node) {
+      node = document.createElement('section');
+      node.id = id;
+      node.className = 'deck-modal';
+      node.innerHTML = `<div class="deck-modal-panel" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2>${html}<button type="button" data-close>关闭</button></div>`;
+      node.addEventListener('click', (event) => {
+        if (event.target === node || event.target.matches('[data-close]')) closeModal();
+      });
+      document.body.appendChild(node);
+    }
+    node.classList.add('open');
+    return node;
+  }
+  function openNotes() {
+    const node = modal('notes-modal', '当前页面备注', `<div class="notes-scroll"></div>`);
+    node.querySelector('.notes-scroll').textContent = slideNotes(idx);
+  }
+
+  const tools = document.createElement('div');
+  tools.className = 'deck-tools';
+  tools.innerHTML = '<button type="button" title="查看当前页面备注">备注</button>';
+  tools.querySelector('button').addEventListener('click', (event) => { event.stopPropagation(); openNotes(); });
+  document.body.appendChild(tools);
+
+  addEventListener('keydown', (event) => {
+    const modalOpen = isModalOpen();
+    if (modalOpen) {
+      if (event.key === 'Escape') { event.preventDefault(); closeModal(); }
+      return;
+    }
+    if (event.target.matches('input,textarea,select')) return;
+    if (event.key === 'n' || event.key === 'N') { event.preventDefault(); openNotes(); return; }
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(idx + 1); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); go(idx - 1); }
+  });
+  addEventListener('touchstart', (event) => {
+    if (isModalOpen()) return;
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+  }, { passive: true });
+  addEventListener('touchend', (event) => {
+    if (isModalOpen()) return;
+    const x = event.changedTouches[0].clientX - touchX;
+    const y = event.changedTouches[0].clientY - touchY;
+    if (Math.abs(x) > 80 && Math.abs(x) > Math.abs(y)) go(idx + (x < 0 ? 1 : -1));
+  }, { passive: true });
+  go(0);
+})();
+</script>
+</body>
+</html>
