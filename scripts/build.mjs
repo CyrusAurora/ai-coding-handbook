@@ -714,10 +714,11 @@ const html = `<!doctype html>
       .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap td { display:block; width:100%; min-width:0; max-width:none; }
       .table-wrap thead { display:none; }
       .table-wrap tr { margin:0 0 12px; padding:10px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
-      .table-wrap td { display:grid; grid-template-columns:minmax(4.5em, 28%) 1fr; gap:4px 12px; padding:6px 0; border:0; white-space:normal; }
+      .table-wrap td { display:block; padding:6px 0; border:0; white-space:normal; overflow-wrap:break-word; }
       .table-wrap td + td { border-top:1px dashed var(--line); }
-      .table-wrap td::before { content:attr(data-label); color:var(--soft); font-weight:600; font-size:13px; }
+      .table-wrap td::before { content:attr(data-label); display:block; margin-bottom:2px; color:var(--soft); font-weight:600; font-size:13px; }
       .table-wrap td:first-child { font-weight:700; }
+      .table-wrap td code { overflow-wrap:break-word; word-break:normal; }
     }
 </style>
 </head>

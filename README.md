@@ -29,7 +29,7 @@
 
 在线版：<https://cyrusaurora.github.io/ai-coding-handbook/>
 
-站点是一个不依赖外部资源的静态页面，构建产物在 `site/`。本地预览：
+站点是一个不依赖外部资源的静态页面，`site/_headers` 只在 Netlify 和 Cloudflare Pages 上生效，GitHub Pages 会忽略它；构建产物在 `site/`。本地预览：
 
 ```bash
 npm test
