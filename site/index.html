@@ -301,7 +301,10 @@
     .mobile-toc__sections p { margin:8px 0 4px; font-weight:700; font-size:14px; }
     .mobile-toc__sections a { padding-left:14px; }
     @media (max-width:760px) {
-      .topbar .search { flex:1 1 auto; width:auto; min-width:0; }
+      .topbar .search { flex:1 1 auto; width:100%; min-width:0; }
+      .topbar .top-actions, .topbar .search-wrap { min-width:0; max-width:100%; }
+      .topbar .top-actions { flex:1 1 auto; }
+      .topbar .search-wrap { flex:1 1 auto; }
       .mobile-nav { display:block; position:sticky; top:var(--topbar-h, 126px); z-index:20; padding:8px 0; background:var(--bg); }
       .table-wrap { overflow:visible; border:0; background:transparent; }
       .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap td { display:block; width:100%; min-width:0; max-width:none; }
@@ -1525,7 +1528,7 @@ PR 或提交：[链接]
       const hits = entries.filter((entry) => (entry.title + ' ' + entry.articleTitle + ' ' + entry.group + ' ' + entry.tags.join(' ') + ' ' + entry.text).toLowerCase().includes(q)).slice(0, 12);
       searchResults.innerHTML = hits.length ? hits.map((entry) => {
         const verified = entry.lastVerified ? ' · 核验 ' + entry.lastVerified : '';
-        return '<a class="search-result" href="#' + entry.id + '" data-search-link="' + entry.id + '" data-search-query="' + escapeResultHtml(query) + '"><small>' + entry.group + ' · ' + entry.articleTitle + verified + '</small><b>' + entry.title + '</b><span>' + excerptFor(entry, query) + '</span></a>';
+        return '<a class="search-result" href="#' + entry.id + '" data-search-link="' + entry.id + '" data-search-query="' + escapeResultHtml(query) + '"><small>' + (entry.group && entry.group !== entry.articleTitle ? entry.group + ' · ' : '') + entry.articleTitle + verified + '</small><b>' + entry.title + '</b><span>' + excerptFor(entry, query) + '</span></a>';
       }).join('') : '<div class="search-result"><b>没有找到结果</b><span>换一个更具体的任务、术语或问题试试。</span></div>';
       searchResults.classList.add('is-open');
       search.setAttribute('aria-expanded', 'true');
