@@ -685,6 +685,7 @@ const html = `<!doctype html>
       .article-body h1 { font-size:40px; }
       .article-body h2 { font-size:28px; }
       .training-embed__intro { display:block; }
+      .training-embed summary { flex-direction:column; align-items:flex-start; gap:4px; }
       .training-present { margin-top:14px; }
       .training-lightbox { padding:0; }
       .training-lightbox__stage { width:100vw; }
