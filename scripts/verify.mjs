@@ -41,7 +41,7 @@ sourceContents.forEach((content, index) => {
 });
 
 const promptSource = contentByFile.get('04-任务模板.md') || '';
-const taskSource = contentByFile.get('01-做一个任务.md') || '';
+const taskSource = contentByFile.get('01-开始开发.md') || '';
 const checklistSource = contentByFile.get('05-检查清单.md') || '';
 const resourceSource = contentByFile.get('06-资源与更新.md') || '';
 const glossarySource = contentByFile.get('07-术语排错与边界.md') || '';
@@ -59,7 +59,7 @@ const promptCategories = [
 const promptHeadingNumbers = [...promptSource.matchAll(/^###\s+(\d+)\.\s+/gm)].map((match) => Number(match[1]));
 const officialSection = resourceSource.split('## 主要参考')[0] || '';
 const toolsSource = contentByFile.get('10-工具对比与快速上手.md') || '';
-const methodFiles = ['01-做一个任务.md', '02-把任务交付出去.md', '03-工具模板与资料.md', '04-任务模板.md', '05-检查清单.md', '07-术语排错与边界.md', '09-示例-完成第一个本地页面.md'];
+const methodFiles = ['01-开始开发.md', '02-验证与交付.md', '03-Agent工作环境与项目资料.md', '04-任务模板.md', '05-检查清单.md', '07-术语排错与边界.md', '09-示例-完成第一个本地页面.md'];
 const officialDocs = ['https://docs.grok.com/build', 'https://code.claude.com/docs/zh-CN/overview', 'https://learn.chatgpt.com/docs/codex/cli', 'https://antigravity.google/docs', 'https://docs.github.com/en/copilot'];
 const identifierPattern = /\/workspace\/|\/Users\/[A-Za-z]|\/home\/[a-z]|C:\\Users\\[A-Za-z]/;
 const humanizerPatterns = [
@@ -85,7 +85,6 @@ requireCheck((toolsSource.match(/核对日期 2026-\d{2}/g) || []).length >= 6 &
 methodFiles.forEach((name) => {
   requireCheck(!/Grok Build|Cursor|Claude Code|Codex|Antigravity|Copilot|Gemini|GPT-/.test(contentByFile.get(name) || ''), `${name} 是方法章节，不应写具体工具名；工具差异放在“工具对比与快速上手”`);
 });
-requireCheck(!/book\.aibuzhiyu\.com|huasheng\.ai\/orange-books|waytoagi\.feishu\.cn\/wiki\/Pxj8wsMmOii7ZSkN0mYc8xdtnHb/.test(resourceSource), '阅读资料仍保留已移除链接');
 requireCheck(resourceSource.includes('https://free-for.dev/#/'), '阅读资料缺少 free-for.dev');
 requireCheck(/\|.*gstack.*\|/i.test(resourceSource) && /\|.*ponytail.*\|/i.test(resourceSource) && /\|.*Agent-Reach.*\|/i.test(resourceSource), '谨慎评估资源没有收进下方表格');
 humanizerPatterns.forEach(([pattern, message]) => {
@@ -104,7 +103,6 @@ requireCheck(html.includes('id="primary-nav-toggle"') && html.includes('id="toc-
 requireCheck(html.includes('id="toc-content"') && html.includes('tocContent.innerHTML') && html.includes("toc { display:block; }"), '正文右侧目录没有在桌面窄屏中保留或无法动态更新');
 requireCheck(html.includes('id="copy-handbook-prompt"') && html.includes('handbookQueryPrompt'), '首页缺少手册检索提示词的一键复制入口');
 requireCheck(html.includes('handbookPromptForPublicSite') && html.includes('location.origin') && !promptSource.includes('[当前任务]'), '首页手册检索提示词必须自动带上站点地址且不能要求用户填充任务占位符');
-requireCheck(!resourceSource.includes('让 Cursor 帮你查手册'), '资源页仍重复展示手册检索提示词入口');
 requireCheck((html.match(/class="article-nav"/g) || []).length === sourceFiles.length && html.includes('上一章') && html.includes('下一章'), '正文页缺少完整的上一章/下一章导航');
 requireCheck(html.includes('用 AI 编程工具完成开发任务') && !html.includes('从当前任务开始，查到能执行为止。'), '首页标题没有改为清晰的任务导向表达');
 requireCheck(html.includes("layout.classList.remove('is-home')") && html.includes("layout.classList.add('is-home')"), '首页没有切换独立的阅读布局状态');

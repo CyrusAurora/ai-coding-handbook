@@ -4,16 +4,20 @@
 
 ## 入口
 
-- 开始开发：content/01-做一个任务.md
-- 第一个本地页面示例：content/09-示例-完成第一个本地页面.md
-- 验证交付：content/02-把任务交付出去.md
-- 工具对比与快速上手：content/10-工具对比与快速上手.md
-- Agent 工作环境与项目资料：content/03-工具模板与资料.md
-- 复制提示词：content/04-任务模板.md
-- 检查清单：content/05-检查清单.md
-- 术语、排错与边界：content/07-术语排错与边界.md
-- 资源与更新：content/06-资源与更新.md
-- 培训回看：content/08-培训回看.md
+- 开始开发：https://cyrusaurora.github.io/ai-coding-handbook/#task（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/01-开始开发.md）
+- 第一个本地页面示例：https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/09-示例-完成第一个本地页面.md）
+- 工具对比与快速上手：https://cyrusaurora.github.io/ai-coding-handbook/#tools（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/10-工具对比与快速上手.md）
+- 验证与交付：https://cyrusaurora.github.io/ai-coding-handbook/#delivery（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/02-验证与交付.md）
+- Agent 工作环境与项目资料：https://cyrusaurora.github.io/ai-coding-handbook/#toolkit（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/03-Agent工作环境与项目资料.md）
+- 复制提示词：https://cyrusaurora.github.io/ai-coding-handbook/#templates（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/04-任务模板.md）
+- 检查清单：https://cyrusaurora.github.io/ai-coding-handbook/#checklists（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/05-检查清单.md）
+- 术语、排错与边界：https://cyrusaurora.github.io/ai-coding-handbook/#glossary（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/07-术语排错与边界.md）
+- 资源与更新：https://cyrusaurora.github.io/ai-coding-handbook/#resources（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/06-资源与更新.md）
+- 培训回看：https://cyrusaurora.github.io/ai-coding-handbook/#training（Markdown 原文：https://cyrusaurora.github.io/ai-coding-handbook/content/08-培训回看.md）
+
+## 机器索引
+
+- agent-index.json：https://cyrusaurora.github.io/ai-coding-handbook/agent-index.json。每篇文章和每个小节都有 url 字段，可以直接打开。
 
 ## 约束
 

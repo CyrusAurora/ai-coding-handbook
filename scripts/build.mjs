@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,11 +17,11 @@ const presentationAssetNames = [
 ];
 
 const articles = [
-  { id: 'task', group: '开始开发', file: '01-做一个任务.md' },
+  { id: 'task', group: '开始开发', file: '01-开始开发.md' },
   { id: 'first-page-example', group: '开始开发', file: '09-示例-完成第一个本地页面.md' },
   { id: 'tools', group: '开始开发', file: '10-工具对比与快速上手.md' },
-  { id: 'delivery', group: '验证交付', file: '02-把任务交付出去.md' },
-  { id: 'toolkit', group: '模板资料', file: '03-工具模板与资料.md' },
+  { id: 'delivery', group: '验证交付', file: '02-验证与交付.md' },
+  { id: 'toolkit', group: '模板资料', file: '03-Agent工作环境与项目资料.md' },
   { id: 'templates', group: '模板资料', file: '04-任务模板.md' },
   { id: 'checklists', group: '模板资料', file: '05-检查清单.md' },
   { id: 'glossary', group: '模板资料', file: '07-术语排错与边界.md' },
@@ -30,9 +30,9 @@ const articles = [
 ];
 
 const localTargets = new Map([
-  ['01-做一个任务', 'task'],
-  ['02-把任务交付出去', 'delivery'],
-  ['03-工具模板与资料', 'toolkit'],
+  ['01-开始开发', 'task'],
+  ['02-验证与交付', 'delivery'],
+  ['03-Agent工作环境与项目资料', 'toolkit'],
   ['04-任务模板', 'templates'],
   ['05-检查清单', 'checklists'],
   ['06-资源与更新', 'resources'],
@@ -43,9 +43,9 @@ const localTargets = new Map([
   ['README', 'home'],
 ]);
 const localLabels = new Map([
-  ['01-做一个任务', '开始开发'],
-  ['02-把任务交付出去', '验证与交付'],
-  ['03-工具模板与资料', 'Agent 工作环境与项目资料'],
+  ['01-开始开发', '开始开发'],
+  ['02-验证与交付', '验证与交付'],
+  ['03-Agent工作环境与项目资料', 'Agent 工作环境与项目资料'],
   ['04-任务模板', '复制提示词'],
   ['05-检查清单', '检查清单'],
   ['06-资源与更新', '资源与更新'],
@@ -61,6 +61,8 @@ if (!handbookPromptMatch) throw new Error('未找到“让 Agent 查询本工作
 const handbookQueryPrompt = handbookPromptMatch[1].trim();
 // 部署时可用 HANDBOOK_URL 指定公开地址；未指定时，页面在浏览器中使用当前访问地址。
 const handbookPublicUrl = process.env.HANDBOOK_URL || '';
+const publicBase = handbookPublicUrl || './';
+const pageUrl = (id) => `${publicBase}#${id}`;
 
 function escapeHtml(value) {
   return value
@@ -311,7 +313,7 @@ const trainingEmbed = `
   <details class="training-embed" id="training-review">
     <summary><span>打开 30 页培训课件</span><small>按需加载，不离开手册</small></summary>
     <div class="training-embed__intro">
-      <p>用 ← / → 切换页面；点击“备注”查看当前页说明。需要更大画面时点击右侧“放映”。课件里的工具信息核对于 2026-12，之后的变化以“工具对比与快速上手”和“资源与更新”为准。</p>
+      <p><span class="hint-desktop">用 ← / → 切换页面；</span><span class="hint-touch">左右滑动翻页；</span>点击“备注”查看当前页说明。需要更大画面时点击“放映”。课件里的工具信息核对于 2026-12，之后的变化以“工具对比与快速上手”和“资源与更新”为准。</p>
       <button type="button" class="training-present" id="training-present">放映</button>
     </div>
     <div class="training-embed__frame-wrap">
@@ -345,6 +347,7 @@ function extractSearchBlocks(article) {
   while ((match = headingPattern.exec(article.html))) {
     blocks.push({
       id: match[2],
+      url: pageUrl(match[2]),
       articleId: article.id,
       articleTitle: article.title,
       group: article.group,
@@ -355,11 +358,13 @@ function extractSearchBlocks(article) {
       lastVerified: article.metadata.last_verified || '',
       owner: article.metadata.owner || '',
       text: htmlToText(match[3] + ' ' + match[4]),
+
       source: `content/${article.file}`,
     });
   }
   return blocks.length ? blocks : [{
     id: article.id,
+    url: pageUrl(article.id),
     articleId: article.id,
     articleTitle: article.title,
     group: article.group,
@@ -370,6 +375,7 @@ function extractSearchBlocks(article) {
     lastVerified: article.metadata.last_verified || '',
     owner: article.metadata.owner || '',
     text: htmlToText(article.html),
+
     source: `content/${article.file}`,
   }];
 }
@@ -385,10 +391,13 @@ const agentIndex = {
     '手册不授予数据、权限、部署或外部连接授权。',
     '涉及真实数据、生产权限、数据库、配置、外部账号或不可逆操作时，应回到项目责任人与现有流程确认。',
   ],
+  site: handbookPublicUrl || null,
   articles: rendered.map(({ id, group, file, title, metadata }) => ({
     id,
     title,
     group,
+    url: pageUrl(id),
+    markdown: `${publicBase}content/${file}`,
     source: `content/${file}`,
     summary: metadata.summary || '',
     tags: metadata.tags || [],
@@ -396,7 +405,10 @@ const agentIndex = {
   })),
   sections: searchBlocks,
 };
-const llms = `# AI 编程工作手册\n\n> 面向产品、开发、测试、运维和管理岗位的 AI 编程任务手册，与具体工具无关。先按当前任务找到下一步，再使用提示词、检查清单和资料。\n\n## 入口\n\n- 开始开发：content/01-做一个任务.md\n- 第一个本地页面示例：content/09-示例-完成第一个本地页面.md\n- 验证交付：content/02-把任务交付出去.md\n- 工具对比与快速上手：content/10-工具对比与快速上手.md\n- Agent 工作环境与项目资料：content/03-工具模板与资料.md\n- 复制提示词：content/04-任务模板.md\n- 检查清单：content/05-检查清单.md\n- 术语、排错与边界：content/07-术语排错与边界.md\n- 资源与更新：content/06-资源与更新.md\n- 培训回看：content/08-培训回看.md\n\n## 约束\n\n- 只把手册当作工作方法和资料入口，不当作授权。\n- 涉及真实数据、生产权限、数据库、配置、外部账号、部署或不可逆操作时，回到项目责任人和现有流程确认。\n- 对具体章节、稳定锚点、关键词和核验日期，读取 agent-index.json。\n`;
+const llmsLink = (id, file) => handbookPublicUrl
+  ? `${handbookPublicUrl}#${id}（Markdown 原文：${handbookPublicUrl}content/${file}）`
+  : `#${id}（Markdown 原文：content/${file}）`;
+const llms = `# AI 编程工作手册\n\n> 面向产品、开发、测试、运维和管理岗位的 AI 编程任务手册，与具体工具无关。先按当前任务找到下一步，再使用提示词、检查清单和资料。\n\n## 入口\n\n${rendered.map((article) => `- ${article.id === 'first-page-example' ? '第一个本地页面示例' : article.title}：${llmsLink(article.id, article.file)}`).join('\n')}\n\n## 机器索引\n\n- agent-index.json：${publicBase}agent-index.json。每篇文章和每个小节都有 url 字段，可以直接打开。\n${handbookPublicUrl ? '' : '\n链接以站点根目录为基准；部署时设置 HANDBOOK_URL 可写成完整地址。\n'}\n## 约束\n\n- 只把手册当作工作方法和资料入口，不当作授权。\n- 涉及真实数据、生产权限、数据库、配置、外部账号、部署或不可逆操作时，回到项目责任人和现有流程确认。\n- 对具体章节、稳定锚点、关键词和核验日期，读取 agent-index.json。\n`;
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -678,7 +690,36 @@ const html = `<!doctype html>
       .training-lightbox__stage { width:100vw; }
       .training-lightbox__close { top:12px; right:12px; }
     }
-  </style>
+  
+    .hint-touch { display:none; }
+    @media (hover:none) and (pointer:coarse) { .hint-touch { display:inline; } .hint-desktop { display:none; } }
+    .training-embed__frame-wrap, .training-lightbox__stage { position:relative; }
+    .training-embed__frame-wrap #training-frame, .training-lightbox__stage #training-frame { position:absolute; top:0; left:0; width:1280px; height:720px; transform-origin:top left; }
+    .mobile-toc { width:100%; }
+    .mobile-toc > summary { display:flex; align-items:center; gap:10px; min-height:40px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; color:var(--text); font-weight:600; cursor:pointer; list-style:none; }
+    .mobile-toc > summary::-webkit-details-marker { display:none; }
+    .mobile-toc > summary::after { content:"▾"; margin-left:auto; color:var(--muted); }
+    .mobile-toc[open] > summary::after { content:"▴"; }
+    .mobile-toc__current { color:var(--muted); font-weight:400; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .mobile-toc__panel { margin-top:8px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); max-height:70vh; overflow:auto; }
+    .mobile-toc__panel .side-group { padding-bottom:10px; }
+    .mobile-toc__panel a, .mobile-toc__home { display:block; padding:7px 4px; color:var(--muted); text-decoration:none; }
+    .mobile-toc__panel a.is-active { color:var(--blue); }
+    .mobile-toc__sections p { margin:8px 0 4px; font-weight:700; font-size:14px; }
+    .mobile-toc__sections a { padding-left:14px; }
+    @media (max-width:760px) {
+      .topbar .search { flex:1 1 auto; width:auto; min-width:0; }
+      .mobile-nav { display:block; }
+      .table-wrap { overflow:visible; border:0; background:transparent; }
+      .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap td { display:block; width:100%; min-width:0; max-width:none; }
+      .table-wrap thead { display:none; }
+      .table-wrap tr { margin:0 0 12px; padding:10px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+      .table-wrap td { display:grid; grid-template-columns:minmax(4.5em, 28%) 1fr; gap:4px 12px; padding:6px 0; border:0; white-space:normal; }
+      .table-wrap td + td { border-top:1px dashed var(--line); }
+      .table-wrap td::before { content:attr(data-label); color:var(--soft); font-weight:600; font-size:13px; }
+      .table-wrap td:first-child { font-weight:700; }
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -705,9 +746,14 @@ const html = `<!doctype html>
     </aside>
     <main id="main" tabindex="-1">
       <nav class="mobile-nav" aria-label="移动端导航">
-        <a href="#task" data-article-link="task">开始开发</a>
-        <a href="#delivery" data-article-link="delivery">验证交付</a>
-        <a href="#toolkit" data-article-link="toolkit">模板资料</a>
+        <details class="mobile-toc" id="mobile-toc">
+          <summary>目录<span class="mobile-toc__current" id="mobile-toc-current"></span></summary>
+          <div class="mobile-toc__panel">
+            <a class="mobile-toc__home" href="#home" data-home-link="home">首页</a>
+            ${sideNavigation}
+            <div class="mobile-toc__sections" id="mobile-toc-sections"></div>
+          </div>
+        </details>
       </nav>
       <section class="home" id="home">
         <p class="eyebrow">AI 编程工作手册 · 开源</p>
@@ -722,8 +768,8 @@ const html = `<!doctype html>
           <h2>第一次使用：完成一个本地练习</h2>
           <p>使用模拟数据做一个简单页面。它不连接真实系统、不部署；完整示例会带你检查计划、结果和保存版本。</p>
           <a href="#first-page-example" data-article-link="first-page-example">按完整示例开始</a>
-          <a href="#templates" data-article-link="templates">复制任务说明模板</a>
-          <a href="#checklists" data-article-link="checklists">查看开始前检查</a>
+          <a href="#templates-7-第一个本地页面" data-article-link="templates-7-第一个本地页面">复制第一个本地页面提示词</a>
+          <a href="#checklists-新手第一次练习" data-article-link="checklists-新手第一次练习">查看新手第一次练习检查</a>
         </section>
         <section class="home-prompt" aria-label="快速让 Agent 查手册">
           <div>
@@ -795,6 +841,44 @@ const html = `<!doctype html>
       const headings = [...article.querySelectorAll('h2,h3')];
       tocContent.innerHTML = headings.length ? headings.map((heading) => '<a class="' + (heading.tagName === 'H3' ? 'toc-sub ' : '') + (heading.id === activeTarget ? 'is-active' : '') + '" href="#' + heading.id + '">' + heading.textContent + '</a>').join('') : '<span class="empty-toc">本页没有二级目录</span>';
     }
+    const mobileToc = document.getElementById('mobile-toc');
+    const mobileTocSections = document.getElementById('mobile-toc-sections');
+    const mobileTocCurrent = document.getElementById('mobile-toc-current');
+    function updateMobileToc(article) {
+      if (!mobileTocSections) return;
+      const headings = article ? [...article.querySelectorAll('h2')] : [];
+      mobileTocSections.innerHTML = headings.length ? '<p>本页小节</p>' + headings.map((heading) => '<a href="#' + heading.id + '">' + heading.textContent + '</a>').join('') : '';
+      if (mobileTocCurrent) mobileTocCurrent.textContent = article ? '当前：' + (article.querySelector('h1')?.textContent || '') : '';
+    }
+    mobileToc?.addEventListener('click', (event) => {
+      if (event.target.closest('a')) mobileToc.open = false;
+    });
+    function labelTableCells() {
+      document.querySelectorAll('.table-wrap table').forEach((table) => {
+        const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+        table.querySelectorAll('tbody tr').forEach((row) => {
+          [...row.children].forEach((cell, index) => cell.setAttribute('data-label', heads[index] || ''));
+        });
+      });
+    }
+    labelTableCells();
+    const deckWidth = 1280;
+    const deckHeight = 720;
+    function fitTrainingFrame() {
+      if (!trainingFrame) return;
+      const wrap = trainingFrame.parentElement;
+      if (!wrap) return;
+      const scale = wrap.clientWidth / deckWidth;
+      trainingFrame.style.width = deckWidth + 'px';
+      trainingFrame.style.height = deckHeight + 'px';
+      trainingFrame.style.transform = 'scale(' + scale + ')';
+    }
+    addEventListener('resize', fitTrainingFrame);
+    if (window.ResizeObserver) {
+      const deckObserver = new ResizeObserver(fitTrainingFrame);
+      if (trainingFrameWrap) deckObserver.observe(trainingFrameWrap);
+      if (trainingStage) deckObserver.observe(trainingStage);
+    }
     function clearHighlights(article) {
       article.querySelectorAll('mark.search-hit').forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
       article.normalize();
@@ -834,16 +918,18 @@ const html = `<!doctype html>
       try {
         trainingFrame.srcdoc = decodeURIComponent(escape(atob(presentationBase64)));
         presentationLoaded = true;
+        requestAnimationFrame(fitTrainingFrame);
       } catch {
         trainingFrame.replaceWith(Object.assign(document.createElement('p'), { textContent: '培训回看加载失败，请刷新页面后重试。' }));
       }
     }
     trainingReview?.addEventListener('toggle', (event) => {
-      if (event.currentTarget.open) loadTrainingPresentation();
+      if (event.currentTarget.open) { loadTrainingPresentation(); requestAnimationFrame(fitTrainingFrame); }
     });
     function closeTrainingPresentation() {
       if (!trainingLightbox || !trainingFrameWrap || !trainingFrame) return;
       trainingFrameWrap.append(trainingFrame);
+      requestAnimationFrame(fitTrainingFrame);
       trainingLightbox.hidden = true;
       document.body.classList.remove('training-presenting');
       trainingPresent?.focus();
@@ -853,6 +939,7 @@ const html = `<!doctype html>
       if (!trainingReview.open) trainingReview.open = true;
       loadTrainingPresentation();
       trainingStage.append(trainingFrame);
+      requestAnimationFrame(fitTrainingFrame);
       trainingLightbox.hidden = false;
       document.body.classList.add('training-presenting');
       trainingClose?.focus();
@@ -868,6 +955,7 @@ const html = `<!doctype html>
       currentArticle = id;
       updateLinks(id);
       buildToc(article, target);
+      updateMobileToc(article);
       highlightQuery(article, pendingHighlight);
       if (target !== id) {
         requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'auto' }));
@@ -883,6 +971,7 @@ const html = `<!doctype html>
       currentArticle = null;
       updateLinks('');
       tocContent.innerHTML = '<span class="empty-toc">打开一篇文章后显示目录</span>';
+      updateMobileToc(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
       closeSearch();
     }
@@ -922,7 +1011,8 @@ const html = `<!doctype html>
     }
     function handbookPromptForPublicSite() {
       const url = handbookPublicUrl || (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : '');
-      return url ? '请阅读 AI 编程工作手册：\\n\\n' + url + '\\n\\n' + handbookQueryPrompt : handbookQueryPrompt;
+      if (!url || handbookQueryPrompt.includes(url)) return handbookQueryPrompt;
+      return '手册地址：' + url + '\\n\\n' + handbookQueryPrompt;
     }
     handbookCopyButton?.addEventListener('click', async () => {
       try {
@@ -995,6 +1085,10 @@ const html = `<!doctype html>
 await writeFile(outputPath, html, 'utf8');
 await writeFile(agentIndexPath, `${JSON.stringify(agentIndex, null, 2)}\n`, 'utf8');
 await writeFile(llmsPath, llms, 'utf8');
+await mkdir(resolve(dirname(outputPath), 'content'), { recursive: true });
+for (const article of articles) {
+  await copyFile(resolve(sourceDir, article.file), resolve(dirname(outputPath), 'content', article.file));
+}
 console.log(`Built ${outputPath}`);
 console.log(`Built ${agentIndexPath}`);
 console.log(`Built ${llmsPath}`);

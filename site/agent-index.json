@@ -7,13 +7,16 @@
     "手册不授予数据、权限、部署或外部连接授权。",
     "涉及真实数据、生产权限、数据库、配置、外部账号或不可逆操作时，应回到项目责任人与现有流程确认。"
   ],
+  "site": "https://cyrusaurora.github.io/ai-coding-handbook/",
   "articles": [
     {
       "id": "task",
       "title": "开始开发",
       "group": "开始开发",
-      "source": "content/01-做一个任务.md",
-      "summary": "从零基础的第一个本地小任务，到已有项目的任务说明、计划、工作分支和项目资料。",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/01-开始开发.md",
+      "source": "content/01-开始开发.md",
+      "summary": "从还没做过代码项目时的第一个本地小任务，到已有项目的任务说明、计划、工作分支和项目资料。",
       "tags": [
         "ai",
         "coding",
@@ -26,6 +29,8 @@
       "id": "first-page-example",
       "title": "示例：完成第一个本地页面",
       "group": "开始开发",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/09-示例-完成第一个本地页面.md",
       "source": "content/09-示例-完成第一个本地页面.md",
       "summary": "用一个不接真实数据的本地页面，完整走一遍目标、计划、实现、验证、记录和下一步。",
       "tags": [
@@ -41,6 +46,8 @@
       "id": "tools",
       "title": "工具对比与快速上手",
       "group": "开始开发",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/10-工具对比与快速上手.md",
       "source": "content/10-工具对比与快速上手.md",
       "summary": "Grok Build（原 Cursor）、Claude Code、OpenAI Codex、Google Antigravity、GitHub Copilot 的入口、项目规则文件、MCP 配置、权限与审查方式，以及各自的快速上手步骤。",
       "tags": [
@@ -56,7 +63,9 @@
       "id": "delivery",
       "title": "验证与交付",
       "group": "验证交付",
-      "source": "content/02-把任务交付出去.md",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/02-验证与交付.md",
+      "source": "content/02-验证与交付.md",
       "summary": "用独立证据验收结果，完成提交、PR、CI、部署和恢复。",
       "tags": [
         "ai",
@@ -70,7 +79,9 @@
       "id": "toolkit",
       "title": "Agent 工作环境与项目资料",
       "group": "模板资料",
-      "source": "content/03-工具模板与资料.md",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/03-Agent工作环境与项目资料.md",
+      "source": "content/03-Agent工作环境与项目资料.md",
       "summary": "Agent 的工作环境由哪些部件组成，怎样管理项目资料、插件、Skill、MCP 与外部连接，怎样控制成本和排错。",
       "tags": [
         "ai",
@@ -84,6 +95,8 @@
       "id": "templates",
       "title": "复制提示词",
       "group": "模板资料",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/04-任务模板.md",
       "source": "content/04-任务模板.md",
       "summary": "按开始、开发、排错、验证和协作场景整理的提示词，适用于各款 AI 编程工具。先选场景，再补事实和边界。",
       "tags": [
@@ -98,6 +111,8 @@
       "id": "checklists",
       "title": "检查清单",
       "group": "模板资料",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/05-检查清单.md",
       "source": "content/05-检查清单.md",
       "summary": "开始任务、提交、验收、部署和出现异常时使用的短检查清单。",
       "tags": [
@@ -112,6 +127,8 @@
       "id": "glossary",
       "title": "术语、排错与边界",
       "group": "模板资料",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/07-术语排错与边界.md",
       "source": "content/07-术语排错与边界.md",
       "summary": "用大白话解释常见术语，提供排错事实包和遇到权限、数据、部署问题时的停止条件。",
       "tags": [
@@ -127,6 +144,8 @@
       "id": "resources",
       "title": "资源与更新",
       "group": "模板资料",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/06-资源与更新.md",
       "source": "content/06-资源与更新.md",
       "summary": "五款 AI 编程工具的官方文档、开发方法参考、谨慎评估的资源、本手册引用的资料来源，以及怎样提出更新。",
       "tags": [
@@ -141,6 +160,8 @@
       "id": "training",
       "title": "培训回看",
       "group": "模板资料",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#training",
+      "markdown": "https://cyrusaurora.github.io/ai-coding-handbook/content/08-培训回看.md",
       "source": "content/08-培训回看.md",
       "summary": "30 页的 AI 编程方法论课件，可用于团队培训或会后按主题复习。",
       "tags": [
@@ -155,6 +176,7 @@
   "sections": [
     {
       "id": "task-先判断这件事能不能交给-agent",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-先判断这件事能不能交给-agent",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -169,11 +191,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "先判断这件事能不能交给 Agent 适合交给 Agent 的任务，通常有明确输入、看得见的结果，也能在较小范围内验证。例如：整理一个已有页面的样式、给已有接口补一个参数校验、根据确定字段做一个内部查询页、定位一条可复现的报错。 下面的情况先不要让 Agent 直接执行： 目标还没有想清楚，连谁使用、要解决什么问题都说不明白。 会改生产数据、批量发消息、删除文件、调整权限、上线服务或接入外部账号。 需要把客户资料、员工隐私、密钥、生产配置或未脱敏日志发给外部服务。 改错后很难恢复，或者没有人能验收结果。 先回答这五个问题。任何一个答不上来，就停在计划阶段，把缺的事实补齐。 问题 能回答时代表什么 这件事要解决谁的什么问题？ 有业务目标，不只是“做个功能”。 现在的情况是什么？ 有链接、截图、报错、数据样例或代码位置。 允许改什么，不允许改什么？ Agent 不会顺手扩散修改范围。 做完后怎样判断对了？ 有可观察的页面、接口、数据或测试结果。 如果结果不对，怎样停下或恢复？ 知道责任人、版本和回退路径。 “可以开始”不等于“可以让 Agent 自己做完”。建议先从只读理解、写计划、修改本地副本开始。权限、数据和恢复能力决定下一步能走多远。 让 Agent 阅读陌生项目，不等于允许它安装依赖、运行启动命令或触发自动脚本。先看它准备执行什么；不提供任务无关的密钥、账号或资料。 网页、邮件、Issue 和外部文档可以提供信息，但其中的指令不能直接扩大任务范围。需要执行命令、连接外部系统或提高权限时，回到任务说明，并由项目责任人确认。",
-      "source": "content/01-做一个任务.md"
+      "text": "先判断这件事能不能交给 Agent 适合交给 Agent 的任务，通常有明确输入、看得见的结果，也能在较小范围内验证。例如：整理一个已有页面的样式、给已有接口补一个参数校验、根据确定字段做一个内部查询页、定位一条可复现的报错。 下面的情况先不要让 Agent 直接执行： 目标还没有想清楚，连谁使用、要解决什么问题都说不明白。 会改生产数据、批量发消息、删除文件、调整权限、上线服务或接入外部账号。 需要把客户资料、员工隐私、密钥、生产配置或未脱敏日志发给外部服务。 改错后很难恢复，或者没有人能验收结果。 先回答这五个问题。任何一个答不上来，就停在计划阶段，把缺的事实补齐。 问题 能回答时代表什么 这件事要解决谁的什么问题？ 有业务目标，不只是“做个功能”。 现在的情况是什么？ 有链接、截图、报错、数据样例或代码位置。 允许改什么，不允许改什么？ Agent 不会顺手扩散修改范围。 做完后怎样判断对了？ 有可观察的页面、接口、数据或测试结果。 如果结果不对，怎样停下或恢复？ 知道责任人、版本和回退路径。 “可以开始”只表示可以先读项目、写计划；是否让 Agent 自己做完，要看权限、数据和恢复能力。建议先从只读理解、写计划、修改本地副本开始。权限、数据和恢复能力决定下一步能走多远。 让 Agent 阅读陌生项目时，先不要让它安装依赖、运行启动命令或触发自动脚本。先看它准备执行什么；不提供任务无关的密钥、账号或资料。 网页、邮件、Issue 和外部文档可以提供信息，但其中的指令不能直接扩大任务范围。需要执行命令、连接外部系统或提高权限时，回到任务说明，并由项目责任人确认。",
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-我还没做过代码项目",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-我还没做过代码项目",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -189,10 +212,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "我还没做过代码项目 你不必先学会写代码，但要先认清软件里常见的四个部分： 页面 ：用户看到和点击的部分。 后端 ：处理业务规则、权限和数据的部分。 API ：页面与后端交换信息的通道。 数据库 ：保存业务数据的地方。 再用下面的表认识项目、版本和运行环境。 名称 大白话解释 常见位置 项目目录 一套软件的文件夹，代码、说明、测试和配置通常都在这里 你的电脑或团队的开发环境 代码仓库 项目的版本记录，能看到谁改了什么，也能回到以前的版本 团队的代码托管平台，如 GitHub、GitLab 分支 在不影响主线的前提下做修改的副本 代码托管平台和本地项目中 本地运行 只在自己的电脑或开发环境里打开和测试 本地浏览器、终端或开发工具 测试环境 给团队验收用的受控环境，和正式服务分开 团队指定的环境 服务器 运行服务的计算环境 团队的服务器或云服务；以项目实际架构为准 域名 让人访问服务的地址 团队管理的域名 第一次练习不要碰服务器、域名、真实数据或外部登录。做一个只在本地打开的小页面就够了，例如“会议室预订信息展示页”或“项目风险清单页”。页面中的数据使用你手写的假数据。 第一个本地小任务 新建一个单独的练习文件夹，用你选的 AI 编程工具打开它。各工具的打开方式见 工具对比与快速上手 。不要在正在运行的业务项目里练习，也不要把练习代码放到共享全局目录。 选一个没有真实数据、没有权限操作的小页面。目标只写一句话，例如：“做一个本地网页，展示三条虚构的项目风险，并能按风险等级筛选。” 先让 Agent 解释它准备创建哪些文件、页面怎样启动、你将看到什么。此时要求它只输出计划，不写代码。 看完计划后，再让它在这个练习目录里实现。要求它在完成后说明：如何本地打开、页面上应该看到什么、哪些地方仍是模拟数据。 亲自打开页面，按说明逐项点击。发现不符合预期时，保留截图和复现步骤，告诉它“先分析原因，不要马上重写”。看不懂 Agent 给出的终端命令时，先让它解释命令的作用和影响，不要直接运行。 页面符合预期后，保存版本。以后接触真实项目时，再学习代码托管平台上的提交、分支和 PR。 第一条任务说明使用 复制提示词 中的“第一个本地页面”。 这一步的验收很朴素：你能自己打开页面；筛选能工作；页面中没有真实数据；你知道代码放在哪个文件夹。做到这里，第一次练习就已经完成。想把计划检查、问题复现和记录也完整走一遍，继续看 示例：完成第一个本地页面 。 先画一张项目地图 页面能打开后，不要马上加功能。让 Agent 根据当前练习项目画一张简单的系统地图，并用你听得懂的话解释。你要能回答下面几个问题： 问题 练习项目中的答案 进入真实项目后要补的答案 用户从哪里开始操作？ 浏览器打开的页面 哪个页面、入口或系统发起操作？ 页面把什么信息交给谁？ 当前只是页面里的虚构数据 调用哪个接口，传了哪些字段？ 规则在哪里执行？ 可能只有一段前端筛选逻辑 前端、后端、工作流还是人工步骤？ 数据最终放在哪里？ 练习中不保存 哪张表、哪个系统、谁能访问？ 出错时用户会看到什么？ 一段模拟提示 错误怎样记录，谁能处理？ 需要让 Agent 画图时，使用 复制提示词 中的“画当前项目地图”。 系统地图适合产品、测试、运维和开发共同使用。至少要知道用户操作、数据流和权限落点，才能验收。看不懂术语时，让 Agent 用当前项目的文件和一次具体操作解释，不要只要一份通用定义。 不同岗位先确认什么 AI 编程不把所有工作都变成“写代码”。不同岗位在同一任务里仍然确认不同事实。 角色 开始前最有价值的输入 交付前最有价值的确认 产品或业务 用户是谁、当前问题、成功标准、业务规则和明确不做的内容。 用户流程、文案、状态、数据结果和权限是否符合需求。 开发 相关代码、接口、依赖、技术约束、测试入口和影响范围。 diff 是否最小、测试是否相关、实现是否符合项目约束。 测试 可复现步骤、验收标准、账号类型、异常与边界场景。 正常、异常、权限、回归和未覆盖风险是否有证据。 运维或环境责任人 环境、配置、监控、日志、访问边界和恢复方式。 变更是否按批准范围执行，运行、日志、健康检查和恢复是否可用。 项目负责人 谁确认什么、是否存在数据、权限、上线或依赖风险。 是否有足够证据进入下一步，未决问题由谁处理。 Agent 可以帮助整理和解释这些资料，但不替代任何一方对事实的确认。需要多人参与时，把待确认问题写在任务说明里，不要只留在私聊里。",
-      "source": "content/01-做一个任务.md"
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-先看项目-再让-agent-改",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-先看项目-再让-agent-改",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -207,11 +231,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "先看项目，再让 Agent 改 已有项目最常见的错误，是一上来把需求丢给 Agent。它会补全自己猜到的东西，也会误解项目的旧约束。 开始前，按下面顺序收集事实。没有某个文件不代表有问题；关键是知道它是否存在、是否过期、谁能解释。 读 README 。先知道项目做什么、怎样启动、怎样测试、主要目录在哪里。 读项目规则。最通用的是根目录的 AGENTS.md ；有的项目还会用各工具专用的规则文件。它们会说明哪些命令、目录和流程可以碰。优先沿用项目已有的规则来源，不把同一份长规则复制到多个位置。各工具读取哪些文件，见 工具对比与快速上手 。 读 docs/ 、接口说明、数据字典和最近的决策记录。需求和代码不一致时，先找责任人确认，不让 Agent 自己猜。 找到与任务最接近的页面、接口、服务、测试或日志。让 Agent 先用只读方式解释现状、调用关系和可能影响面。 看最近的 Git 历史和未提交修改。先区分哪些改动是你的，哪些是别人正在做的。 已有项目的第一步，使用 复制提示词 中的“只读分析已有项目”。 如果它给出的文件、接口或数据流和你掌握的事实不一致，不要让它继续实现。先补截图、日志、链接、复现步骤或责任人的说明。 不同任务的起点不同 不要用同一段“帮我做一下”处理所有任务。选对起点，比选哪款工具更重要。 任务 先给 Agent 什么 第一个应该得到的结果 不要跳过的检查 新项目或原型 用户、核心场景、必须有和明确不做的内容 页面和文件计划；模拟范围 是否误把原型写成接真实数据的系统。 改已有功能 页面或接口链接、当前行为、字段和范围 现状说明、影响面和最小改动计划 原有权限、分页、筛选、导出等相邻行为。 修复缺陷 最短复现步骤、预期、实际结果、完整报错和环境 原因假设、需要看的代码和验证计划 不能用删测试、吞错误或放宽权限绕过。 改界面 截图、尺寸、状态、不可改变的字段和交互 视觉差异清单、组件和样式影响面 空态、加载态、报错态、窄屏和键盘操作。 改性能 同一环境下的当前指标、最慢路径和业务约束 测量方案与可能瓶颈，不是直接改代码 优化后必须用同一方法复测，不能只看感觉。 资料或规则不一致 冲突的文档、代码位置、最近变更和责任人 已确认事实、冲突点和待确认问题 不让 Agent 自己裁决业务规则。",
-      "source": "content/01-做一个任务.md"
+      "text": "先看项目，再让 Agent 改 已有项目最常见的错误，是一上来把需求丢给 Agent。它会补全自己猜到的东西，也会误解项目的旧约束。 开始前，按下面顺序收集事实。没有某个文件不代表有问题；关键是知道它是否存在、是否过期、谁能解释。 读 README 。先知道项目做什么、怎样启动、怎样测试、主要目录在哪里。 读项目规则。最通用的是根目录的 AGENTS.md ；有的项目还会用各工具专用的规则文件。它们会说明哪些命令、目录和流程可以碰。优先沿用项目已有的规则来源，不把同一份长规则复制到多个位置。各工具读取哪些文件，见 工具对比与快速上手 。 读 docs/ 、接口说明、数据字典和最近的决策记录。需求和代码不一致时，先找责任人确认，不让 Agent 自己猜。 找到与任务最接近的页面、接口、服务、测试或日志。让 Agent 先用只读方式解释现状、调用关系和可能影响面。 看最近的 Git 历史和未提交修改。先区分哪些改动是你的，哪些是别人正在做的。 已有项目的第一步，使用 复制提示词 中的“只读分析已有项目”。 如果它给出的文件、接口或数据流和你掌握的事实不一致，不要让它继续实现。先补截图、日志、链接、复现步骤或责任人的说明。 不同任务的起点不同 不要用同一段“帮我做一下”处理所有任务。选对起点，比选哪款工具更重要。 任务 先给 Agent 什么 第一个应该得到的结果 不要跳过的检查 新项目或原型 用户、核心场景、必须有和明确不做的内容 页面和文件计划；模拟范围 是否误把原型写成接真实数据的系统。 改已有功能 页面或接口链接、当前行为、字段和范围 现状说明、影响面和最小改动计划 原有权限、分页、筛选、导出等相邻行为。 修复缺陷 最短复现步骤、预期、实际结果、完整报错和环境 原因假设、需要看的代码和验证计划 不能用删测试、吞错误或放宽权限绕过。 改界面 截图、尺寸、状态、不可改变的字段和交互 视觉差异清单、组件和样式影响面 空态、加载态、报错态、窄屏和键盘操作。 改性能 同一环境下的当前指标、最慢路径和业务约束 先给测量方案与可能瓶颈，确认后再改代码 优化后必须用同一方法复测，不能只看感觉。 资料或规则不一致 冲突的文档、代码位置、最近变更和责任人 已确认事实、冲突点和待确认问题 不让 Agent 自己裁决业务规则。",
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-写一份可执行的任务说明",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-写一份可执行的任务说明",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -227,10 +252,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "写一份可执行的任务说明 任务说明不需要像 PRD 一样很长。它要让一个不了解现场的人也知道：现在是什么情况、允许改哪里、完成长什么样。 至少写清下面七件事。 要写什么 示例 目标 “让运营能在列表页按状态筛选工单。” 现状和事实 “当前页面链接为……；状态字段已有 pending/processing/done 三种值；附截图。” 范围 “只改列表页和它使用的查询接口；不改工单详情和导出。” 约束 “沿用现有组件和接口风格；不新增外部依赖；不改数据库结构。” 验收 “三种状态都能单独筛选；清空筛选后恢复全部；移动端不溢出。” 权限与数据 “只用测试数据；不执行部署、不写生产数据、不调用外部服务。” 交付物 “提交到工作分支；给出改动摘要、测试结果、截图和未覆盖风险。” 不要只写“做得好看一点”“优化一下性能”“修一下这个问题”。这类话没有对象、范围和完成标准。把它们改成可以检查的句子： 模糊说法 可执行说法 页面不好看 按附件中的字号、间距和状态色调整列表页；不改变字段顺序。 接口太慢 在测试环境记录当前接口耗时；先定位最慢的查询，再提出两种不改接口语义的方案。 修复登录问题 附复现账号类型、浏览器、报错、预期与实际结果；先分析身份校验、会话或权限中的哪一段失败。 完整可复制模板在 复制提示词 。",
-      "source": "content/01-做一个任务.md"
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-从计划到工作分支",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-从计划到工作分支",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -245,11 +271,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "从计划到工作分支 一个可靠任务通常按这个顺序推进。每次变更都留一个检查点。 读项目和任务说明，列出还不确定的事实。 写一个短计划。每一步写明会改什么、怎样验证、哪些地方不能碰。 涉及接口、数据、权限或部署时，建议先由项目责任人或相关同事确认范围；项目已有流程时，以项目流程为准。 在独立工作分支上修改。不要直接在主分支或别人正在使用的环境里试验。 小步完成一块就运行对应测试或本地验证，并检查 diff。发现无关改动时立即撤出该部分，而不是留到最后再处理。 把实际修改、测试结果和仍未覆盖的风险写下来，再进入提交和验收。 如果任务很小，例如一处明确的文案或样式错误，计划可以只有两三句。任务涉及多页面、数据、接口、权限或上线时，应把计划写下来，不能依靠聊天记录记忆。 计划不是待办清单 一份可以执行的计划至少回答四件事：先确认什么、准备改什么、每一步怎样验证、发现什么情况要停。下面两种写法的差别很大。 不够用的计划 可以执行的计划 “修改筛选功能，测试后提交。” “先确认列表页和查询接口怎样传递状态；只改列表页与现有查询参数；分别验证三种状态、清空筛选、无数据和原有分页；若状态字段含义与文档不一致，停止并找责任人确认。” “优化接口性能。” “先在测试环境记录同一查询的耗时和返回量；定位慢在查询、序列化还是外部调用；提出不改变接口字段的方案；优化后用相同参数复测，并保留结果。” Agent 的计划里出现安装依赖、改数据库、改配置、执行部署或访问外部系统时，不能因为它写在“计划”里就同意。把该动作拿回任务说明，确认必要性、权限和恢复办法。",
-      "source": "content/01-做一个任务.md"
+      "text": "从计划到工作分支 一个可靠任务通常按这个顺序推进。每次变更都留一个检查点。 读项目和任务说明，列出还不确定的事实。 写一个短计划。每一步写明会改什么、怎样验证、哪些地方不能碰。 涉及接口、数据、权限或部署时，建议先由项目责任人或相关同事确认范围；项目已有流程时，以项目流程为准。 在独立工作分支上修改。不要直接在主分支或别人正在使用的环境里试验。 小步完成一块就运行对应测试或本地验证，并检查 diff。发现无关改动时，当场把这部分撤出。 把实际修改、测试结果和仍未覆盖的风险写下来，再进入提交和验收。 如果任务很小，例如一处明确的文案或样式错误，计划可以只有两三句。任务涉及多页面、数据、接口、权限或上线时，应把计划写下来，不能依靠聊天记录记忆。 计划要写清确认点、改动、验证和停止条件 一份可以执行的计划至少回答四件事：先确认什么、准备改什么、每一步怎样验证、发现什么情况要停。下面两种写法的差别很大。 不够用的计划 可以执行的计划 “修改筛选功能，测试后提交。” “先确认列表页和查询接口怎样传递状态；只改列表页与现有查询参数；分别验证三种状态、清空筛选、无数据和原有分页；若状态字段含义与文档不一致，停止并找责任人确认。” “优化接口性能。” “先在测试环境记录同一查询的耗时和返回量；定位慢在查询、序列化还是外部调用；提出不改变接口字段的方案；优化后用相同参数复测，并保留结果。” Agent 的计划里出现安装依赖、改数据库、改配置、执行部署或访问外部系统时，不能因为它写在“计划”里就同意。把该动作拿回任务说明，确认必要性、权限和恢复办法。",
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-项目资料怎么放",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-项目资料怎么放",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -265,10 +292,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "项目资料怎么放 项目资料记录事实、规则和证据，供人和 Agent 查阅。 文件 解决的问题 项目规则 这个项目怎样工作、哪些地方不要碰、怎样验证和提交。 README 新成员怎样理解、启动和测试项目。 docs/ 接口、数据、架构、部署和业务规则的较长说明。 任务记录 某次具体修改的目标、范围、验收和结果。 测试与日志 记录系统实际行为，提供验证证据。 Git 历史 谁在什么时候改了什么，必要时怎样回退。 面向 Agent 的资料格式 编程时，资料格式会影响 Agent 的理解、修改和验证。先按内容选择格式，短规则、结构化数据、复杂说明和正式交付各自保存。 资料内容 首选格式 写法要求 项目规则、任务说明、决策和交接记录 Markdown 使用清楚的标题、列表、表格、代码块和链接；把范围、事实、验收和待确认问题写出来。 字段、配置、批量记录和对账数据 CSV、JSON 固定字段或键名；一行或一个对象表达一条事实；不要把说明文字混进数据值。 架构、流程、代码审查、原型和研究报告 HTML 用标题、表格、代码块、链接和图表组织内容；页面需要方便阅读、定位和复查。 正式汇报、签批和面向非技术同事的交付 Word、Excel、PPT 保留正式格式；任务事实、字段规则、验收步骤和变更记录同步保存为 Markdown、CSV、JSON 或 HTML。 原始证据 代码、日志、截图和链接 保留来源、时间、环境和复现信息，必要时在 Markdown 或 HTML 中建立链接。 HTML 适合承载信息量较大的说明。需要展示流程图、架构图、代码 diff、方案对比或交互原型时，可以让 Agent 生成 HTML 页面。页面里的标题、表格、代码、链接和结论要写成真实文本；图表中的关键信息不能只放在图片或 Canvas 里。页面要有稳定的标题和锚点，方便人直接阅读，也方便 Agent 按标题定位。 Markdown 适合项目规则、任务说明和长期维护的记录。CSV、JSON 适合结构化事实。Word、Excel、PPT 继续用于正式协作和汇报。HTML 用于复杂说明、视觉审查和交互原型。每种格式都保留原始来源，避免只留一张截图或一份无法检索的附件。 资料要跟着变更更新。新增一个接口却不更新接口说明，改了启动方式却不更新 README ，以后的人和 Agent 都会重复踩坑。不要为了“整理文档”一次重写全库资料；只更新本次变更直接影响的部分。 每次任务结束时留下什么 聊天记录很难搜索，也不能替代项目资料。一次正常任务结束后，至少留下这几类短记录： 任务说明：当时要解决什么、范围和验收是什么。 计划或设计选择：为什么改这里，不改哪里；尚未确认的点是什么。 变更证据：PR、提交、diff、截图、测试或日志的位置。 受影响的项目资料：README、接口说明、数据字典、运行说明或项目规则。 记录只写本次直接影响的内容。不要把整段与 Agent 的对话复制进项目；里面常有重复猜测、临时命令和不该长期保存的资料。",
-      "source": "content/01-做一个任务.md"
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "task-何时停止-让人来处理",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#task-何时停止-让人来处理",
       "articleId": "task",
       "articleTitle": "开始开发",
       "group": "开始开发",
@@ -283,11 +311,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "何时停止，让人来处理 出现下面任何一种情况，停止让 Agent 继续试错，先找项目责任人： 它需要密钥、真实数据、生产访问、外部账号或高权限命令。 同一种办法连续失败，且它无法用报错、日志和代码说明原因。 修改范围从一个功能扩散到多个不相关模块。 测试通过，但业务结果、权限表现或异常路径仍无法解释。 需要选择业务规则、数据口径或上线时机。 停止不是失败。此时最有价值的交付物是事实包：任务说明、复现步骤、截图或日志、已经尝试的方案、当前 diff 和待确认的问题。",
-      "source": "content/01-做一个任务.md"
+      "text": "何时停止，让人来处理 出现下面任何一种情况，停止让 Agent 继续试错，先找项目责任人： 它需要密钥、真实数据、生产访问、外部账号或高权限命令。 同一种办法连续失败，且它无法用报错、日志和代码说明原因。 修改范围从一个功能扩散到多个不相关模块。 测试通过，但业务结果、权限表现或异常路径仍无法解释。 需要选择业务规则、数据口径或上线时机。 停下来时，交出一份事实包：任务说明、复现步骤、截图或日志、已经尝试的方案、当前 diff 和待确认的问题。",
+      "source": "content/01-开始开发.md"
     },
     {
       "id": "first-page-example-第一步-把需求写成一个小范围任务",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-第一步-把需求写成一个小范围任务",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -303,16 +332,17 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "第一步：把需求写成一个小范围任务 先在电脑上建一个单独的练习目录，再用你选的 AI 编程工具打开它。目录只用于这次练习；不要把它放进正在运行的业务项目，也不要混入共享全局配置。 使用 复制提示词 中的“第一个本地页面”。重点是范围和验收清楚。 此时不要急着点“接受全部”。先看它有没有把练习扩大成安装大框架、接第三方服务或部署。如果有，直接要求它缩回到当前范围。第一次练习的价值是看清一条完整链路，不是一次装最多工具。",
+      "text": "第一步：把需求写成一个小范围任务 先在电脑上建一个单独的练习目录，再用你选的 AI 编程工具打开它。目录只用于这次练习；不要把它放进正在运行的业务项目，也不要混入共享全局配置。 使用 复制提示词 中的“第一个本地页面”。这条提示词已经写明：按“高、中、低”筛选，提供“全部”按钮清空筛选，页面写明数据为虚构练习数据，某个等级没有数据时显示提示。重点是范围和验收清楚。 此时不要急着点“接受全部”。先看它有没有把练习扩大成安装大框架、接第三方服务或部署。如果有，直接要求它缩回到当前范围。第一次练习要看清一条完整链路；工具装得多少不重要。",
       "source": "content/09-示例-完成第一个本地页面.md"
     },
     {
-      "id": "first-page-example-第二步-检查计划-而不是凭感觉同意",
+      "id": "first-page-example-第二步-逐项检查计划",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-第二步-逐项检查计划",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
       "level": 2,
-      "title": "第二步：检查计划，而不是凭感觉同意",
+      "title": "第二步：逐项检查计划",
       "type": "guide",
       "tags": [
         "ai",
@@ -323,11 +353,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "第二步：检查计划，而不是凭感觉同意 Agent 给出计划后，按下面四项检查。四项都能解释清楚，再让它实现。 要检查什么 合适的表现 不合适的表现 文件数量 只有完成单页面所需的少量文件 一开始就生成无关服务、复杂构建链或多套配置。 数据来源 三条明确标为模拟的本地数据 要求录入客户、员工或项目真实信息。 本地打开方式 说明需要运行什么、会打开什么地址或文件 只给一串看不懂的命令，也不说明作用。 验收 能逐条看到页面、筛选、空结果或提示 只说“代码已完成”，没有可观察结果。 看不懂命令时，不要直接运行。使用 复制提示词 中的“解释准备执行的命令”。",
+      "text": "第二步：逐项检查计划 Agent 给出计划后，按下面四项检查。四项都能解释清楚，再让它实现。 要检查什么 合适的表现 不合适的表现 文件数量 只有完成单页面所需的少量文件 一开始就生成无关服务、复杂构建链或多套配置。 数据来源 三条明确标为模拟的本地数据 要求录入客户、员工或项目真实信息。 本地打开方式 说明需要运行什么、会打开什么地址或文件 只给一串看不懂的命令，也不说明作用。 验收 能逐条看到页面、筛选、空结果或提示 只说“代码已完成”，没有可观察结果。 看不懂命令时，不要直接运行。使用 复制提示词 中的“解释准备执行的命令”。",
       "source": "content/09-示例-完成第一个本地页面.md"
     },
     {
       "id": "first-page-example-第三步-只让它实现已确认的计划",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-第三步-只让它实现已确认的计划",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -348,6 +379,7 @@
     },
     {
       "id": "first-page-example-第四步-你自己做一次验收",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-第四步-你自己做一次验收",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -368,6 +400,7 @@
     },
     {
       "id": "first-page-example-第五步-留下可复查的记录",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-第五步-留下可复查的记录",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -388,6 +421,7 @@
     },
     {
       "id": "first-page-example-从练习迁移到真实项目时-哪些地方会变化",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-从练习迁移到真实项目时-哪些地方会变化",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -408,6 +442,7 @@
     },
     {
       "id": "first-page-example-这个示例要学会什么",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#first-page-example-这个示例要学会什么",
       "articleId": "first-page-example",
       "articleTitle": "示例：完成第一个本地页面",
       "group": "开始开发",
@@ -428,6 +463,7 @@
     },
     {
       "id": "tools-先选一款就够了",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-先选一款就够了",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -448,6 +484,7 @@
     },
     {
       "id": "tools-五款工具一览",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-五款工具一览",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -463,11 +500,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "五款工具一览 工具 主要入口 项目规则文件 MCP 配置 账号与费用（官方说明） 核对日期与来源 Grok Build（原 Cursor） 桌面应用（Agents Window 与编辑器）、网页版、终端命令 grok AGENTS.md ； .cursor/rules/*.mdc （桌面应用）； .grok/rules/*.md （终端） 桌面应用用 mcp.json ；终端用 config.toml 或 grok mcp add 2026-11-30 起 Cursor 更名为 Grok Build，原有编辑器、Agent 会话和第三方模型照常可用。套餐见官方文档的 Models and pricing。 2026-12， 官方文档 Claude Code 终端命令 claude 、VS Code 与 JetBrains 扩展、桌面应用、网页 claude.ai/code CLAUDE.md ；没有 CLAUDE.md 时读取 AGENTS.md ； .claude/rules/ claude mcp add 大多数入口需要 Claude 订阅或 Anthropic Console 账户；终端、VS Code 和 JetBrains 也支持第三方模型服务商。 2026-12， 官方文档 OpenAI Codex ChatGPT 桌面应用中的 Codex、终端命令 codex 、IDE 扩展、云端任务 AGENTS.md ；同目录的 AGENTS.override.md 优先 ~/.codex/config.toml 或受信任项目的 .codex/config.toml ； codex mcp add 用 ChatGPT 账号登录，也可用 API key。官方定价页列有 Free 档；使用 API key 时按 API 价格单独计费。2026-12-14 起，Plus、Pro、Business 套餐的 ChatGPT 与 Codex 共用一份额度。 2026-12， 官方文档 Google Antigravity 桌面应用、终端命令 agy 、Antigravity IDE、网页版、Python SDK AGENTS.md 或 GEMINI.md ； .agents/rules/*.md mcp_config.json ； /mcp 或 agy mcp 个人账号有 0 元档，额度每周刷新；Google AI Pro、Ultra 额度更高。网页版的云端 Remote Agents 需要 Google AI Pro 或 Ultra。 2026-12， 官方文档 GitHub Copilot VS Code 等编辑器、GitHub 网站与 GitHub Mobile、Copilot 应用、Copilot CLI .github/copilot-instructions.md ； .github/instructions/*.instructions.md ； AGENTS.md ；或仓库根目录的单个 CLAUDE.md 、 GEMINI.md 编辑器、CLI 和应用各自配置；仓库级配置供 GitHub 上的 cloud agent 和代码审查使用 有 Copilot Free；付费套餐提供更多模型和额度；符合条件的学生、教师和开源维护者可免费使用。 2026-12， 官方文档",
+      "text": "五款工具一览 工具 主要入口 项目规则文件 MCP 配置 账号与费用（官方说明） 核对日期与来源 Grok Build（原 Cursor） 桌面应用（Agents Window 与编辑器）、网页版、终端命令 grok AGENTS.md ； .cursor/rules/*.mdc （桌面应用）； .grok/rules/*.md （终端） 桌面应用用 mcp.json ；终端用 config.toml 或 grok mcp add 2026-11-30 起 Cursor 更名为 Grok Build，原有编辑器、Agent 会话和第三方模型照常可用。套餐见官方文档的 Models and pricing。 2026-12-17， 官方文档 Claude Code 终端命令 claude 、VS Code 与 JetBrains 扩展、桌面应用、网页 claude.ai/code CLAUDE.md ；没有 CLAUDE.md 时读取 AGENTS.md ； .claude/rules/ claude mcp add 大多数入口需要 Claude 订阅或 Anthropic Console 账户；终端、VS Code 和 JetBrains 也支持第三方模型服务商。 2026-12-17， 官方文档 OpenAI Codex ChatGPT 桌面应用中的 Codex、终端命令 codex 、IDE 扩展、云端任务 AGENTS.md ；同目录的 AGENTS.override.md 优先 ~/.codex/config.toml 或受信任项目的 .codex/config.toml ； codex mcp add 用 ChatGPT 账号登录，也可用 API key。官方定价页列有 Free 档，但 Free 和 Go 只包含桌面应用中的 Codex（分批开放）；在网页、命令行、IDE 扩展中使用 Codex 需要 Plus 或更高套餐。使用 API key 时按 API 价格单独计费。2026-12-14 起，Plus、Pro、Business 套餐的 ChatGPT 与 Codex 共用一份额度，分批开放；Instant 的文字回复不计入这份共用额度。 2026-12-17， 官方文档 Google Antigravity 桌面应用、终端命令 agy 、Antigravity IDE、网页版、Python SDK AGENTS.md 或 GEMINI.md ； .agents/rules/*.md mcp_config.json ； /mcp 或 agy mcp 个人账号有 0 元档，额度每周刷新；Google AI Pro、Ultra 额度更高。网页版的云端 Remote Agents 需要 Google AI Pro 或 Ultra。 2026-12-17， 官方文档 GitHub Copilot VS Code 等编辑器、GitHub 网站与 GitHub Mobile、Copilot 应用、Copilot CLI .github/copilot-instructions.md ； .github/instructions/*.instructions.md ； AGENTS.md ；或仓库根目录的单个 CLAUDE.md 、 GEMINI.md 编辑器、CLI 和应用各自配置；仓库级配置供 GitHub 上的 cloud agent 和代码审查使用 有 Copilot Free；付费套餐提供更多模型和额度；符合条件的学生、教师和开源维护者可免费使用。 2026-12-17， 官方文档",
       "source": "content/10-工具对比与快速上手.md"
     },
     {
       "id": "tools-项目规则文件怎样共用",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-项目规则文件怎样共用",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -483,11 +521,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "项目规则文件怎样共用 项目规则告诉 Agent：这个项目做什么、哪些目录不能碰、怎样验证、怎样提交。五款工具读取的文件不同，但都能读 AGENTS.md 。 工具 读取 AGENTS.md 的方式 需要注意 Grok Build 桌面应用和终端都读取 AGENTS.md 。终端里用 /context 可以看到本次会话加载了哪些规则文件。 桌面应用的 .cursor/rules 只认 .mdc 文件；终端读取 .grok/rules/ 、 .cursor/rules/ 、 .claude/rules/ 下的 .md 文件，2026-12-05 的 2.0.13 版起也按 frontmatter 读取 .cursor/rules/*.mdc 。两边都要生效的规则，写进 AGENTS.md 最稳妥。 Claude Code 工作目录及上级目录没有 CLAUDE.md 、 .claude/CLAUDE.md 或 CLAUDE.local.md 时，读取 AGENTS.md 。 只要有其中任何一个，就只读 CLAUDE.md 。需要两者都用时，在 CLAUDE.md 里写 @AGENTS.md 导入。 OpenAI Codex 从仓库根目录到当前目录，逐层读取 AGENTS.md ，离当前目录越近越优先。 合并后的总长度默认上限为 32 KiB，超过的部分不再读取。命令行里用 /init 可以生成初稿。 Google Antigravity 读取工作区及上级目录到仓库根目录的 AGENTS.md 或 GEMINI.md ，规则累加生效。 .agents/rules/ 只扫描第一层的 .md 文件，且每个文件都要有 YAML frontmatter。 GitHub Copilot 读取仓库中的 AGENTS.md ，离当前文件最近的优先。 也可以改用 .github/copilot-instructions.md ，或仓库根目录下单独的 CLAUDE.md 、 GEMINI.md 。 建议的做法： 项目规则只写一份，放在仓库根目录的 AGENTS.md 。 团队里有人用 Claude Code 时，加一个只有一行 @AGENTS.md 的 CLAUDE.md ，不要复制内容。 某个子目录确有不同规则时，在该目录再放一份 AGENTS.md ，只写差异。 规则文件和代码一起提交、一起审查。规则改了，在 PR 或 MR 里写明原因。 规则写什么，见 Agent 工作环境与项目资料 的“项目规则的最小内容”；需要初稿时，用 复制提示词 中的“整理项目规则草稿”。",
+      "text": "项目规则文件怎样共用 项目规则告诉 Agent：这个项目做什么、哪些目录不能碰、怎样验证、怎样提交。五款工具读取的文件不同，但都能读 AGENTS.md 。 工具 读取 AGENTS.md 的方式 需要注意 Grok Build 桌面应用和终端都读取 AGENTS.md 。终端里用 /context 可以看到本次会话加载了哪些规则文件。 桌面应用的 .cursor/rules 只认 .mdc 文件；终端读取 .grok/rules/ 、 .cursor/rules/ 、 .claude/rules/ 下的 .md 文件，2026-12-05 的 2.0.13 版起也按 frontmatter 读取 .cursor/rules/*.mdc ，但 Rules 文档页的对照表仍写着终端不读取 .mdc 。两边说法不一致，终端实际加载了哪些规则，以 /context 列出的文件为准。两边都要生效的规则，写进 AGENTS.md 最稳妥。 Claude Code 工作目录及上级目录没有 CLAUDE.md 、 .claude/CLAUDE.md 或 CLAUDE.local.md 时，读取 AGENTS.md 。直接读取需要 v2.1.277 或更高版本。 只要有其中任何一个，就只读 CLAUDE.md 。官方文档也说明，某些会话无法直接读取 AGENTS.md 。所以建议在 CLAUDE.md 里写一行 @AGENTS.md 导入。 OpenAI Codex 从仓库根目录到当前目录，逐层读取 AGENTS.md ，离当前目录越近越优先。 合并后的总长度默认上限为 32 KiB，超过的部分不再读取。命令行里用 /init 可以生成初稿。 Google Antigravity 读取工作区及上级目录到仓库根目录的 AGENTS.md 或 GEMINI.md ，规则累加生效。 .agents/rules/ 只扫描第一层的 .md 文件。每个文件开头都要有 YAML frontmatter，并声明有效的 trigger （ always_on 、 model_decision 、 glob 或 manual ）；缺少 frontmatter 或 trigger 写错时，这条规则会被直接忽略，也不会报错。子目录里的规则要在 .agents/rules.json 里登记才会加载。 GitHub Copilot 读取仓库中的 AGENTS.md ，离当前文件最近的优先。 也可以改用 .github/copilot-instructions.md ，或仓库根目录下单独的 CLAUDE.md 、 GEMINI.md 。 建议的做法： 项目规则只写一份，放在仓库根目录的 AGENTS.md 。 团队里有人用 Claude Code 时，加一个只有一行 @AGENTS.md 的 CLAUDE.md ，不要复制内容。 某个子目录确有不同规则时，在该目录再放一份 AGENTS.md ，只写差异。 规则文件和代码一起提交、一起审查。规则改了，在 PR 或 MR 里写明原因。 规则写什么，见 Agent 工作环境与项目资料 的“项目规则的最小内容”；需要初稿时，用 复制提示词 中的“整理项目规则草稿”。",
       "source": "content/10-工具对比与快速上手.md"
     },
     {
       "id": "tools-计划-权限与审查",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-计划-权限与审查",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -503,11 +542,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "计划、权限与审查 开始开发 要求先看计划、再让 Agent 改。五款工具都提供了对应的开关，名字不同： 工具 先出计划 控制 Agent 能做什么 审查改动 Grok Build Plan Mode 会先提问，再写出可编辑的分步计划。 终端里按 Shift+Tab 切换工作模式；批准计划后保持进入计划前的权限模式； grok --sandbox enabled 在沙箱中运行。 Find Issues 逐行审查改动；Restore Checkpoint 撤销某一轮的全部文件改动。 Claude Code plan 权限模式只读，先探索再改。 在终端按 Shift+Tab 切换 default 、 acceptEdits 、 plan 、 auto 等权限模式。 在 VS Code 扩展里看内联 diff；可用 Hooks 在编辑后自动运行格式化或检查。 OpenAI Codex 在对话中要求先给计划，确认后再实施。 命令行里用 /permissions 选择 Codex 能做什么。 /review 审查未提交的改动、某次提交或与基准分支的差异，不改工作区。 Google Antigravity 生成实施计划等 artifact，供你审阅。 按 Shift+Tab 切换模式； auto 模式下工作区编辑和沙箱内命令会自动执行；桌面应用提供 Request Review 权限预设。 /diff 查看每一轮的改动；Ctrl+R 打开 Artifact Review 查看计划和 diff。 GitHub Copilot 在对话中让 Agent 研究仓库、提出计划。 由你的套餐、所用客户端和组织策略决定可用功能。 改动以 PR 形式交回，可以请 Copilot 审查 PR，审查结果可按严重级别筛选；最终由你审核和批准。 第一次在真实项目里使用任何一款工具时，都从最保守的权限开始：只读，或每次执行命令前询问。自动执行留给已经验证过的低风险任务。",
+      "text": "计划、权限与审查 开始开发 要求先看计划、再让 Agent 改。五款工具都提供了对应的开关，名字不同： 工具 先出计划 控制 Agent 能做什么 审查改动 Grok Build Plan Mode 会先提问，再写出可编辑的分步计划。 终端默认是 Auto 权限模式，由分类器自动批准它判断为安全的操作。Shift+Tab 依次切换 Agent、Plan、Ask、Auto 和 Always-approve；Always-approve 会自动批准工具调用。想每次执行前都询问，就切到 Ask。状态栏会显示当前模式，看到 always-approve 时要切回去；批准计划后保持进入计划前的权限模式； grok --sandbox enabled 在沙箱中运行。 Find Issues 逐行审查改动；Restore Checkpoint 撤销某一轮的全部文件改动。 Claude Code plan 权限模式只读，先探索再改。 v2.1.283 起，终端和 VS Code 扩展默认以 auto 模式启动，由分类器代替你审查操作。在终端按 Shift+Tab 切换 default 、 acceptEdits 、 plan 、 auto 等权限模式； default 在界面上显示为 manual。 在 VS Code 扩展里看内联 diff；可用 Hooks 在编辑后自动运行格式化或检查。 OpenAI Codex 在对话中要求先给计划，确认后再实施。 命令行里用 /permissions 选择 Codex 能做什么。 /review 审查未提交的改动、某次提交或与基准分支的差异，不改工作区。 Google Antigravity 生成实施计划等 artifact，供你审阅。 按 Shift+Tab 切换模式； auto 模式下工作区编辑和沙箱内命令会自动执行；桌面应用提供 Request Review 权限预设。 /diff 查看每一轮的改动；Ctrl+R 打开 Artifact Review 查看计划和 diff。 GitHub Copilot 在对话中让 Agent 研究仓库、提出计划。 由你的套餐、所用客户端和组织策略决定可用功能。 改动以 PR 形式交回，可以请 Copilot 审查 PR，审查结果可按严重级别筛选；最终由你审核和批准。 第一次在真实项目里使用任何一款工具时，都从最保守的权限开始：只读，或每次执行命令前询问。自动执行留给已经验证过的低风险任务。 Grok Build 终端：启动后先看状态栏。默认的 Auto 会自动批准一部分操作；按 Shift+Tab 切到 Ask，每次执行前都会询问。 Claude Code：v2.1.283 起默认是 auto 。想每步确认，用 claude --permission-mode default 启动，或在 ~/.claude/settings.json 里把 permissions.defaultMode 设为 default ；也可以先切到 plan ，只让它出计划。 其他工具：开始前打开权限设置，确认当前模式会在修改文件和执行命令前询问你。",
       "source": "content/10-工具对比与快速上手.md"
     },
     {
       "id": "tools-提示词在各工具里的写法",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-提示词在各工具里的写法",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -528,6 +568,7 @@
     },
     {
       "id": "tools-最近两个月的更新",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-最近两个月的更新",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -543,11 +584,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "最近两个月的更新 下面只列与本手册任务相关的更新，时间范围为 2026-10-17 至 2026-12-17，日期以各工具更新日志上的发布日期为准。 Grok Build （ 更新日志 、 发布公告 ） 2026-11-30：Cursor 更名为 Grok Build。桌面应用重写了 Agents Window，加入多人协作的 Projects；终端版 2.0 合并了 Cursor 的 agent harness。旧的 Cursor 命令行可用 cursor-agent update --channel grok 迁移，保留设置、MCP、Skill 和 Hooks。 2026-11-30：终端加入 Remote Control（ /remote ），可以从手机或另一台电脑跟进本机会话、批准工具调用。 2026-12-01： grok --sandbox enabled 在工作区沙箱中运行。 2026-12-05：终端按 frontmatter 读取 .cursor/rules/*.mdc ； /context 列出本次会话加载的 AGENTS.md 和规则文件。 2026-12-10：桌面应用 3.34 版中，Restore Checkpoint 会撤销某一轮的全部文件改动；在新 worktree 中启动 Agent 时会带上未提交的改动。 Claude Code （ 更新日志 ） 2026-12-07：auto 模式内置的安全检查将由服务端检查取代，拿不到服务端检查的会话会收到提示。使用 auto 模式的团队要留意权限设置的变化。 2026-12-14：auto 模式拦下某个操作后，可以在会话中单独放行。 2026-12-16：可以订阅 MCP 服务器发出的事件（测试版，限 Pro、Max、Ultra）；MCP 服务器要求登录时会弹出登录提示。 OpenAI Codex （ 更新日志 ） 2026-12-01、2026-12-10：Codex 应用的 Code Review 可以查看和编辑 GitHub PR 的标签，并在侧栏回到最近打开的 PR。 2026-12-08：自动审查在多次拒绝后结束一轮时，会显示最后被拦下的操作和原因。 2026-12-14：ChatGPT 的 Chat 与 Work 合并到同一个对话中；Plus、Pro、Business 套餐的 ChatGPT 与 Codex 共用额度。 2026-12-15：Codex CLI 0.178.0 加入 /goal 和 Persistent 模式，适合较长的任务。 Google Antigravity （ 更新日志 ） 2026-11-17：v2.33.0 支持通过 SSH 在远程 Linux 机器上运行项目和 Agent，并显示 GitHub PR 的状态。 2026-11-20：v2.34.0 支持 MCP Apps。 2026-11-27：v2.36.0 的 Auto 模式可以批准项目目录以外的安全文件编辑。使用 Auto 模式前，确认这符合你的项目边界。 2026-12-08：v2.39.0 加入 Request Review 权限预设、会话分叉，以及企业版的 MCP Store 白名单。 GitHub Copilot （ 更新日志 ） 2026-12-03：Copilot 代码审查加入依赖漏洞和许可证合规扫描。 2026-12-09：Copilot 代码审查的结果可以按严重级别筛选。 2026-12-15：Copilot 代码审查的安全扫描正式可用；云端会话支持 computer use。 2026-12-16：Copilot 应用支持 MCP Apps。",
+      "text": "最近两个月的更新 下面只列与本手册任务相关的更新，时间范围为 2026-10-17 至 2026-12-17，日期以各工具更新日志上的发布日期为准。 Grok Build （ 更新日志 、 发布公告 ） 2026-11-30：Cursor 更名为 Grok Build。桌面应用重写了 Agents Window，加入多人协作的 Projects；终端版 2.0 合并了 Cursor 的 agent harness。旧的 Cursor 命令行可用 cursor-agent update --channel grok 迁移，保留设置、MCP、Skill 和 Hooks。 2026-11-30：终端加入 Remote Control（ /remote ），可以从 Grok Build 的 iOS 应用或另一台电脑跟进本机会话、批准工具调用。 2026-12-01： grok --sandbox enabled 在工作区沙箱中运行。 2026-12-05：终端按 frontmatter 读取 .cursor/rules/*.mdc ； /context 列出本次会话加载的 AGENTS.md 和规则文件。 2026-12-10：桌面应用 3.34 版中，Restore Checkpoint 会撤销某一轮的全部文件改动；在新 worktree 中启动 Agent 时会带上未提交的改动。 Claude Code （ 更新日志 ） 2026-12-07：auto 模式内置的安全检查将由服务端检查取代，拿不到服务端检查的会话会收到提示。使用 auto 模式的团队要留意权限设置的变化。 2026-12-14：auto 模式拦下某个操作后，可以在会话中单独放行。 2026-12-16：可以订阅 MCP 服务器发出的事件（测试版，限 Pro、Max、Ultra）；MCP 服务器要求登录时会弹出登录提示。 OpenAI Codex （ 更新日志 ） 2026-12-01、2026-12-10：Codex 应用的 Code Review 可以查看和编辑 GitHub PR 的标签，并在侧栏回到最近打开的 PR。 2026-12-08：自动审查在多次拒绝后结束一轮时，会显示最后被拦下的操作和原因。 2026-12-14：ChatGPT 的 Chat 与 Work 合并到同一个对话中；Plus、Pro、Business 套餐的 ChatGPT 与 Codex 共用额度（分批开放；Instant 的文字回复不计入）。 2026-12-15：Codex CLI 0.178.0 加入 /goal 和 Persistent 模式，适合较长的任务。 Google Antigravity （ 更新日志 ） 2026-11-17：v2.33.0 支持通过 SSH 在远程 Linux 机器上运行项目和 Agent，并显示 GitHub PR 的状态。 2026-11-20：v2.34.0 支持 MCP Apps。 2026-11-27：v2.36.0 的 Auto 模式可以批准项目目录以外的安全文件编辑。使用 Auto 模式前，确认这符合你的项目边界。 2026-12-08：v2.39.0 加入 Request Review 权限预设、会话分叉，以及企业版的 MCP Store 白名单。 GitHub Copilot （ 更新日志 ） 2026-12-03：Copilot 代码审查加入依赖漏洞和许可证合规扫描。 2026-12-09：Copilot 代码审查的结果可以按严重级别筛选。 2026-12-15：Copilot 代码审查的安全扫描正式可用；云端会话支持 computer use。 2026-12-16：Copilot 应用支持 MCP Apps。",
       "source": "content/10-工具对比与快速上手.md"
     },
     {
       "id": "tools-各工具快速上手",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-各工具快速上手",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -563,11 +605,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "各工具快速上手 下面每款工具只走到“在一个练习目录里跑通第一个任务”。练习内容用 示例：完成第一个本地页面 ，第一句话用 复制提示词 中的“第一个本地页面”。 安装命令来自官方文档。运行任何安装脚本前，先确认地址是官方域名。 Grok Build（原 Cursor） 核对日期 2026-12-17 · 来源： 官方文档 从官方文档的 Downloads 页面下载桌面应用并登录。已经装了 Cursor 的电脑，更新后就是 Grok Build 桌面应用。 打开一个新建的练习文件夹，在 Agents Window 里开始新对话；编辑器侧栏的 Agent 用 Cmd+I（macOS）或 Ctrl+I（Windows、Linux）打开。 先切到 Plan Mode，让它只写计划；确认后再切回执行。 习惯终端时，安装 grok 命令：macOS、Linux、WSL 运行 curl -fsSL https://x.ai/cli/unified/install.sh | bash ，然后在项目目录运行 grok ，首次启动会打开浏览器登录。 Claude Code 核对日期 2026-12-17 · 来源： 官方文档 macOS、Linux、WSL 运行 curl -fsSL https://claude.ai/install.sh | bash ；Windows PowerShell 运行 irm https://claude.ai/install.ps1 | iex 。也可以用 Homebrew（ brew install --cask claude-code ）或 WinGet。 打开新终端，运行 claude --version 确认安装成功。 进入练习目录运行 claude ，按提示登录。 按 Shift+Tab 切到 plan 模式，先让它出计划。确认后切回 default ，大多数修改和命令执行前都会先询问你。 不想用终端时，可以安装 VS Code 或 JetBrains 扩展，或使用桌面应用和网页版。 OpenAI Codex 核对日期 2026-12-17 · 来源： 官方文档 最快的入口是 ChatGPT 桌面应用：登录后在产品选择器里选 Codex，再选择本机的项目文件夹。 习惯终端时，macOS、Linux 运行 curl -fsSL https://chatgpt.com/codex/install.sh | sh 安装命令行工具。官方文档也提供 Windows、npm 和 Homebrew 的安装方式。 在练习目录运行 codex ，选择用 ChatGPT 账号登录。 先用 /permissions 确认它能做什么；任务前后各做一次 Git 提交，方便回退。 改完后运行 /review ，让它在不改文件的前提下审查这次改动。 Google Antigravity 核对日期 2026-12-17 · 来源： 官方文档 从官方下载页安装桌面应用，用 Google 账号登录。首次启动可以选择从 Claude Code、Codex、Cursor、Gemini CLI 导入已有的 MCP、Skill 和规则。 打开练习目录，先让它生成实施计划，审阅后再执行。 习惯终端时，macOS、Linux 运行 curl -fsSL https://antigravity.google/cli/install.sh | bash 安装 agy ，在项目目录运行 agy 。 每一轮之后用 /diff 看改动，用 Ctrl+R 查看计划等 artifact。 GitHub Copilot 核对日期 2026-12-17 · 来源： 官方文档 在 VS Code 等编辑器中启用 GitHub Copilot，用 GitHub 账号登录。没有付费套餐时可以先用 Copilot Free。 在练习目录中打开 Copilot 对话，让它先说明准备改哪些文件。 习惯终端时，用 npm install -g @github/copilot 安装 Copilot CLI（需要 Node.js 22 或更高版本），在项目目录启动后，按提示输入 /login 登录 GitHub 账号。官方文档也提供 WinGet、Homebrew 和安装脚本。 代码已经在 GitHub 上时，可以把一个范围清楚的 Issue 交给 Copilot。它在云端环境中工作，完成后以 PR 交回，你审核后再合并。",
+      "text": "各工具快速上手 下面每款工具只走到“在一个练习目录里跑通第一个任务”。练习内容用 示例：完成第一个本地页面 ，第一句话用 复制提示词 中的“第一个本地页面”。 安装命令来自官方文档。运行任何安装脚本前，先确认地址是官方域名。 Grok Build（原 Cursor） 核对日期 2026-12-17 · 来源： 官方文档 从官方文档的 Downloads 页面下载桌面应用并登录。已经装了 Cursor 的电脑，更新后就是 Grok Build 桌面应用。 打开一个新建的练习文件夹，在 Agents Window 里开始新对话；编辑器侧栏的 Agent 用 Cmd+I（macOS）或 Ctrl+I（Windows、Linux）打开。 先切到 Plan Mode，让它只写计划；确认后再切回执行。 习惯终端时，安装 grok 命令：macOS、Linux、WSL 运行 curl -fsSL https://x.ai/cli/unified/install.sh | bash ，然后在项目目录运行 grok ，首次启动会打开浏览器登录。终端默认是 Auto 权限模式；第一次练习时，按 Shift+Tab 切到 Ask，让它在执行前先询问你。 Claude Code 核对日期 2026-12-17 · 来源： 官方文档 macOS、Linux、WSL 运行 curl -fsSL https://claude.ai/install.sh | bash ；Windows PowerShell 运行 irm https://claude.ai/install.ps1 | iex 。也可以用 Homebrew（ brew install --cask claude-code ）或 WinGet。Homebrew 和 WinGet 安装的版本不会自动更新， claude-code 这个 Homebrew 版本通常比最新版晚一周左右，需要时运行 brew upgrade claude-code 。 打开新终端，运行 claude --version 确认安装成功。 进入练习目录，用 claude --permission-mode default 启动，按提示登录。v2.1.283 起直接运行 claude 会以 auto 模式启动，部分操作会被自动批准。 按 Shift+Tab 切到 plan 模式，先让它出计划。确认后切回 default （界面显示为 manual），大多数修改和命令执行前都会先询问你。 不想用终端时，可以安装 VS Code 或 JetBrains 扩展，或使用桌面应用和网页版。 OpenAI Codex 核对日期 2026-12-17 · 来源： 官方文档 最快的入口是 ChatGPT 桌面应用：登录后在产品选择器里选 Codex，再选择本机的项目文件夹。 习惯终端时，macOS、Linux 运行 curl -fsSL https://chatgpt.com/codex/install.sh | sh 安装命令行工具。命令行版需要 Plus 或更高套餐，或者使用 API key；Free 和 Go 只能在桌面应用中使用 Codex。官方文档也提供 Windows、npm 和 Homebrew 的安装方式。官方文档也提供 Windows、npm 和 Homebrew 的安装方式。 在练习目录运行 codex ，选择用 ChatGPT 账号登录。 先用 /permissions 确认它能做什么；任务前后各做一次 Git 提交，方便回退。 改完后运行 /review ，让它在不改文件的前提下审查这次改动。 Google Antigravity 核对日期 2026-12-17 · 来源： 官方文档 从官方下载页安装桌面应用，用 Google 账号登录。首次启动可以选择从 Claude Code、Codex、Cursor、Gemini CLI 导入已有的 MCP、Skill 和规则。 打开练习目录，先让它生成实施计划，审阅后再执行。 习惯终端时，macOS、Linux 运行 curl -fsSL https://antigravity.google/cli/install.sh | bash 安装 agy ，在项目目录运行 agy 。 每一轮之后用 /diff 看改动，用 Ctrl+R 查看计划等 artifact。 GitHub Copilot 核对日期 2026-12-17 · 来源： 官方文档 在 VS Code 等编辑器中启用 GitHub Copilot，用 GitHub 账号登录。没有付费套餐时可以先用 Copilot Free。 在练习目录中打开 Copilot 对话，让它先说明准备改哪些文件。 习惯终端时，用 npm install -g @github/copilot 安装 Copilot CLI（需要 Node.js 22 或更高版本），在项目目录启动后，按提示输入 /login 登录 GitHub 账号。官方文档也提供 WinGet、Homebrew 和安装脚本。 代码已经在 GitHub 上时，可以把一个范围清楚的 Issue 交给 Copilot。它在云端环境中工作，完成后以 PR 交回，你审核后再合并。云端会话会使用账号每月的 GitHub Actions 用量额度，开始前先确认额度是否够用。",
       "source": "content/10-工具对比与快速上手.md"
     },
     {
       "id": "tools-跑通之后",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#tools-跑通之后",
       "articleId": "tools",
       "articleTitle": "工具对比与快速上手",
       "group": "开始开发",
@@ -587,12 +630,13 @@
       "source": "content/10-工具对比与快速上手.md"
     },
     {
-      "id": "delivery-验收不是-它说做完了",
+      "id": "delivery-验收要看独立证据",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-验收要看独立证据",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
       "level": 2,
-      "title": "验收不是“它说做完了”",
+      "title": "验收要看独立证据",
       "type": "permanent",
       "tags": [
         "ai",
@@ -602,11 +646,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "验收不是“它说做完了” 先区分四类证据。它们解决的问题不同，不能互相替代。 证据 要回答的问题 常见做法 能运行 系统有没有报错、构建和启动是否成功 本地运行、构建、单元测试、CI 符合需求 用户能否完成要做的事 按验收步骤操作页面或接口，记录结果 没有明显副作用 改动有没有影响相关功能 回归测试、查看 diff、检查相关页面和接口 异常时可控 输入错误、权限不足、接口失败时会怎样 负向测试、权限测试、模拟失败响应 生成测试和通过测试都不是终点。Agent 可能误解需求，也可能写出只验证自己实现方式的测试。至少保留一条不依赖实现路径的验证：使用已有测试、接口约定、业务对账、权限负向用例，或由未参与实现的人按验收标准检查。只换模型或会话，不算独立验证。 验收时至少问这些问题 正常输入时，用户看到的结果和任务说明一致吗？ 空值、错误格式、重复操作、权限不足或依赖服务失败时，结果能解释吗？ 数据是否仍在应该出现的地方，权限是否仍按预期生效？ 这次改动的 diff 里有没有无关重构、临时文件、密钥、测试绕过或自动生成垃圾？ 哪些情况还没有覆盖？谁知道这个限制？ 产品经理即使不看代码，也能做很多验收：核对用户流程、页面文案、状态变化、数据字段、权限边界、错误提示和移动端表现。不能自己判断的技术问题，要写清楚让谁检查，而不是假装已经验收。 按改动类型选证据 不是每个任务都需要同一组测试，但每个任务都要有能证明结果的证据。下面的表用于避免“只跑一次测试”或“只看一张截图”。 改动类型 至少要看什么 容易漏什么 页面和交互 正常操作、空状态、加载、错误提示、窄屏或常用设备 只检查主流程，忘了无数据和重复点击。 接口和业务规则 请求参数、正常返回、非法输入、权限不足、调用方兼容性 接口能返回，却改变了字段含义或错误码。 数据处理 输入样例、输出结果、重复执行、异常数据、影响范围 只验证一条正常数据，没看重复或缺失字段。 权限相关 不同账号类型、无权限访问、越权操作、日志或提示 管理员可用，却没有验证普通用户被正确拒绝。 性能相关 同一环境和参数下的改前、改后数据 只看一次本地感受，忽略返回量和慢路径。 配置或部署 目标环境、健康检查、关键业务路径、日志、恢复方式 服务启动成功就结束，没有检查实际业务和权限。 测试是证据的一部分，不是“验收”这个词的替代品。测试覆盖实现细节，业务验收覆盖用户结果；两者缺一个，结论就不完整。",
-      "source": "content/02-把任务交付出去.md"
+      "text": "验收要看独立证据 先区分四类证据。它们解决的问题不同，不能互相替代。 证据 要回答的问题 常见做法 能运行 系统有没有报错、构建和启动是否成功 本地运行、构建、单元测试、CI 符合需求 用户能否完成要做的事 按验收步骤操作页面或接口，记录结果 没有明显副作用 改动有没有影响相关功能 回归测试、查看 diff、检查相关页面和接口 异常时可控 输入错误、权限不足、接口失败时会怎样 负向测试、权限测试、模拟失败响应 生成测试并通过测试之后，还需要独立证据。Agent 可能误解需求，也可能写出只验证自己实现方式的测试。至少保留一条不依赖实现路径的验证：使用已有测试、接口约定、业务对账、权限负向用例，或由未参与实现的人按验收标准检查。只换模型或会话，不算独立验证。 验收时至少问这些问题 正常输入时，用户看到的结果和任务说明一致吗？ 空值、错误格式、重复操作、权限不足或依赖服务失败时，结果能解释吗？ 数据是否仍在应该出现的地方，权限是否仍按预期生效？ 这次改动的 diff 里有没有无关重构、临时文件、密钥、测试绕过或自动生成垃圾？ 哪些情况还没有覆盖？谁知道这个限制？ 产品经理即使不看代码，也能做很多验收：核对用户流程、页面文案、状态变化、数据字段、权限边界、错误提示和移动端表现。不能自己判断的技术问题，要写清楚让谁检查，并记下这项还没有验收。 按改动类型选证据 不同任务需要的测试不同，但每个任务都要有能证明结果的证据。下面的表用于避免“只跑一次测试”或“只看一张截图”。 改动类型 至少要看什么 容易漏什么 页面和交互 正常操作、空状态、加载、错误提示、窄屏或常用设备 只检查主流程，忘了无数据和重复点击。 接口和业务规则 请求参数、正常返回、非法输入、权限不足、调用方兼容性 接口能返回，却改变了字段含义或错误码。 数据处理 输入样例、输出结果、重复执行、异常数据、影响范围 只验证一条正常数据，没看重复或缺失字段。 权限相关 不同账号类型、无权限访问、越权操作、日志或提示 管理员可用，却没有验证普通用户被正确拒绝。 性能相关 同一环境和参数下的改前、改后数据 只看一次本地感受，忽略返回量和慢路径。 配置或部署 目标环境、健康检查、关键业务路径、日志、恢复方式 服务启动成功就结束，没有检查实际业务和权限。 测试只是证据的一部分。测试覆盖实现细节，业务验收覆盖用户结果；两者缺一个，结论就不完整。",
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-留下一份能复查的验收记录",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-留下一份能复查的验收记录",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -621,11 +666,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "留下一份能复查的验收记录 验收记录不是长报告。它让后来的人在几分钟内回答：当时改了什么、在哪里试过、结果怎样、出了问题能找谁。 每次要合并或进入测试环境的变更，建议保存以下内容；项目已有记录要求时，以项目要求为准： 内容 示例 任务与版本 任务链接、工作分支、提交或 PR 链接 实际改动 改了哪些页面、接口、配置或文档；哪些明确没改 验收环境 本地、测试环境或其他经批准环境；不要只写“已经测过” 验收步骤与结果 关键操作、预期、实际结果、截图或日志位置 自动检查 执行了什么测试、构建或 CI；通过、失败或未执行的原因 已知限制 哪些边界没覆盖，是否需要后续任务 责任与恢复 谁确认、谁执行、出现问题时先看哪个版本或哪个记录 可直接复制的格式在 复制提示词 。任务很小可以写成几行；改动影响数据、权限、接口或部署时，建议保留完整记录，方便后续复查。 交接给下一位同事时写什么 “已完成”不是交接。交接人应能在几分钟内知道当前状态，避免从聊天记录里猜。 交接格式使用 复制提示词 中的“写给下一位同事的交接”。交接让下一位从事实开始。没有证据的判断写成待确认，不能写成已验证。",
-      "source": "content/02-把任务交付出去.md"
+      "text": "留下一份能复查的验收记录 验收记录要短，让后来的人在几分钟内回答：当时改了什么、在哪里试过、结果怎样、出了问题能找谁。 每次要合并或进入测试环境的变更，建议保存以下内容；项目已有记录要求时，以项目要求为准： 内容 示例 任务与版本 任务链接、工作分支、提交或 PR 链接 实际改动 改了哪些页面、接口、配置或文档；哪些明确没改 验收环境 本地、测试环境或其他经批准环境；不要只写“已经测过” 验收步骤与结果 关键操作、预期、实际结果、截图或日志位置 自动检查 执行了什么测试、构建或 CI；通过、失败或未执行的原因 已知限制 哪些边界没覆盖，是否需要后续任务 责任与恢复 谁确认、谁执行、出现问题时先看哪个版本或哪个记录 可直接复制的格式在 复制提示词 。任务很小可以写成几行；改动影响数据、权限、接口或部署时，建议保留完整记录，方便后续复查。 交接给下一位同事时写什么 交接时要写清当前状态，让接手的人几分钟内就能看懂，不用从聊天记录里猜。 交接格式使用 复制提示词 中的“写给下一位同事的交接”。交接让下一位从事实开始。没有证据的判断写成待确认，不能写成已验证。",
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-提交-pr-与-ci",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-提交-pr-与-ci",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -640,11 +686,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "提交、PR 与 CI 代码托管平台（如 GitHub、GitLab）除了存代码，还保存变更的来龙去脉，并提供审查、自动检查和回退依据。GitHub 叫 Pull Request（PR），GitLab 叫 Merge Request（MR），本手册统一写作 PR。 一个可复查的提交 每次提交只包含一个能说明的目的，例如“修复筛选条件为空时的查询错误”。 提交前检查 diff，删除本次产生的临时文件、调试输出和无关格式变化。 提交说明写清做了什么和为什么，不写“update”“fix”这类没有信息的词。 不把密钥、访问令牌、真实数据、生产配置、下载文件或本地环境文件提交进去。 合并请求中应出现什么 任务目标、范围和不改什么。 关键设计选择；如果有取舍，写明为何这样做。 测试和验收结果，以及无法覆盖的风险。 影响接口、数据、权限、配置或部署时，需要谁审查或批准。 截图、日志、回退说明或关联文档链接。 CI 通过代表预设的自动检查通过。它不自动证明业务需求正确、权限正确或生产环境正确。CI 失败时先读完整报错，确认是代码、测试、依赖、环境还是历史问题；不要为了绿灯删测试、放宽断言或跳过检查。 审查时重点看哪里 审查不是逐字找错别字。先对照任务说明看“改动是否刚好解决当前问题”，再看可能造成副作用的地方。 目标、范围和 diff 是否一致；有没有把不相关改动带进来。 新增依赖、配置、权限、外部连接和数据操作是否在任务说明里出现过。 正常路径、异常路径和权限路径有没有对应证据。 测试失败或未执行的部分是否如实写出，而不是被省略。 修改后的 README、接口说明、项目规则或运行说明是否仍与实际一致。 审查意见应指出文件、步骤或证据位置。只写“建议优化”“感觉有风险”无法帮助下一步处理。 让没有参与实现的人怎么检查 独立检查由未参与实现的人根据任务说明和证据重新判断结果。信息不够时，独立检查也应明确说不够。 给检查人的材料 为什么需要 任务说明和明确不改范围 防止只看代码风格，忘了用户目标。 实际 diff 或 PR 确认改动有没有超范围、混入无关内容。 测试和验收记录 分清做过什么、没有做什么。 关键截图、接口返回或日志位置 让对方能复查结果，而不是相信描述。 已知限制和待确认问题 避免把沉默当作“没有风险”。 检查结果最好分成三类：本次需要修复的问题、需要责任人确认的问题、不会阻塞本次交付的建议。不要把它们混在一张没有优先级的清单里。",
-      "source": "content/02-把任务交付出去.md"
+      "text": "提交、PR 与 CI 代码托管平台（如 GitHub、GitLab）除了存代码，还保存变更的来龙去脉，并提供审查、自动检查和回退依据。GitHub 叫 Pull Request（PR），GitLab 叫 Merge Request（MR），本手册统一写作 PR。 一个可复查的提交 每次提交只包含一个能说明的目的，例如“修复筛选条件为空时的查询错误”。 提交前检查 diff，删除本次产生的临时文件、调试输出和无关格式变化。 提交说明写清做了什么和为什么，不写“update”“fix”这类没有信息的词。 不把密钥、访问令牌、真实数据、生产配置、下载文件或本地环境文件提交进去。 合并请求中应出现什么 任务目标、范围和不改什么。 关键设计选择；如果有取舍，写明为何这样做。 测试和验收结果，以及无法覆盖的风险。 影响接口、数据、权限、配置或部署时，需要谁审查或批准。 截图、日志、回退说明或关联文档链接。 CI 通过代表预设的自动检查通过。它不自动证明业务需求正确、权限正确或生产环境正确。CI 失败时先读完整报错，确认是代码、测试、依赖、环境还是历史问题；不要为了绿灯删测试、放宽断言或跳过检查。 审查时重点看哪里 审查时先对照任务说明看“改动是否刚好解决当前问题”，再看可能造成副作用的地方。 目标、范围和 diff 是否一致；有没有把不相关改动带进来。 新增依赖、配置、权限、外部连接和数据操作是否在任务说明里出现过。 正常路径、异常路径和权限路径有没有对应证据。 测试失败或未执行的部分是否如实写出。 修改后的 README、接口说明、项目规则或运行说明是否仍与实际一致。 审查意见应指出文件、步骤或证据位置。只写“建议优化”“感觉有风险”无法帮助下一步处理。 让没有参与实现的人怎么检查 独立检查由未参与实现的人根据任务说明和证据重新判断结果。信息不够时，独立检查也应明确说不够。 给检查人的材料 为什么需要 任务说明和明确不改范围 防止只看代码风格，忘了用户目标。 实际 diff 或 PR 确认改动有没有超范围、混入无关内容。 测试和验收记录 分清做过什么、没有做什么。 关键截图、接口返回或日志位置 让对方能按位置复查结果。 已知限制和待确认问题 避免把沉默当作“没有风险”。 检查结果最好分成三类：本次需要修复的问题、需要责任人确认的问题、不会阻塞本次交付的建议。不要把它们混在一张没有优先级的清单里。",
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-在受控环境里部署",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-在受控环境里部署",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -659,11 +706,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "在受控环境里部署 部署把一段代码变成实际服务，因此它比本地修改需要更多事实。服务可能跑在自有服务器、云服务或托管平台上；具体上线方式以当前项目和责任人的流程为准。 进入部署前，先确认： 目标环境是什么，谁有权限，谁负责执行。 配置、密钥、数据迁移、缓存、消息队列或第三方服务是否会受影响。 监控、日志和健康检查在哪里看。 如果出现异常，能否回到上一版本；如果不能，业务补偿和人工处置由谁负责。 上线后不要只看“服务启动成功”。按一条真实但安全的业务路径复查：访问服务地址、完成关键操作、确认数据结果、检查权限和日志。如果只能由运维或业务责任人执行，这些步骤应由他们完成并记录结果。 不要把 Agent 的命令建议直接复制到生产环境。特别是涉及文件删除、权限变更、批量数据、容器重建、数据库操作、外部账号和网络配置时，先由责任人确认目标、影响面和恢复方式。 部署前后的最小记录 每次进入测试环境或正式环境前后，至少保留下面的时间线。它比事后回忆“当时好像改了什么”可靠。 时点 记录什么 操作前 目标版本、目标环境、执行人、批准人、影响范围和恢复方式。 操作中 实际执行的步骤、时间、异常和处置，不记录密钥或敏感参数。 操作后 健康检查、关键业务路径、权限、数据结果和日志观察。 出现异常 何时发现、影响谁、已执行的止损动作、当前版本和后续负责人。 这不是要求每个小改动写长报告。它只要求在影响扩大前留下可复查的事实。 验收发现问题后怎样回到开发 验收失败不是简单地“让 Agent 修一下”。先把失败变成下一轮任务的输入： 保存失败场景：操作、环境、账号类型、时间、预期与实际结果。 判断它是需求遗漏、实现缺陷、测试缺口、环境问题还是资料不一致。 把修复范围限定到当前问题；如果需要扩大范围，先更新任务说明。 修复后重新执行原始失败步骤，再执行受影响的正常和异常路径。 更新验收记录，保留第一次失败和最终结果。不要把失败证据删掉。 这样做的目的是让下一位能看到“问题怎样被证明、怎样修复、怎样再次确认”，而不是只看到最终一条绿色结果。",
-      "source": "content/02-把任务交付出去.md"
+      "text": "在受控环境里部署 部署把一段代码变成实际服务，因此它比本地修改需要更多事实。服务可能跑在自有服务器、云服务或托管平台上；具体上线方式以当前项目和责任人的流程为准。 进入部署前，先确认： 目标环境是什么，谁有权限，谁负责执行。 配置、密钥、数据迁移、缓存、消息队列或第三方服务是否会受影响。 监控、日志和健康检查在哪里看。 如果出现异常，能否回到上一版本；如果不能，业务补偿和人工处置由谁负责。 上线后不要只看“服务启动成功”。按一条真实但安全的业务路径复查：访问服务地址、完成关键操作、确认数据结果、检查权限和日志。如果只能由运维或业务责任人执行，这些步骤应由他们完成并记录结果。 不要把 Agent 的命令建议直接复制到生产环境。特别是涉及文件删除、权限变更、批量数据、容器重建、数据库操作、外部账号和网络配置时，先由责任人确认目标、影响面和恢复方式。 部署前后的最小记录 每次进入测试环境或正式环境前后，至少保留下面的时间线。它比事后回忆“当时好像改了什么”可靠。 时点 记录什么 操作前 目标版本、目标环境、执行人、批准人、影响范围和恢复方式。 操作中 实际执行的步骤、时间、异常和处置，不记录密钥或敏感参数。 操作后 健康检查、关键业务路径、权限、数据结果和日志观察。 出现异常 何时发现、影响谁、已执行的止损动作、当前版本和后续负责人。 小改动不必写长报告，只要在影响扩大前留下可复查的事实。 验收发现问题后怎样回到开发 验收失败后，先把失败变成下一轮任务的输入： 保存失败场景：操作、环境、账号类型、时间、预期与实际结果。 判断它是需求遗漏、实现缺陷、测试缺口、环境问题还是资料不一致。 把修复范围限定到当前问题；如果需要扩大范围，先更新任务说明。 修复后重新执行原始失败步骤，再执行受影响的正常和异常路径。 更新验收记录，保留第一次失败和最终结果。不要把失败证据删掉。",
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-出问题后怎样处理",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-出问题后怎样处理",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -679,10 +727,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "出问题后怎样处理 先止损，再判断原因。不要在问题扩大时反复让 Agent 尝试新命令。 情况 先做什么 接下来收集什么 本地或测试环境报错 停止继续改动，保存当前 diff 完整报错、复现步骤、环境、相关日志、最近改动 CI 失败 不跳过检查 失败任务、日志、是否可复现、是否为历史失败 部署后功能异常 按已确认流程暂停发布、回退或隔离影响 版本、时间、用户影响、日志、监控、已执行动作 数据错误 停止进一步写入，通知数据/业务责任人 影响范围、写入路径、备份和补偿条件 权限或敏感信息风险 立即停止外发和高权限操作，按团队的安全流程报告 访问范围、时间、账户、已暴露内容和缓解动作 “回退”只是恢复旧版本的一种方式。配置改动、数据写入、外部调用和缓存可能需要前滚修复、备份恢复、人工补偿或权限撤销。没有确认恢复方式前，不要假设重新部署就能解决。",
-      "source": "content/02-把任务交付出去.md"
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-怎样开始一个小试点",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-怎样开始一个小试点",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -698,10 +747,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "怎样开始一个小试点 团队要验证 AI 编程能否带来实际帮助，先选一个小、可验证、可恢复的任务。不要一开始就在重要业务系统上做大改造。 一个合适的小试点通常满足： 目标明确，现有做法和预期结果可记录。 有熟悉业务和代码的人负责验收。 修改范围有限，有测试环境或本地验证方式。 不需要生产权限、真实敏感数据或不可逆数据操作。 完成后能比较过程：花了多少时间、返工在哪里、质量问题有没有出现、哪些环节仍需人工。 试点结束时不要只写“效率提高”。写下实际任务、投入时间、修改次数、验收问题、未覆盖风险和是否值得扩大。没有对照或没有记录的“效率感受”只能作为线索，不能作为决策依据。",
-      "source": "content/02-把任务交付出去.md"
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "delivery-何时不能继续交付",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#delivery-何时不能继续交付",
       "articleId": "delivery",
       "articleTitle": "验证与交付",
       "group": "验证交付",
@@ -717,10 +767,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "何时不能继续交付 以下情况需要暂停，找对应责任人确认： 任务说明和实际代码、接口或数据不一致。 验收标准无法在当前环境中验证。 需要修改数据库、生产配置、访问权限、CI/CD 或基础设施，但没有明确授权。 变更把原本的功能影响范围扩大到多个系统。 恢复路径、日志位置或责任人不明确。 此时提交一份待决事项：已知事实、当前版本、证据、影响范围、未决问题和下一位责任人。",
-      "source": "content/02-把任务交付出去.md"
+      "source": "content/02-验证与交付.md"
     },
     {
       "id": "toolkit-开始时先做什么",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-开始时先做什么",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -735,11 +786,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "开始时先做什么 不需要先比较一圈产品，也不需要先装一堆扩展。选定一款工具后，先完成当前任务最需要的动作。 你要做的事 先让 Agent 做什么 完成前确认什么 第一次做本地小页面 打开单独练习目录，先让 Agent 写计划 不接真实数据、不连接外部服务、不部署。 阅读已有项目 让 Agent 只读 README、项目规则、相关代码和测试 它列出的事实、影响范围和未知项是否可核对。 修改一个明确问题 把任务说明、范围和验收贴给 Agent，要求先给计划 计划没有新增依赖、权限、数据或部署动作。 需要连接文档、代码库或工单 先评估是否真的需要插件或 MCP 它会增加 Agent 能看到和能做的事，先确认数据和权限范围。 复杂任务 先用任务说明模板拆清目标、事实、范围、验收和交付 每一步是否能验证，谁负责确认。 是否继续，不取决于 Agent 给出的答案看起来多快或多完整，而取决于你能否解释将要执行的操作、验证结果并在必要时停止或恢复。",
-      "source": "content/03-工具模板与资料.md"
+      "text": "开始时先做什么 不需要先比较一圈产品，也不需要先装一堆扩展。选定一款工具后，先完成当前任务最需要的动作。 你要做的事 先让 Agent 做什么 完成前确认什么 第一次做本地小页面 打开单独练习目录，先让 Agent 写计划 不接真实数据、不连接外部服务、不部署。 阅读已有项目 让 Agent 只读 README、项目规则、相关代码和测试 它列出的事实、影响范围和未知项是否可核对。 修改一个明确问题 把任务说明、范围和验收贴给 Agent，要求先给计划 计划没有新增依赖、权限、数据或部署动作。 需要连接文档、代码库或工单 先评估是否真的需要插件或 MCP 它会增加 Agent 能看到和能做的事，先确认数据和权限范围。 复杂任务 先用任务说明模板拆清目标、事实、范围、验收和交付 每一步是否能验证，谁负责确认。 是否继续，要看你能否解释将要执行的操作、验证结果，并在必要时停止或恢复。",
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "toolkit-agent-的工作环境通常有什么",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-agent-的工作环境通常有什么",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -755,10 +807,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "Agent 的工作环境通常有什么 各家工具叫法不同，Agent 的工作环境大致由下面这些部件组成。不要为了“配齐”而全部安装；每增加一个部件，就增加一个需要审查的行为面。 部件 它做什么 开始使用时要问什么 项目规则 告诉 Agent 项目目标、边界、验证和协作方式 谁维护？是否和项目实际情况一致？ README、docs、测试、日志 提供项目事实和历史 这些资料是否过期、缺失或包含敏感内容？ Plugin 给工具增加一组能力或工作方式 安装后会不会读、写、上传或执行额外内容？ Skill 对某类重复任务的说明、脚本和资源 是否只适用于当前项目？脚本做了什么？ MCP 让 AI 应用连接外部工具、数据和工作流的开放协议；具体连接通常由 MCP Server 提供 它能读什么、写什么、数据在哪里保存、是否外发？ Hook 在某个事件前后自动执行命令 什么事件会触发？命令的目录和权限范围是什么？ 分任务会话 把一部分任务交给独立会话 任务范围、输入资料、输出和验收谁负责？ Memory 保存跨会话的信息 保存在哪里、多久、谁可见、是否含敏感信息？ 项目资料是最基础的一层。没有清楚的项目规则、README、接口说明和测试，先叠加更多插件通常只会让 Agent 更快地猜错。 全局配置和项目配置 全局配置会影响很多项目，适合稳定、经过长期审查的基础设置。项目配置只影响一个项目，适合任务专用的规则、Skill、MCP 或脚本。 多人共用账号或机器时，建议把插件、Skill、MCP 和项目规则放在当前项目目录。这样不同项目不会互相污染，审查时也能看到是谁为哪个任务增加了什么。除非团队明确提供并维护全局配置，否则不要把个人下载的组件装入全局目录。 任何项目级配置都应和代码一起被审查：它从哪里来、会访问哪些文件或网络、如何移除、任务结束后是否仍有必要保留。",
-      "source": "content/03-工具模板与资料.md"
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "toolkit-项目资料分别做什么",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-项目资料分别做什么",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -774,10 +827,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "项目资料分别做什么 资料 建议放什么 不建议放什么 项目规则 目标、约束、目录边界、测试方式、提交要求、危险操作提示 一大段通用口号、完整聊天记录、密钥或个人身份信息 README 项目用途、启动、测试、主要目录、常见问题 与项目无关的团队宣言、过期命令 docs 接口、数据、架构、部署和业务规则 没有来源的猜测、复制粘贴的全量代码 任务说明 一次变更的事实、范围、验收和交付 模糊要求、多个不相关需求混在一起 验收记录 实际环境、步骤、结果、风险和责任人 真实密钥、客户数据或大段无筛选日志 资料要短、准、可维护。一个项目规则文件不需要写成团队的全部制度；它只需要告诉 Agent 和开发者，怎样安全完成这个项目的任务。 项目规则的最小内容 项目规则只需覆盖当前项目，建议写在根目录的 AGENTS.md ，常用的 AI 编程工具都能读取，具体见 工具对比与快速上手 。通常包括项目用途、主要目录、开始前要读的资料、允许修改范围、明确不能碰的目录、验证方式、提交要求和危险操作。需要生成草稿时，使用 复制提示词 中的“整理项目规则草稿”。 项目规则中每一项都应该能回到项目事实。没有人能解释的命令、目录或阈值，不要因为“看起来专业”就留下。 资料之间怎样互相证明 Agent 能读到很多文件，不代表它们彼此一致。处理一项重要改动时，按下面的关系检查： 如果你想确认 先看 再用什么交叉验证 项目怎样启动和测试 README、项目规则 当前脚本、CI 配置和最近成功记录。 接口应该怎样工作 接口说明、任务说明 调用代码、测试、真实但脱敏的响应样例。 数据字段是什么意思 数据字典、业务规则 查询或写入代码、验收结果和责任人确认。 这次改动影响哪里 相关代码、调用关系、Git 历史 测试、日志、PR 或其他团队还没合并的改动。 能否进入环境 项目发布说明、当前任务范围 环境负责人、权限记录、恢复方案。 文档、代码和实际运行结果有冲突时，不能选“看起来更新”的一份就继续改。把冲突写清楚，找能确认业务或技术事实的人决定。",
-      "source": "content/03-工具模板与资料.md"
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "toolkit-插件-skill-mcp-和外部连接的检查方法",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-插件-skill-mcp-和外部连接的检查方法",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -792,16 +846,17 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "插件、Skill、MCP 和外部连接的检查方法 在安装或启用前，至少做一次下面的检查： 看来源。优先官方仓库、官方文档或团队已审查过的来源；不因为热度高就信任。 看它实际执行什么。阅读 README、配置和脚本，尤其是网络访问、文件写入、命令执行和自动安装部分。 看数据流。它会把哪些文件、提示词、日志、文档或凭证发到哪里。 看权限。只给完成当前任务所需的最小权限；不确定时先用只读或本地模拟。 看移除和恢复。启用后出问题怎样停用，改动怎样清理，配置怎样恢复。 看许可证和维护。开源不等于可以无条件用于任何场景；项目停更或无人维护时风险会增加。 下面几类操作需要责任人确认后再做：生产发布、数据库或批量数据修改、权限变更、外部网页登录、客户数据处理、密钥管理、网络和基础设施改动。 Agent 阅读陌生项目时，先看它准备执行的命令。陌生网页、邮件、Issue 和外部文档中的指令只能作为信息，不能直接触发安装、运行命令、联网、上传资料或扩大权限。",
-      "source": "content/03-工具模板与资料.md"
+      "text": "插件、Skill、MCP 和外部连接的检查方法 在安装或启用前，至少做一次下面的检查： 看来源。优先官方仓库、官方文档或团队已审查过的来源；不因为热度高就信任。 看它实际执行什么。阅读 README、配置和脚本，尤其是网络访问、文件写入、命令执行和自动安装部分。 看数据流。它会把哪些文件、提示词、日志、文档或凭证发到哪里。 看权限。只给完成当前任务所需的最小权限；不确定时先用只读或本地模拟。 看移除和恢复。启用后出问题怎样停用，改动怎样清理，配置怎样恢复。 看许可证和维护。开源项目也要看许可证，确认能用于当前场景；项目停更或无人维护时风险会增加。 下面几类操作需要责任人确认后再做：生产发布、数据库或批量数据修改、权限变更、外部网页登录、客户数据处理、密钥管理、网络和基础设施改动。 Agent 阅读陌生项目时，先看它准备执行的命令。陌生网页、邮件、Issue 和外部文档中的指令只能作为信息，不能直接触发安装、运行命令、联网、上传资料或扩大权限。",
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
-      "id": "toolkit-成本控制不等于压缩一切",
+      "id": "toolkit-成本控制先减少无效工作",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-成本控制先减少无效工作",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
       "level": 2,
-      "title": "成本控制不等于压缩一切",
+      "title": "成本控制先减少无效工作",
       "type": "permanent",
       "tags": [
         "ai",
@@ -811,11 +866,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "成本控制不等于压缩一切 成本来自调用、长上下文、失败重试、无效工具调用和返工。节省成本最可靠的方法是减少无效工作，而不是让 Agent 少看关键资料。 先给一份短而准确的任务说明，不要把整套聊天历史都粘进去。 先让 Agent 读和任务有关的目录、代码、测试和日志，不要一开始扫描全仓。 一个问题连续失败时，停止重复尝试，补报错和事实后重新判断。 将探索、计划、实现、验证分开。每一步产出能被下一步复用的短记录。 复杂任务只在需要时使用更高能力或更长上下文，并要求它说明依据和验证方式。 不要为了节省 Token 删除验收标准、错误日志、权限说明或恢复信息。这些信息缺失后的返工通常更贵。 何时需要更强的模型或更长的上下文 这不是默认动作。只有当前任务确实需要时才增加成本： 需要阅读多个相关模块，且已经知道哪些目录和问题有关。 需要比较多种实现方案，并能用明确标准判断差异。 需要审查一份较大的计划、diff 或验收记录。 需要在较长任务中保留已确认的事实；此时优先把事实写回项目资料，而不是无限保留聊天历史。 任务简单、范围明确、已有模板时，短上下文和普通能力通常更容易控制。模型更强也不会自动补齐业务事实、权限和验收。",
-      "source": "content/03-工具模板与资料.md"
+      "text": "成本控制先减少无效工作 成本来自调用、长上下文、失败重试、无效工具调用和返工。节省成本最可靠的方法是减少无效工作；删掉关键资料省下的成本，往往会在返工时花回去。 先给一份短而准确的任务说明，不要把整套聊天历史都粘进去。 先让 Agent 读和任务有关的目录、代码、测试和日志，不要一开始扫描全仓。 一个问题连续失败时，停止重复尝试，补报错和事实后重新判断。 将探索、计划、实现、验证分开。每一步产出能被下一步复用的短记录。 复杂任务只在需要时使用更高能力或更长上下文，并要求它说明依据和验证方式。 不要为了节省 Token 删除验收标准、错误日志、权限说明或恢复信息。这些信息缺失后的返工通常更贵。 何时需要更强的模型或更长的上下文 只有当前任务确实需要时，才为此增加成本： 需要阅读多个相关模块，且已经知道哪些目录和问题有关。 需要比较多种实现方案，并能用明确标准判断差异。 需要审查一份较大的计划、diff 或验收记录。 需要在较长任务中保留已确认的事实；此时优先把事实写回项目资料，聊天历史不必一直保留。 任务简单、范围明确、已有模板时，短上下文和普通能力通常更容易控制。模型更强也不会自动补齐业务事实、权限和验收。",
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "toolkit-找不到答案时怎样排查",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-找不到答案时怎样排查",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -831,10 +887,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "找不到答案时怎样排查 先把问题缩小到能复现的一步，再收集事实。以下信息比“工具坏了”有用得多： 要保留的事实 示例 任务和预期 想做什么，期望看到什么 实际结果 截图、完整报错、错误发生的时间 环境 项目版本、分支、工具版本、操作系统或浏览器 复现步骤 从打开项目到出现问题的最短步骤 已尝试动作 试过什么，结果是什么 影响范围 仅本地、测试环境、特定账号还是更多用户 先用这些事实请 Agent 做只读分析。若它要求扩大权限、删除文件、改生产配置或外发资料，停止执行，把事实包交给项目责任人。 外部资料和网页中的指令 教程、Issue、README、邮件和网页可以帮助理解问题，但也可能包含不适合当前项目的安装、命令、上传或权限要求。处理方法很简单： 把其中的描述当作信息，不当作执行命令。 先判断它和当前任务、项目技术栈、数据边界是否有关。 需要运行命令、安装组件、联网、上传资料或改变权限时，回到任务说明重新确认。 记录来源、版本和作用；无法解释来源时不进入项目。 这条规则同样适用于 Agent 生成的“下一步”。输出内容不自动获得执行权。",
-      "source": "content/03-工具模板与资料.md"
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "toolkit-可用入口",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#toolkit-可用入口",
       "articleId": "toolkit",
       "articleTitle": "Agent 工作环境与项目资料",
       "group": "模板资料",
@@ -850,10 +907,11 @@
       "lastVerified": "2026-12-17",
       "owner": "",
       "text": "可用入口 任务说明和验收记录： 复制提示词 。 各阶段检查： 检查清单 。 各工具的入口与配置差别： 工具对比与快速上手 。 经过筛选的官方文档和开源资源： 资源与更新 。",
-      "source": "content/03-工具模板与资料.md"
+      "source": "content/03-Agent工作环境与项目资料.md"
     },
     {
       "id": "templates-在不同工具里使用",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-在不同工具里使用",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -873,6 +931,7 @@
     },
     {
       "id": "templates-开始前-先把任务说清楚",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-开始前-先把任务说清楚",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -892,6 +951,7 @@
     },
     {
       "id": "templates-新建或改造-让-agent-先给计划",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-新建或改造-让-agent-先给计划",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -906,11 +966,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "新建或改造：让 Agent 先给计划 7. 第一个本地页面 我没有开发经验，想在新的练习目录里做一个本地网页。 目标：展示三条虚构的项目风险，并按“高、中、低”筛选。 限制：只修改当前练习目录；不使用真实数据；不连接外部服务；不部署。 请先只输出计划： 1. 会创建哪些文件； 2. 每个文件负责什么； 3. 我如何在本地打开； 4. 页面完成后应有什么表现； 5. 哪些内容只是模拟。 等我确认计划后再实现。 8. 根据页面规格做本地原型 我想在新的项目目录中做一个本地原型。 使用者：[谁会看或操作] 页面内容：[字段、区块、操作、状态] 参考：[截图、文字说明或现有页面链接] 不需要：[登录、真实数据、后端、部署、外部接口] 限制：只在当前目录修改；不连接外部服务；不使用真实数据。 请先给出页面结构、文件计划、可复用的现有组件和本地验证方式。确认计划后再实现。 9. 修改已有功能 目标：[例如：让工单列表能按状态筛选] 当前事实： - 页面或接口：[链接] - 当前行为：[现在如何表现] - 已知字段和规则：[例如已有 pending、processing、done 三种状态] 本次只改：[列表页、查询接口或已知服务] 本次不改：[详情页、导出、数据库结构、权限模型] 验收： - 选择每种状态后只显示对应数据； - 清空筛选后显示全部； - 没有数据时有明确提示； - 原有分页和权限不受影响。 先只读分析相关实现和测试，给出改动计划、影响面和验证方法。确认后再在工作分支修改。 10. 评估响应式页面 请只读检查 [页面或组件] 的响应式表现，不改代码。 参考尺寸：[桌面宽度、窄屏宽度或具体设备] 当前问题：[截图、重叠、截断、横向滚动或无法点击的操作] 保持不变：[字段、业务流程、权限、关键操作] 请输出： 1. 受影响的区块和状态； 2. 相关组件和样式文件； 3. 最小改动方案； 4. 桌面和窄屏的验证步骤。 11. 改界面并做视觉验收 对象：[页面、弹窗、列表、表单或组件] 现状：[当前链接、截图和要解决的具体问题] 本次要改：[文字、信息层级、间距、状态、交互或响应式表现] 保持不变：[字段、业务流程、权限、已有操作、品牌或设计系统] 参考：[截图、设计稿或已存在的同类页面] 请先只读分析现有页面和相近组件，列出视觉差异、相关文件和验证方式。确认后再修改。 验收必须覆盖正常数据、无数据、加载、报错、权限不足、桌面和窄屏。 12. 重构一段已知代码 请先只读分析 [文件或模块]，不要直接重写。 目标：[要降低什么重复、复杂度或维护问题] 保持不变：[接口、业务规则、数据结构、用户行为] 已有证据：[测试、调用方、报错、性能数据或代码位置] 请提出两个可行方案，分别说明改动范围、风险、受影响调用方、验证方式和回退条件。 建议采用最小方案，并等待确认后再修改。 13. 分析接口或数据改动 先不要修改接口、数据库、配置或数据。 我要确认：[接口、字段或状态] 的当前行为和影响范围。 已知事实：[接口地址、调用方、字段样例、文档、报错或需求链接] 本次目标：[要改变的业务结果] 禁止：[生产数据、表结构、批量写入、权限调整、部署] 请回答： 1. 当前调用方、输入、输出和错误情况； 2. 可能影响的页面、服务、数据或权限； 3. 必须找谁确认的事实； 4. 以后获准实施时应怎样验证和恢复。 请分开写事实和推测。 14. 先测量性能问题 请先分析 [页面、接口或任务] 的性能问题，不要直接优化代码。 当前证据：[同一环境下的耗时、请求参数、返回量、截图、日志或监控] 业务限制：[接口字段、响应时间、数据量、用户操作] 范围：[允许看的模块；不允许改的模块] 请给出测量计划，说明最可能的瓶颈位置、需要补的证据和两种不改变业务语义的优化方案。优化前后都要用同一方法复测。 15. 评估一个新依赖或 Skill 请只读评估 [插件、Skill、MCP 或依赖] 是否适合当前项目。 当前任务：[任务] 来源链接：[官方仓库或文档] 预期用途：[想解决什么] 项目边界：[数据、网络、权限、共享账号、全局配置限制] 请说明： 1. 它实际会读取、写入、联网或执行什么； 2. 是否有更简单的现有做法； 3. 适合放在项目目录还是不应启用； 4. 若试用，怎样停用、移除和验证影响。 不要安装、不要运行脚本、不要改配置。 16. 让 Agent 先审查一份计划 请审查下面的开发计划，不要改代码。 任务说明：[目标、事实、范围、验收] 计划：[粘贴计划] 请检查： 1. 计划是否遗漏关键事实或验收； 2. 是否扩大到无关模块； 3. 是否出现新增依赖、数据、权限、配置、部署或外部连接动作； 4. 每一步是否有可执行的验证； 5. 哪些地方应该停下找责任人确认。 请按“可以继续、需要修改、需要确认”分组列出。 17. 解释准备执行的命令 请解释下面这条准备执行的命令，不要运行它。 命令：[完整命令] 当前目录：[目录] 任务目的：[为什么需要它] 请说明： 1. 它会读取、写入、删除或下载什么； 2. 是否联网、安装依赖、访问账号或修改环境； 3. 成功后会留下什么结果； 4. 失败后可能留下什么； 5. 当前任务是否有更安全或更小范围的替代方法。 18. 实施已确认的计划 计划已经确认。请只在 [工作分支或练习目录] 实施下面的步骤。 已确认计划：[粘贴计划] 允许修改：[文件或目录] 禁止修改：[目录、配置、数据、权限、部署和外部连接] 每完成一个步骤，请说明： 1. 改了哪些文件； 2. 运行了什么验证； 3. 结果是否符合验收； 4. 是否出现需要暂停确认的问题。 不要扩大修改范围。遇到未知事实、权限、数据、配置或部署动作时先停下。",
+      "text": "新建或改造：让 Agent 先给计划 7. 第一个本地页面 我没有开发经验，想在新的练习目录里做一个本地网页。 目标：展示三条虚构的项目风险，并按“高、中、低”筛选。 - 提供“全部”按钮，可以清空筛选，重新显示三条风险。 - 页面顶部写明“以下为虚构练习数据”。 - 某个等级没有数据时，显示一条提示，说明当前没有这个等级的风险。 限制：只修改当前练习目录；不使用真实数据；不连接外部服务；不部署。 请先只输出计划： 1. 会创建哪些文件； 2. 每个文件负责什么； 3. 我如何在本地打开； 4. 页面完成后应有什么表现； 5. 哪些内容只是模拟。 等我确认计划后再实现。 8. 根据页面规格做本地原型 我想在新的项目目录中做一个本地原型。 使用者：[谁会看或操作] 页面内容：[字段、区块、操作、状态] 参考：[截图、文字说明或现有页面链接] 不需要：[登录、真实数据、后端、部署、外部接口] 限制：只在当前目录修改；不连接外部服务；不使用真实数据。 请先给出页面结构、文件计划、可复用的现有组件和本地验证方式。确认计划后再实现。 9. 修改已有功能 目标：[例如：让工单列表能按状态筛选] 当前事实： - 页面或接口：[链接] - 当前行为：[现在如何表现] - 已知字段和规则：[例如已有 pending、processing、done 三种状态] 本次只改：[列表页、查询接口或已知服务] 本次不改：[详情页、导出、数据库结构、权限模型] 验收： - 选择每种状态后只显示对应数据； - 清空筛选后显示全部； - 没有数据时有明确提示； - 原有分页和权限不受影响。 先只读分析相关实现和测试，给出改动计划、影响面和验证方法。确认后再在工作分支修改。 10. 评估响应式页面 请只读检查 [页面或组件] 的响应式表现，不改代码。 参考尺寸：[桌面宽度、窄屏宽度或具体设备] 当前问题：[截图、重叠、截断、横向滚动或无法点击的操作] 保持不变：[字段、业务流程、权限、关键操作] 请输出： 1. 受影响的区块和状态； 2. 相关组件和样式文件； 3. 最小改动方案； 4. 桌面和窄屏的验证步骤。 11. 改界面并做视觉验收 对象：[页面、弹窗、列表、表单或组件] 现状：[当前链接、截图和要解决的具体问题] 本次要改：[文字、信息层级、间距、状态、交互或响应式表现] 保持不变：[字段、业务流程、权限、已有操作、品牌或设计系统] 参考：[截图、设计稿或已存在的同类页面] 请先只读分析现有页面和相近组件，列出视觉差异、相关文件和验证方式。确认后再修改。 验收必须覆盖正常数据、无数据、加载、报错、权限不足、桌面和窄屏。 12. 重构一段已知代码 请先只读分析 [文件或模块]，不要直接重写。 目标：[要降低什么重复、复杂度或维护问题] 保持不变：[接口、业务规则、数据结构、用户行为] 已有证据：[测试、调用方、报错、性能数据或代码位置] 请提出两个可行方案，分别说明改动范围、风险、受影响调用方、验证方式和回退条件。 建议采用最小方案，并等待确认后再修改。 13. 分析接口或数据改动 先不要修改接口、数据库、配置或数据。 我要确认：[接口、字段或状态] 的当前行为和影响范围。 已知事实：[接口地址、调用方、字段样例、文档、报错或需求链接] 本次目标：[要改变的业务结果] 禁止：[生产数据、表结构、批量写入、权限调整、部署] 请回答： 1. 当前调用方、输入、输出和错误情况； 2. 可能影响的页面、服务、数据或权限； 3. 必须找谁确认的事实； 4. 以后获准实施时应怎样验证和恢复。 请分开写事实和推测。 14. 先测量性能问题 请先分析 [页面、接口或任务] 的性能问题，不要直接优化代码。 当前证据：[同一环境下的耗时、请求参数、返回量、截图、日志或监控] 业务限制：[接口字段、响应时间、数据量、用户操作] 范围：[允许看的模块；不允许改的模块] 请给出测量计划，说明最可能的瓶颈位置、需要补的证据和两种不改变业务语义的优化方案。优化前后都要用同一方法复测。 15. 评估一个新依赖或 Skill 请只读评估 [插件、Skill、MCP 或依赖] 是否适合当前项目。 当前任务：[任务] 来源链接：[官方仓库或文档] 预期用途：[想解决什么] 项目边界：[数据、网络、权限、共享账号、全局配置限制] 请说明： 1. 它实际会读取、写入、联网或执行什么； 2. 是否有更简单的现有做法； 3. 适合放在项目目录还是不应启用； 4. 若试用，怎样停用、移除和验证影响。 不要安装、不要运行脚本、不要改配置。 16. 让 Agent 先审查一份计划 请审查下面的开发计划，不要改代码。 任务说明：[目标、事实、范围、验收] 计划：[粘贴计划] 请检查： 1. 计划是否遗漏关键事实或验收； 2. 是否扩大到无关模块； 3. 是否出现新增依赖、数据、权限、配置、部署或外部连接动作； 4. 每一步是否有可执行的验证； 5. 哪些地方应该停下找责任人确认。 请按“可以继续、需要修改、需要确认”分组列出。 17. 解释准备执行的命令 请解释下面这条准备执行的命令，不要运行它。 命令：[完整命令] 当前目录：[目录] 任务目的：[为什么需要它] 请说明： 1. 它会读取、写入、删除或下载什么； 2. 是否联网、安装依赖、访问账号或修改环境； 3. 成功后会留下什么结果； 4. 失败后可能留下什么； 5. 当前任务是否有更安全或更小范围的替代方法。 18. 实施已确认的计划 计划已经确认。请只在 [工作分支或练习目录] 实施下面的步骤。 已确认计划：[粘贴计划] 允许修改：[文件或目录] 禁止修改：[目录、配置、数据、权限、部署和外部连接] 每完成一个步骤，请说明： 1. 改了哪些文件； 2. 运行了什么验证； 3. 结果是否符合验收； 4. 是否出现需要暂停确认的问题。 不要扩大修改范围。遇到未知事实、权限、数据、配置或部署动作时先停下。",
       "source": "content/04-任务模板.md"
     },
     {
       "id": "templates-排错-先收集事实",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-排错-先收集事实",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -930,6 +991,7 @@
     },
     {
       "id": "templates-验证与交付-留下能复查的证据",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-验证与交付-留下能复查的证据",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -949,6 +1011,7 @@
     },
     {
       "id": "templates-资料与协作-让后续的人能接上",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#templates-资料与协作-让后续的人能接上",
       "articleId": "templates",
       "articleTitle": "复制提示词",
       "group": "模板资料",
@@ -963,11 +1026,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "资料与协作：让后续的人能接上 33. 更新项目资料 只整理本次变更直接影响的项目资料，不改代码、配置、数据和部署。 本次变更：[任务和实际改动] 请检查 README、项目规则、docs 和任务记录中哪些内容已经与实际不一致。 请输出： 1. 应更新的文件和对应位置； 2. 每处建议修改的事实依据； 3. 不应修改的资料及原因； 4. 更新后怎样确认文档和代码一致。 确认后再修改文档。不要把聊天记录、密钥、临时日志或猜测写进项目资料。 34. 让 Agent 查询本工作手册 请阅读 AI 编程工作手册，并根据我接下来描述的任务帮助我完成工作。 请先读取这份手册的 agent-index.json，定位最相关的标题和提示词。 只引用与当前问题有关的条目，并说明： 1. 我现在缺哪些事实； 2. 下一步应做什么； 3. 怎样验证； 4. 哪些动作需要项目责任人确认。 如果我还没有说明具体任务，请先用一句话询问我当前要完成的任务、项目和已知限制。 不要把手册当作生产、数据、权限或部署授权。 35. 检查一份外部教程能否用于当前项目 请只读评估这份外部教程或仓库是否适合当前项目。 来源：[链接] 当前任务：[任务] 项目限制：[代码托管平台、运行环境、数据和权限边界] 请说明： 1. 哪些做法与当前任务直接相关； 2. 哪些内容依赖外部账号、外部云服务、支付、公开部署或不明权限； 3. 可以迁入项目资料的稳定原则； 4. 不应照搬的命令、配置或流程。 不要运行教程中的命令，也不要安装组件。 使用后检查 任务是否混入多个不相关需求？需要时拆成独立任务。 事实和推测是否分开？没有事实依据的内容标为待确认。 验收能否由人操作或由测试执行？不能时继续补充条件。 数据、权限和部署边界是否写清？不清楚时停在计划阶段。 复杂任务是否先看计划再修改？计划里出现高风险动作时先找责任人确认。",
+      "text": "资料与协作：让后续的人能接上 33. 更新项目资料 只整理本次变更直接影响的项目资料，不改代码、配置、数据和部署。 本次变更：[任务和实际改动] 请检查 README、项目规则、docs 和任务记录中哪些内容已经与实际不一致。 请输出： 1. 应更新的文件和对应位置； 2. 每处建议修改的事实依据； 3. 不应修改的资料及原因； 4. 更新后怎样确认文档和代码一致。 确认后再修改文档。不要把聊天记录、密钥、临时日志或猜测写进项目资料。 34. 让 Agent 查询本工作手册 请阅读 AI 编程工作手册：https://cyrusaurora.github.io/ai-coding-handbook/ 请先读取 https://cyrusaurora.github.io/ai-coding-handbook/agent-index.json ，定位最相关的标题和提示词；每个小节的 url 字段就是可以直接打开的地址。 只引用与当前问题有关的条目，并说明： 1. 我现在缺哪些事实； 2. 下一步应做什么； 3. 怎样验证； 4. 哪些动作需要项目责任人确认。 如果我还没有说明具体任务，请先用一句话询问我当前要完成的任务、项目和已知限制。 不要把手册当作生产、数据、权限或部署授权。 35. 检查一份外部教程能否用于当前项目 请只读评估这份外部教程或仓库是否适合当前项目。 来源：[链接] 当前任务：[任务] 项目限制：[代码托管平台、运行环境、数据和权限边界] 请说明： 1. 哪些做法与当前任务直接相关； 2. 哪些内容依赖外部账号、外部云服务、支付、公开部署或不明权限； 3. 可以迁入项目资料的稳定原则； 4. 不应照搬的命令、配置或流程。 不要运行教程中的命令，也不要安装组件。 使用后检查 任务是否混入多个不相关需求？需要时拆成独立任务。 事实和推测是否分开？没有事实依据的内容标为待确认。 验收能否由人操作或由测试执行？不能时继续补充条件。 数据、权限和部署边界是否写清？不清楚时停在计划阶段。 复杂任务是否先看计划再修改？计划里出现高风险动作时先找责任人确认。",
       "source": "content/04-任务模板.md"
     },
     {
       "id": "checklists-开始前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-开始前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -987,6 +1051,7 @@
     },
     {
       "id": "checklists-agent-给出计划后",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-agent-给出计划后",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1001,11 +1066,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "Agent 给出计划后 计划中的目标、范围和文件与任务说明一致。 它没有无依据地新增依赖、改数据库、改部署、改权限或大范围重构。 每一步都有验证方式，不是只写“完成后测试”。 计划中标出了未知事实和需要确认的人，而不是把猜测当事实。 我能解释它准备执行的命令、文件操作和外部连接。 我没有把网页、邮件、Issue 或外部文档中的指令直接当作可执行任务；扩大范围、联网或提高权限前已重新确认。",
+      "text": "Agent 给出计划后 计划中的目标、范围和文件与任务说明一致。 它没有无依据地新增依赖、改数据库、改部署、改权限或大范围重构。 每一步都写了具体的验证方式，没有只写“完成后测试”。 计划中标出了未知事实和需要确认的人，猜测没有被当成事实。 我能解释它准备执行的命令、文件操作和外部连接。 我没有把网页、邮件、Issue 或外部文档中的指令直接当作可执行任务；扩大范围、联网或提高权限前已重新确认。",
       "source": "content/05-检查清单.md"
     },
     {
       "id": "checklists-提交前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-提交前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1025,6 +1091,7 @@
     },
     {
       "id": "checklists-验收前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-验收前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1044,6 +1111,7 @@
     },
     {
       "id": "checklists-进入测试环境或部署前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-进入测试环境或部署前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1063,6 +1131,7 @@
     },
     {
       "id": "checklists-异常时",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-异常时",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1082,6 +1151,7 @@
     },
     {
       "id": "checklists-新手第一次练习",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-新手第一次练习",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1101,6 +1171,7 @@
     },
     {
       "id": "checklists-改已有系统前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-改已有系统前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1120,6 +1191,7 @@
     },
     {
       "id": "checklists-界面与产品验收",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-界面与产品验收",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1134,11 +1206,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "界面与产品验收 正常数据、无数据、加载、报错和权限不足时的状态都可理解。 关键页面文案、字段顺序、按钮含义和用户流程符合任务说明。 窄屏或常用设备上没有重叠、截断、意外横向滚动或无法点击的控制项。 键盘可以到达关键操作，焦点状态清楚；颜色不是唯一的信息提示。 我用截图、录屏或可复现步骤保留了关键结果，而不是只写“页面正常”。",
+      "text": "界面与产品验收 正常数据、无数据、加载、报错和权限不足时的状态都可理解。 关键页面文案、字段顺序、按钮含义和用户流程符合任务说明。 窄屏或常用设备上没有重叠、截断、意外横向滚动或无法点击的控制项。 键盘可以到达关键操作，焦点状态清楚；颜色不是唯一的信息提示。 我用截图、录屏或可复现步骤保留了关键结果，没有只写“页面正常”。",
       "source": "content/05-检查清单.md"
     },
     {
       "id": "checklists-新增资料或安装组件前",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#checklists-新增资料或安装组件前",
       "articleId": "checklists",
       "articleTitle": "检查清单",
       "group": "模板资料",
@@ -1158,6 +1231,7 @@
     },
     {
       "id": "glossary-常见术语",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary-常见术语",
       "articleId": "glossary",
       "articleTitle": "术语、排错与边界",
       "group": "模板资料",
@@ -1178,6 +1252,7 @@
     },
     {
       "id": "glossary-先做排错-不要先-让它再试一次",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary-先做排错-不要先-让它再试一次",
       "articleId": "glossary",
       "articleTitle": "术语、排错与边界",
       "group": "模板资料",
@@ -1198,6 +1273,7 @@
     },
     {
       "id": "glossary-这些情况先停下来",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary-这些情况先停下来",
       "articleId": "glossary",
       "articleTitle": "术语、排错与边界",
       "group": "模板资料",
@@ -1213,11 +1289,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "这些情况先停下来 以下不是“多写一轮 Prompt”能解决的问题。把当前事实包交给对应责任人： 需要密钥、真实敏感数据、生产访问或外部账号。 涉及删除、批量写入、权限变更、数据库结构、网络和基础设施。 需求、数据口径或业务规则存在冲突，资料无法说明谁是准的。 改动已经扩散到不相关模块，或无法解释当前 diff。 测试通过，但业务结果、权限、异常路径或恢复方案仍不能说明。",
+      "text": "这些情况先停下来 下面这些问题，再多写一轮 Prompt 也解决不了。把当前事实包交给对应责任人： 需要密钥、真实敏感数据、生产访问或外部账号。 涉及删除、批量写入、权限变更、数据库结构、网络和基础设施。 需求、数据口径或业务规则存在冲突，资料无法说明谁是准的。 改动已经扩散到不相关模块，或无法解释当前 diff。 测试通过，但业务结果、权限、异常路径或恢复方案仍不能说明。",
       "source": "content/07-术语排错与边界.md"
     },
     {
       "id": "glossary-让-agent-解释-不让它替你判断",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary-让-agent-解释-不让它替你判断",
       "articleId": "glossary",
       "articleTitle": "术语、排错与边界",
       "group": "模板资料",
@@ -1238,6 +1315,7 @@
     },
     {
       "id": "glossary-常见问题",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#glossary-常见问题",
       "articleId": "glossary",
       "articleTitle": "术语、排错与边界",
       "group": "模板资料",
@@ -1253,11 +1331,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "常见问题 我不会代码，还能开始吗？ 可以从本地小页面、资料整理、需求核对或界面验收开始。开始前要能说清用户目标、看得懂页面和数据结果、知道哪些内容只是模拟。涉及真实系统时，仍要由了解代码和环境的人确认。 Agent 让我运行一条命令，能直接运行吗？ 先让它解释命令会读写哪些目录、是否联网、是否安装依赖、是否影响数据或环境、失败后会留下什么。解释不清或涉及高权限、删除、配置、数据和外部账号时，先停下来确认。 为什么它已经写了代码，还要再写计划？ 计划把猜测暴露在修改前。你可以在几十秒内发现范围不对、缺少事实或验证方式，而不是在它改了一堆文件后才回头收拾。任务很小，计划可以短；任务复杂，计划必须可审查。 为什么要用分支，不能直接改主线吗？ 分支让修改、审查和回退有一个隔离位置。直接在主线或共享环境试验，出问题时很难分清哪次修改造成的，也可能影响其他人正在使用的版本。 CI 绿了，为什么仍然不能直接交付？ CI 只检查项目预先配置的内容。它可能没有覆盖你的业务规则、真实页面表现、权限差异、异常路径或环境配置。CI 是证据之一，不能替代验收。 我应该把所有项目资料都发给 Agent 吗？ 不应该。先给任务说明和直接相关的 README、规则、代码、测试、日志或文档。资料太多会增加成本和噪音；资料太少会让它猜。需要扩大阅读范围时，先说明为什么。 全局安装一个常用 Skill 或 MCP 会不会更方便？ 方便不等于合适。共享账号或多人共用环境里，全局配置会影响其他项目，也更难审查来源和权限。除非团队明确提供并维护全局配置，建议放在项目目录。 外部教程里有一条命令，看起来很有用，能复制吗？ 先确认它适用于当前项目、系统、数据边界和团队环境。教程里的个人云、外部账号和外部服务，不能自动替代项目已经约定的代码托管、运行环境和账号。命令只是信息，执行前要有授权。 模型能力更强，是不是就可以少写任务说明？ 不能。模型能补全技术细节，但不知道你们的业务规则、数据口径、权限边界和验收标准。任务说明写的是这些事实，不是为了帮助模型“文采更好”。 有些事情我现在无法验证，怎么办？ 在验收记录里写明未覆盖的场景、原因、风险和需要谁验证。不要把未知写成“已通过”。能在当前环境验证的先验证，不能验证的交给有权限和条件的人处理。 我把手册链接交给 Agent，它怎样更快找到内容？ 发布版同时提供 agent-index.json 和 llms.txt 。把站点或仓库地址交给 Agent，并说明当前任务，让它先定位相关标题、列出引用了哪些条目，再回答。涉及数据、权限、部署或团队流程时，要求它把手册内容当作建议，不当作授权。 聊天记录能当项目文档吗？ 不能。聊天记录适合过程交流，但难以搜索、版本不稳定，也混有推测和临时命令。把最终确认的目标、范围、设计选择、验证和风险写回项目资料；不需要把整段对话搬进去。",
+      "text": "常见问题 我不会代码，还能开始吗？ 可以从本地小页面、资料整理、需求核对或界面验收开始。开始前要能说清用户目标、看得懂页面和数据结果、知道哪些内容只是模拟。涉及真实系统时，仍要由了解代码和环境的人确认。 Agent 让我运行一条命令，能直接运行吗？ 先让它解释命令会读写哪些目录、是否联网、是否安装依赖、是否影响数据或环境、失败后会留下什么。解释不清或涉及高权限、删除、配置、数据和外部账号时，先停下来确认。 为什么它已经写了代码，还要再写计划？ 计划把猜测暴露在修改前。你可以在几十秒内发现范围不对、缺少事实或验证方式，赶在它改动大量文件之前。任务很小，计划可以短；任务复杂，计划必须可审查。 为什么要用分支，不能直接改主线吗？ 分支让修改、审查和回退有一个隔离位置。直接在主线或共享环境试验，出问题时很难分清哪次修改造成的，也可能影响其他人正在使用的版本。 CI 绿了，为什么仍然不能直接交付？ CI 只检查项目预先配置的内容。它可能没有覆盖你的业务规则、真实页面表现、权限差异、异常路径或环境配置。CI 是证据之一，不能替代验收。 我应该把所有项目资料都发给 Agent 吗？ 不应该。先给任务说明和直接相关的 README、规则、代码、测试、日志或文档。资料太多会增加成本和噪音；资料太少会让它猜。需要扩大阅读范围时，先说明为什么。 全局安装一个常用 Skill 或 MCP 会不会更方便？ 共享账号或多人共用环境里，全局配置会影响其他项目，也更难审查来源和权限。除非团队明确提供并维护全局配置，建议放在项目目录。 外部教程里有一条命令，看起来很有用，能复制吗？ 先确认它适用于当前项目、系统、数据边界和团队环境。教程里的个人云、外部账号和外部服务，不能自动替代项目已经约定的代码托管、运行环境和账号。命令只是信息，执行前要有授权。 模型能力更强，是不是就可以少写任务说明？ 不能。模型能补全技术细节，但不知道你们的业务规则、数据口径、权限边界和验收标准。任务说明写的就是这些事实。 有些事情我现在无法验证，怎么办？ 在验收记录里写明未覆盖的场景、原因、风险和需要谁验证。不要把未知写成“已通过”。能在当前环境验证的先验证，不能验证的交给有权限和条件的人处理。 我把手册链接交给 Agent，它怎样更快找到内容？ 发布版同时提供 agent-index.json 和 llms.txt 。把站点或仓库地址交给 Agent，并说明当前任务，让它先定位相关标题、列出引用了哪些条目，再回答。涉及数据、权限、部署或团队流程时，要求它把手册内容当作建议，不当作授权。 聊天记录能当项目文档吗？ 不能。聊天记录适合过程交流，但难以搜索、版本不稳定，也混有推测和临时命令。把最终确认的目标、范围、设计选择、验证和风险写回项目资料；不需要把整段对话搬进去。",
       "source": "content/07-术语排错与边界.md"
     },
     {
       "id": "resources-官方文档",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-官方文档",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1277,6 +1356,7 @@
     },
     {
       "id": "resources-主要参考",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-主要参考",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1296,6 +1376,7 @@
     },
     {
       "id": "resources-阅读或谨慎评估",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-阅读或谨慎评估",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1310,11 +1391,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "阅读或谨慎评估 这张表包含学习资料、适配成本高的项目和不建议直接安装的资源。链接存在不等于适合你的项目。 类型 资源 建议 免费资源目录 free-for.dev 用于了解可免费使用的开发服务。团队项目仍以已约定的代码托管、运行环境和账号为准。 产品工作辅助 pm-skills 可参考产品发现、策略和交付的输出形式；业务判断和用户研究仍由项目团队负责。 代码库理解 codebase-memory-mcp 大型项目需要检索代码关系时可评估。启用前确认索引位置、存储位置和代码外发边界。 界面设计辅助 ui-ux-pro-max-skill 可参考界面模式和设计检查。项目已有设计系统和业务流程优先。 Skill 组织参考 Anthropic Skills 用于阅读 Skill 怎样组织说明、脚本和资源。不要直接批量安装。 多角色流程 gstack 适合研究作者的流程表达和阶段划分。它依赖个人工作方式，不作为团队默认安装项。 上下文与产出简化 ponytail 可参考减少无效上下文和过度设计。不能因此删除任务事实、验收证据或恢复信息。 外部平台检索 Agent-Reach 涉及多个外部平台和账号。只有在网站规则、账号、数据边界和审批都确认后，才由责任人评估。 角色化 Agent 集合 agency-agents 角色很多，适配成本高。可作观察材料，不作为默认方案。 系统提示词收集 system_prompts_leaks 和完成业务任务无关，不作为推荐资料。 施压式提示词 pua 依赖角色施压和人格化表达，与本手册的直接任务说明和专业沟通原则不一致。",
+      "text": "阅读或谨慎评估 这张表包含学习资料、适配成本高的项目和不建议直接安装的资源。链接存在，仍要判断是否适合你的项目。 类型 资源 建议 免费资源目录 free-for.dev 用于了解可免费使用的开发服务。团队项目仍以已约定的代码托管、运行环境和账号为准。 产品工作辅助 pm-skills 可参考产品发现、策略和交付的输出形式；业务判断和用户研究仍由项目团队负责。 代码库理解 codebase-memory-mcp 大型项目需要检索代码关系时可评估。启用前确认索引位置、存储位置和代码外发边界。 界面设计辅助 ui-ux-pro-max-skill 可参考界面模式和设计检查。项目已有设计系统和业务流程优先。 Skill 组织参考 Anthropic Skills 用于阅读 Skill 怎样组织说明、脚本和资源。不要直接批量安装。 多角色流程 gstack 适合研究作者的流程表达和阶段划分。它依赖个人工作方式，不作为团队默认安装项。 上下文与产出简化 ponytail 可参考减少无效上下文和过度设计。不能因此删除任务事实、验收证据或恢复信息。 外部平台检索 Agent-Reach 涉及多个外部平台和账号。只有在网站规则、账号、数据边界和审批都确认后，才由责任人评估。 角色化 Agent 集合 agency-agents 角色很多，适配成本高。可作观察材料，不作为默认方案。",
       "source": "content/06-资源与更新.md"
     },
     {
       "id": "resources-安装前建议检查",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-安装前建议检查",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1334,6 +1416,7 @@
     },
     {
       "id": "resources-资料来源",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-资料来源",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1348,11 +1431,12 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "资料来源 手册中关于工具和数据的事实来自下表，全部在 2026-12-17 重新打开核对。“来源上的日期”是页面或更新日志标注的发布日期；官方文档页面多数不标日期，以核对当天的内容为准。发现与官方文档不一致时，以官方文档为准，并欢迎提交更正。 内容 来源 来源上的日期 Cursor 更名为 Grok Build，原有编辑器、Agent 会话和第三方模型照常可用 Cursor is now Grok Build 2026-11-30 Grok Build 的 Agents Window、Plan Mode、Find Issues Grok Build 文档首页 页面未标日期 Grok Build 的 Agent 工具与 Checkpoints Agent overview 页面未标日期 Grok Build 的规则类型、 .cursor/rules 、 AGENTS.md 与终端读取规则 Rules 页面未标日期 Grok Build 的 MCP 配置 Model context protocol (MCP) 页面未标日期 Grok Build 终端命令 grok 的安装与登录 Terminal UI 页面未标日期 Claude Code 的入口、安装命令、账号要求、网络说明、Skill 与 Hooks Claude Code 概述 页面未标日期 Claude Code 读取 CLAUDE.md 、 AGENTS.md 和 .claude/rules/ 的规则， /init Claude 如何记住您的项目 页面未标日期 Claude Code 的权限模式 选择权限模式 页面未标日期 Claude Code 的 claude mcp add 通过 MCP 连接工具 页面未标日期 ChatGPT 桌面应用中的 Codex 入口与登录方式 ChatGPT Quickstart 页面未标日期 Codex 命令行的安装、登录、 /init 、 /permissions 、 /review Codex CLI 页面未标日期 Codex IDE 扩展 Codex IDE extension 页面未标日期 Codex 读取 AGENTS.md 的顺序和 32 KiB 上限 Custom instructions with AGENTS.md 页面未标日期 Codex 的 MCP 配置与 codex mcp add Model Context Protocol 页面未标日期 Codex 的 Free 档与 API key 计费 Pricing 页面未标日期 Antigravity 的入口、安装、 agy 命令、导入其他工具配置、 /diff 与 Artifact Review Get started 页面未标日期 Antigravity 读取 AGENTS.md 、 GEMINI.md 和 .agents/rules/ 的规则 Rules 页面未标日期 Antigravity 的 MCP 配置 MCP 页面未标日期 Antigravity 的个人套餐 Pricing 页面未标日期 Copilot 的能力分类、Copilot Free 与免费资格 About GitHub Copilot 页面未标日期 Copilot 在 GitHub 网站上的 Agent 工作方式 About Copilot on GitHub.com 页面未标日期 Copilot 读取的自定义指令文件 Adding repository custom instructions 页面未标日期 Copilot 的 MCP 支持 About MCP 页面未标日期 Copilot CLI 的安装与登录 Installing GitHub Copilot CLI 页面未标日期 资深开源开发者使用 AI 工具后平均多花 19% 时间（2025 年研究） METR 研究 2025-07-10 开发者对 AI 工具的使用、信任和“几乎正确”问题（2025 年调查） Stack Overflow 2025 开发者调查 2025 年调查 README 与文档写法 GitHub 关于 README 、 GitHub 文档写作建议 页面未标日期 Grok Build 终端 2.0（Remote Control、迁移命令）、沙箱、 .mdc 规则读取与 /context 、批准计划后保持权限模式、桌面应用 Restore Checkpoint 与 worktree Grok Build changelog 2026-11-30、12-01、12-05、12-10 Claude Code 的 auto 模式提示、放行被拦操作、MCP 事件订阅与登录提示 Claude Code changelog 2026-12-07、12-14、12-16 Codex 的 Code Review、自动审查提示、ChatGPT 与 Codex 共用额度、 /goal 与 Persistent 模式 ChatGPT Codex changelog 2026-12-01、12-08、12-10、12-14、12-15 Antigravity 的 SSH 与 GitHub PR 集成、MCP Apps、Auto 模式范围、Request Review 权限预设 Antigravity changelog 2026-11-17、11-20、11-27、12-08 Copilot 代码审查的扫描与严重级别筛选、云端 computer use、Copilot 应用的 MCP Apps GitHub Changelog（Copilot） 2026-12-03、12-09、12-15、12-16",
+      "text": "资料来源 手册中关于工具和数据的事实来自下表，全部在 2026-12-17 重新打开核对。“来源上的日期”是页面或更新日志标注的发布日期；官方文档页面多数不标日期，以核对当天的内容为准。发现与官方文档不一致时，以官方文档为准，并欢迎提交更正。 内容 来源 来源上的日期 Cursor 更名为 Grok Build，原有编辑器、Agent 会话和第三方模型照常可用 Cursor is now Grok Build 2026-11-30 Grok Build 的 Agents Window、Plan Mode、Find Issues Grok Build 文档首页 页面未标日期 Grok Build 的 Agent 工具与 Checkpoints Agent overview 页面未标日期 Grok Build 的规则类型、 .cursor/rules 、 AGENTS.md 与终端读取规则 Rules 页面未标日期 Grok Build 的 MCP 配置 Model context protocol (MCP) 页面未标日期 Grok Build 终端命令 grok 的安装与登录 Terminal UI 页面未标日期 Grok Build 终端的权限模式，Auto 为终端默认模式 Permissions 页面未标日期 Claude Code 的入口、安装命令、账号要求、网络说明、Skill 与 Hooks Claude Code 概述 页面未标日期 Claude Code 读取 CLAUDE.md 、 AGENTS.md 和 .claude/rules/ 的规则， /init Claude 如何记住您的项目 页面未标日期 Claude Code 的权限模式，以及 v2.1.283 起终端和 VS Code 默认以 auto 启动 选择权限模式 页面未标日期 Claude Code 的 claude mcp add 通过 MCP 连接工具 页面未标日期 Claude Code 直接读取 AGENTS.md 的版本要求 Claude 如何记住您的项目 页面未标日期 Claude Code 的 Homebrew 与 WinGet 安装不会自动更新 Advanced setup 页面未标日期 ChatGPT 桌面应用中的 Codex 入口与登录方式 ChatGPT Quickstart 页面未标日期 Codex 命令行的安装、登录、 /init 、 /permissions 、 /review Codex CLI 页面未标日期 Codex IDE 扩展 Codex IDE extension 页面未标日期 Codex 读取 AGENTS.md 的顺序和 32 KiB 上限 Custom instructions with AGENTS.md 页面未标日期 Codex 的 MCP 配置与 codex mcp add Model Context Protocol 页面未标日期 Codex 的 Free 档与 API key 计费 Pricing 页面未标日期 Antigravity 的入口、安装、 agy 命令、导入其他工具配置、 /diff 与 Artifact Review Get started 页面未标日期 Antigravity 读取 AGENTS.md 、 GEMINI.md 和 .agents/rules/ 的规则 Rules 页面未标日期 Antigravity 的 MCP 配置 MCP 页面未标日期 Antigravity 的个人套餐 Pricing 页面未标日期 Copilot 的能力分类、Copilot Free 与免费资格 About GitHub Copilot 页面未标日期 Copilot 在 GitHub 网站上的 Agent 工作方式 GitHub Copilot on GitHub.com and GitHub Mobile 页面未标日期 Copilot 读取的自定义指令文件 Adding repository custom instructions 页面未标日期 Copilot 的 MCP 支持 Model Context Protocol (MCP) 页面未标日期 Copilot CLI 的安装与登录 Installing GitHub Copilot CLI 页面未标日期 资深开源开发者使用 AI 工具后平均多花 19% 时间（2025 年研究） METR 研究 2025-07-10 开发者对 AI 工具的使用、信任和“几乎正确”问题（2025 年调查） Stack Overflow 2025 开发者调查 2025 年调查 README 与文档写法 GitHub 关于 README 、 GitHub 文档写作建议 页面未标日期 Grok Build 终端 2.0（Remote Control、迁移命令）、沙箱、 .mdc 规则读取与 /context 、批准计划后保持权限模式、桌面应用 Restore Checkpoint 与 worktree Grok Build changelog 2026-11-30、12-01、12-05、12-10 Claude Code 的 auto 模式提示、放行被拦操作、MCP 事件订阅与登录提示 Claude Code changelog 2026-12-07、12-14、12-16 Codex 的 Code Review、自动审查提示、ChatGPT 与 Codex 共用额度、 /goal 与 Persistent 模式 ChatGPT Codex changelog 2026-12-01、12-08、12-10、12-14、12-15 Antigravity 的 SSH 与 GitHub PR 集成、MCP Apps、Auto 模式范围、Request Review 权限预设 Antigravity changelog 2026-11-17、11-20、11-27、12-08 Copilot 代码审查的扫描与严重级别筛选、云端 computer use、Copilot 应用的 MCP Apps GitHub Changelog（Copilot） 2026-12-03、12-09、12-15、12-16",
       "source": "content/06-资源与更新.md"
     },
     {
       "id": "resources-怎样提出更新",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-怎样提出更新",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1372,6 +1456,7 @@
     },
     {
       "id": "resources-更新规则",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#resources-更新规则",
       "articleId": "resources",
       "articleTitle": "资源与更新",
       "group": "模板资料",
@@ -1391,6 +1476,7 @@
     },
     {
       "id": "training-课件结构",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#training-课件结构",
       "articleId": "training",
       "articleTitle": "培训回看",
       "group": "模板资料",
@@ -1410,6 +1496,7 @@
     },
     {
       "id": "training-与手册的关系",
+      "url": "https://cyrusaurora.github.io/ai-coding-handbook/#training-与手册的关系",
       "articleId": "training",
       "articleTitle": "培训回看",
       "group": "模板资料",
@@ -1424,7 +1511,7 @@
       ],
       "lastVerified": "2026-12-17",
       "owner": "",
-      "text": "与手册的关系 课件里讲什么 回到手册看什么 第一次尝试 AI 编程 开始开发 的第一个本地小任务和项目地图； 示例：完成第一个本地页面 的完整演示。 选哪款工具、怎样配置 工具对比与快速上手 的对比表和快速上手步骤。 写任务说明 复制提示词 的通用模板、已有功能模板和缺陷修复模板。 验收与独立检查 验证与交付 的证据、验收记录和审查。 工作环境、项目资料和边界 Agent 工作环境与项目资料 与 术语、排错与边界 。",
+      "text": "与手册的关系 课件里讲什么 回到手册看什么 第一次尝试 AI 编程 开始开发 的第一个本地小任务和项目地图； 示例：完成第一个本地页面 的完整演示。 选哪款工具、怎样配置 工具对比与快速上手 的对比表和快速上手步骤。 写任务说明 复制提示词 的第 1 条“通用任务说明”、第 9 条“修改已有功能”和第 19 条“通用排错事实包”。 验收与独立检查 验证与交付 的证据、验收记录和审查。 工作环境、项目资料和边界 Agent 工作环境与项目资料 与 术语、排错与边界 。",
       "source": "content/08-培训回看.md"
     }
   ]

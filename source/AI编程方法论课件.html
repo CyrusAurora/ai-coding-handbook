@@ -4,9 +4,6 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>AI 编程方法论 · AI 编程工作手册课件</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=Noto+Serif+SC:wght@300;400;500;600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
 
@@ -680,15 +677,15 @@
 <h1 class="cover-title">AI 编程方法论</h1>
 <p class="cover-deck">把一次需求变成可验证、可恢复的软件变更</p>
 <div class="cover-rule"></div>
-<div class="cover-grid"><div><p class="cover-label">培训目标</p><p class="cover-statement">让 AI 帮忙更快，也让交付过程更稳。</p></div><div class="cover-steps"><div class="cover-step"><b>01</b><span>选择合适的任务</span></div><div class="cover-step"><b>02</b><span>把要求说清楚</span></div><div class="cover-step"><b>03</b><span>查看独立证据</span></div><div class="cover-step"><b>04</b><span>决定能否继续</span></div></div></div>
+<div class="cover-grid"><div><p class="cover-label">培训目标</p><p class="cover-statement">选对任务、写清要求、看独立证据，再决定能否交付。</p></div><div class="cover-steps"><div class="cover-step"><b>01</b><span>选择合适的任务</span></div><div class="cover-step"><b>02</b><span>把要求说清楚</span></div><div class="cover-step"><b>03</b><span>查看独立证据</span></div><div class="cover-step"><b>04</b><span>决定能否继续</span></div></div></div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">这门课讲 AI 编程的方法，不讲某一款工具的按钮，也不要求没有开发经验的人当场学会写代码。
 
 听众可以来自产品、开发、测试、运维和管理岗位。先统一一张地图：软件由什么组成，一项需求怎样从本地文件变成线上服务，哪些环节可以交给 Agent，哪些判断必须由人来做。
 
 整场反复出现的一句话：先看证据，再决定能不能往前走。</aside></section>
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
-<h2 class="plain-title">AI 编程不只是写代码</h2>
-<p class="plain-subtitle">交付的单位，是一个可以验证、可以恢复的软件变更。</p>
+<h2 class="plain-title">交付的是可验证、可恢复的变更</h2>
+<p class="plain-subtitle">一次交付，是一项需求从提出到上线、并且可以验证和恢复的完整过程。</p>
 <div class="four-decisions"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">01</div><div class="card-title">先选任务</div><div class="card-text">目标清楚、容易验证、影响面可控，才适合交给 Agent。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">02</div><div class="card-title">写清要求</div><div class="card-text">把事实、范围、约束、验收、权限和交付物说清楚。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">03</div><div class="card-title">看独立证据</div><div class="card-text">不要只听 Agent 的总结，要看测试、对账、审查和运行结果。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">04</div><div class="card-title">作出决定</div><div class="card-text">证据足够才合并或部署；不够就退回、补证据或降低权限。</div></div></div><div class="plain-conclusion">生成代码只是中间步骤，能否交付取决于证据和责任。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">这一页是整门课的骨架，后面每一部分都对应其中一张卡片。
 
@@ -718,7 +715,7 @@
 第一次练习只需要走到“本地项目”。进入真实项目后，每一段都有对应的记录：分支、提交、PR、CI 结果、测试环境的验收记录、上线记录和监控。不要一开始就追求自动上线。</aside></section>
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">代码更快以后，重点变了</h2>
-<p class="plain-subtitle">写代码不再是唯一瓶颈；意图、事实、反馈、证据和人的判断更重要。</p>
+<p class="plain-subtitle">代码写得更快以后，决定能否交付的是目标、事实、反馈和证据。</p>
 <div class="shift-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">以前</div><div class="card-title">主要稀缺</div><div class="card-text">写代码、查资料、处理报错的时间。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">现在</div><div class="card-title">新的稀缺</div><div class="card-text">目标是否清楚，事实是否可靠，反馈是否及时，证据是否充分。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">一直存在</div><div class="card-title">不能省略</div><div class="card-text">权限、测试、审查、恢复和责任。</div></div></div><div class="plain-conclusion">生成速度提高以后，错误也会更快扩散；控制错误的能力必须同步提高。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">写代码变快以后，瓶颈转移到了别处：目标是否清楚，事实是否可靠，反馈是否及时，证据是否充分。
 
@@ -751,7 +748,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">怎样判断任务适不适合交给 Agent</h2>
 <p class="plain-subtitle">这些问题越清楚，越适合让 Agent 多做一些。点击任意一项可以突出讲解重点。</p>
-<div class="assessment-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 1</div><div class="card-title">目标清楚吗？</div><div class="card-text">结果能不能被观察和描述，而不是“做得高级一点”？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 2</div><div class="card-title">容易验证吗？</div><div class="card-text">错了能不能快速用测试、对账、截图或不变量发现？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 3</div><div class="card-title">可以恢复吗？</div><div class="card-text">能否撤销、回退、补偿，影响是否能被收敛？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 4</div><div class="card-title">影响面大吗？</div><div class="card-text">错误只影响分支和内部用户，还是会影响所有客户和订单？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 5</div><div class="card-title">需要什么权限？</div><div class="card-text">是否接触敏感数据、生产写权限、外网或密钥？</div></div></div><div class="plain-conclusion">任何一项不清楚，都先缩小范围，或者只做调查。</div>
+<div class="assessment-grid"><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 1</div><div class="card-title">目标清楚吗？</div><div class="card-text">结果能不能被观察和描述？避免只写“做得高级一点”。</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 2</div><div class="card-title">容易验证吗？</div><div class="card-text">错了能不能快速用测试、对账、截图或不变量发现？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 3</div><div class="card-title">可以恢复吗？</div><div class="card-text">能否撤销、回退、补偿，影响是否能被收敛？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 4</div><div class="card-title">影响面大吗？</div><div class="card-text">错误只影响分支和内部用户，还是会影响所有客户和订单？</div></div><div class="plain-card" data-reveal="" tabindex="0"><div class="card-label">问题 5</div><div class="card-title">需要什么权限？</div><div class="card-text">是否接触敏感数据、生产写权限、外网或密钥？</div></div></div><div class="plain-conclusion">任何一项不清楚，都先缩小范围，或者只做调查。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">拿到一个任务，先问这五个问题。目标清楚吗？容易验证吗？能恢复吗？影响面大吗？需要什么权限？
 
 可以请听众拿自己手上的一个真实需求逐项回答。任何一项答不上来，就先缩小范围，或者只让 Agent 做调查。</aside></section>
@@ -800,7 +797,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">第一个动作，先做一个本地小页面</h2>
 <p class="plain-subtitle">新手先完成一个可打开、可检查的本地结果，不接真实数据，也不急着部署。</p>
-<div class="beginner-case"><section class="case-prompt"><div class="case-label">可以直接交给 Agent 的第一句话</div><p>在当前项目中新建一个仅本地运行的「活动报名说明页」。</p><ul><li>展示活动主题、日期、报名说明和按钮；</li><li>不接真实账号、数据、外网、服务器或部署；</li><li>先给我实现计划，确认后再编码；</li><li>给出本地预览地址和自检结果。</li></ul></section><section class="case-steps"><div><b>1</b><span>新建项目目录</span><small>所有代码、文档和配置都放在这里。</small></div><div><b>2</b><span>用 AI 编程工具打开目录</span><small>让 Agent 在这个项目范围内工作。</small></div><div><b>3</b><span>先看计划</span><small>确认页面、文件和不做什么。</small></div><div><b>4</b><span>本地预览并验收</span><small>打开地址，按自己的标准逐项检查。</small></div></section></div><div class="plain-conclusion">第一版只追求「能打开、能看懂、能检查」；代码托管、CI、服务器和域名放到后续受控流程。</div>
+<div class="beginner-case"><section class="case-prompt"><div class="case-label">可以直接交给 Agent 的第一句话</div><p>在一个新建的空练习目录里，做一个仅本地运行的「项目风险清单」。</p><ul><li>展示三条虚构的项目风险，可以按“高、中、低”筛选；</li><li>不接真实账号、数据、外网、服务器或部署；</li><li>先给我实现计划，确认后再编码；</li><li>给出本地预览地址和自检结果。</li></ul></section><section class="case-steps"><div><b>1</b><span>新建空练习目录</span><small>所有代码、文档和配置都放在这里。</small></div><div><b>2</b><span>用 AI 编程工具打开目录</span><small>让 Agent 在这个项目范围内工作。</small></div><div><b>3</b><span>先看计划</span><small>确认页面、文件和不做什么。</small></div><div><b>4</b><span>本地预览并验收</span><small>打开地址，按自己的标准逐项检查。</small></div></section></div><div class="plain-conclusion">第一版只追求「能打开、能看懂、能检查」；代码托管、CI、服务器和域名放到后续受控流程。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">第一个练习：做一个只在本地运行的小页面，用假数据，不部署。
 
 第二步的“用 AI 编程工具打开目录”，五款工具都可以，具体入口看手册的“工具对比与快速上手”。重点是先看计划，再让它写代码，最后自己打开页面逐项检查。</aside></section>
@@ -810,7 +807,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">“做对了”有两层意思</h2>
 <p class="plain-subtitle">检查实现是否符合约定，和确认它是否解决了用户问题，是两件事。</p>
-<div class="verify-validate"><div class="vv-card"><div class="vv-tag">实现检查</div><h3>是否按约定实现？</h3><p>单元测试、集成测试、类型检查、静态扫描、契约测试、diff 审查。</p><div class="vv-quote">证明“代码按要求工作”</div></div><div class="vv-arrow">+</div><div class="vv-card"><div class="vv-tag">问题确认</div><h3>是否解决了用户问题？</h3><p>用户场景演练、UAT、预发布、灰度、真实环境监控和业务指标。</p><div class="vv-quote">证明“这件事值得交付”</div></div></div><div class="plain-conclusion">测试全绿，不等于真实用户一定能完成任务。</div>
+<div class="verify-validate"><div class="vv-card"><div class="vv-tag">实现检查</div><h3>是否按约定实现？</h3><p>单元测试、集成测试、类型检查、静态扫描、契约测试、diff 审查。</p><div class="vv-quote">证明“代码按要求工作”</div></div><div class="vv-arrow">+</div><div class="vv-card"><div class="vv-tag">问题确认</div><h3>是否解决了用户问题？</h3><p>用户场景演练、UAT、预发布、灰度、真实环境监控和业务指标。</p><div class="vv-quote">证明“这件事值得交付”</div></div></div><div class="plain-conclusion">测试全绿时，仍要确认真实用户能完成任务。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">“做对了”有两层意思。实现检查回答“是否按约定实现”，靠测试、类型检查、扫描和 diff 审查；问题确认回答“是否解决了用户的问题”，靠用户场景演练、验收、灰度和业务指标。
 
 测试全部通过，不代表用户一定能完成任务。</aside></section>
@@ -830,15 +827,15 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 独立检查的意思是换一套正确性标准：预先存在的测试、业务对账、权限负向用例、另一个人的审查或用户验收。只换一个模型或一个会话，不算独立验证。</aside></section>
 <section class="slide dark" data-theme="dark"><div class="frame plain-frame">
 <h2 class="plain-title">最难发现的是“看起来没问题”</h2>
-<p class="plain-subtitle">Stack Overflow 2025 年开发者调查：数字反映开发者的感受，不是准确率或生产率实验。</p>
-<div class="stat-strip"><div><b>84%</b><span>正在使用或计划使用 AI 工具</span></div><div><b>33%</b><span>信任 AI 输出</span></div><div><b>46%</b><span>不信任 AI 输出</span></div><div><b>66%</b><span>遇到过“几乎正确”</span></div></div><div class="almost"><div class="almost-mark">≈</div><div><h3>几乎正确</h3><p>代码能运行，解释也合理，但边界、权限或业务规则有一个细节错了。它比编译失败更需要主动验证。</p></div></div>
+<p class="plain-subtitle">Stack Overflow 2025 年开发者调查：数字反映开发者的感受，属于主观调查。</p>
+<div class="stat-strip"><div><b>84%</b><span>正在使用或计划使用 AI 工具</span></div><div><b>33%</b><span>信任 AI 输出</span></div><div><b>46%</b><span>不信任 AI 输出</span></div><div><b>66%</b><span>认为最大困扰是“几乎正确”</span></div></div><div class="almost"><div class="almost-mark">≈</div><div><h3>几乎正确</h3><p>代码能运行，解释也合理，但边界、权限或业务规则有一个细节错了。它比编译失败更需要主动验证。</p></div></div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">这组数字来自 Stack Overflow 2025 年开发者调查：84% 的受访者正在使用或计划使用 AI 工具；33% 信任 AI 输出的准确性，46% 不信任；66% 认为最大的困扰是答案“几乎正确，但不完全对”。
 
-它们反映的是开发者的感受，不是准确率实验。“几乎正确”最难发现：代码能运行，解释也说得通，只是某个边界、权限或业务规则错了一处。</aside></section>
+它们反映的是开发者的主观感受。“几乎正确”最难发现：代码能运行，解释也说得通，只是某个边界、权限或业务规则错了一处。</aside></section>
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">验收记录要留下什么</h2>
 <p class="plain-subtitle">不要写“已经测试通过”就结束；把别人复查所需的事实留下来。</p>
-<div class="evidence-record"><div><b>版本</b><span>Commit、Merge Request、制品哈希和基线</span></div><div><b>环境</b><span>运行环境、依赖版本、配置快照</span></div><div><b>命令</b><span>实际执行的构建、测试和扫描命令及退出码</span></div><div><b>结果</b><span>成功、边界、失败用例和必要回归报告</span></div><div><b>风险</b><span>未覆盖场景、残余风险和监控指标</span></div><div><b>决定</b><span>谁审查、谁批准、通过还是退回</span></div><div><b>恢复</b><span>回退、前滚、备份恢复、补偿或人工处置方式</span></div></div>
+<div class="evidence-record"><div><b>版本</b><span>Commit、PR、制品哈希和基线</span></div><div><b>环境</b><span>运行环境、依赖版本、配置快照</span></div><div><b>命令</b><span>实际执行的构建、测试和扫描命令及退出码</span></div><div><b>结果</b><span>成功、边界、失败用例和必要回归报告</span></div><div><b>风险</b><span>未覆盖场景、残余风险和监控指标</span></div><div><b>决定</b><span>谁审查、谁批准、通过还是退回</span></div><div><b>恢复</b><span>回退、前滚、备份恢复、补偿或人工处置方式</span></div></div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">验收记录留给之后复查的人。至少写清：版本、环境、实际执行的命令、结果、未覆盖的风险、谁做的决定、出问题怎样恢复。
 
 只写“已经测试通过”的记录，没有复查价值。</aside></section>
@@ -851,7 +848,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 规则文件、插件、MCP 和子 Agent 能加强这些能力，但不能代替它们。</aside></section>
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
 <h2 class="plain-title">工具连接越多，控制越要清楚</h2>
-<p class="plain-subtitle">MCP 是连接外部工具和数据的一种协议；连接能力不等于可以无限开放权限。</p>
+<p class="plain-subtitle">MCP 是连接外部工具和数据的一种协议；连接的工具越多，越要限定它能访问的范围和权限。</p>
 <div class="mcp-layout"><div class="mcp-rings"><div class="ring ring-1">工具</div><div class="ring ring-2">数据</div><div class="ring ring-3">动作</div><div class="ring-core">Agent</div></div><div class="mcp-rules"><div><b>1</b><span>不可信输入不能直接驱动高权限动作。</span></div><div><b>2</b><span>敏感数据和外部通信不要默认同时开放。</span></div><div><b>3</b><span>有副作用的动作必须最小权限、留痕、审批。</span></div></div></div><div class="mcp-foot">按任务临时授权；任务结束回收凭据和工作区。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">MCP 让 Agent 连接外部工具和数据。连接越多，越要讲清楚三条：不可信的输入不能直接驱动高权限动作；敏感数据和对外通信不要同时默认开放；有副作用的动作必须最小权限、留痕、审批。
 
@@ -864,7 +861,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 
 沿用团队现有的职责分工和变更审批，不为 AI 另开一条旁路。</aside></section>
 <section class="slide light" data-theme="light"><div class="frame plain-frame">
-<h2 class="plain-title">“回滚”不是完整的恢复方案</h2>
+<h2 class="plain-title">恢复要先判断影响，再选方式</h2>
 <p class="plain-subtitle">先判断数据和外部副作用已经发生到哪一步，再选择恢复方式。</p>
 <div class="recovery-flow"><div><b>1</b><span>回退旧版本</span><small>旧版本仍兼容数据和依赖</small></div><div><b>2</b><span>前滚修复</span><small>用修复版本恢复一致状态</small></div><div><b>3</b><span>备份恢复</span><small>证明备份可用且时间达标</small></div><div><b>4</b><span>业务补偿</span><small>订单、账务、消息等副作用</small></div><div><b>5</b><span>人工处置</span><small>冻结、通知、核对、事故响应</small></div></div><div class="plain-conclusion">前进前先回答：谁发现、谁停止、怎样校验、多久恢复、如何证明恢复完成。</div>
 </div><aside aria-hidden="true" class="speaker-notes" hidden="">回滚只是恢复方式的一种。数据已经写入、消息已经发出、外部系统已经被调用时，回到旧版本解决不了问题。
@@ -894,7 +891,7 @@ Prompt 是你给出的任务说明；Context 是 Agent 能读到的事实；Harn
 
 不要把这些项目当成一键提升的配方。读完文档，选一项解决当前问题，在项目里试，再决定是否保留。
 
-带走三句话：先选对任务；写完不等于完成；再强的模型也替代不了权限、独立验证和恢复。</aside></section></div>
+带走三句话：先选对任务；写完之后还要验证；再强的模型也替代不了权限、独立验证和恢复。</aside></section></div>
 <div class="deck-hint" aria-hidden="true"><b>← / →</b><span>切换页面</span></div>
 <script>
 
